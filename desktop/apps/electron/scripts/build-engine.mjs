@@ -13,7 +13,7 @@ const release = process.argv.includes("--release");
 const targetIndex = process.argv.indexOf("--target");
 const target = targetIndex > 0 ? process.argv[targetIndex + 1] : undefined;
 
-const args = ["build", "-p", "still-engine"];
+const args = ["build", "--locked", "-p", "still-engine"];
 if (release) args.push("--release");
 if (target) args.push("--target", target);
 const cargo = spawnSync("cargo", args, { cwd: workspace, stdio: "inherit", shell: process.platform === "win32" });

@@ -1,0 +1,83 @@
+name: Windows x64 candidate
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: desktop/apps/electron
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+
+      - name: Select the Windows Rust toolchain
+        run: |
+          rustup toolchain install 1.99.1-x86_64-pc-windows-msvc --profile minimal
+          if ($LASTEXITCODE -ne 0) { throw 'Rust toolchain installation failed.' }
+          'RUSTUP_TOOLCHAIN=1.99.1-x86_64-pc-windows-msvc' >> $env:GITHUB_ENV
+
+      - run: npm ci
+      - run: npm run typecheck
+
+      - name: Build unsigned NSIS installer and verify metadata
+        id: package
+        env:
+          TELEMETRYDECK_APP_ID: ''
+          STILL_UPDATE_FEED: ''
+          VITE_STILL_DISABLE_AUTOMATIC_MAPS: '1'
+        run: |
+          if ((node -p 'process.arch') -ne 'x64') { throw 'Expected a Windows x64 runner.' }
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($version -cnotmatch '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+            throw "Expected a three-part release version, received $version."
+          }
+          npm run dist:win -- --x64 --publish never -c.win.signExecutable=false -c.nsis.differentialPackage=false
+          if ($LASTEXITCODE -ne 0) { throw 'Windows packaging failed.' }
+          $filename = "Still-Bird-$version-win-x64.exe"
+          $installer = Get-Item -LiteralPath "dist/$filename" -ErrorAction Stop
+          if ($installer.VersionInfo.ProductName -cne 'Still Bird' -or $installer.VersionInfo.ProductVersion -cne $version) {
+            throw "Unexpected installer ProductName or ProductVersion: $($installer.VersionInfo)"
+          }
+          if ((Get-AuthenticodeSignature -LiteralPath $installer.FullName).Status -ne 'NotSigned') {
+            throw 'Expected an unsigned NSIS installer.'
+          }
+
+          # Check the installed files and Rust executable before uploading the candidate.
+          $installDir = Join-Path $env:RUNNER_TEMP 'still-bird-smoke'
+          $setup = Start-Process -FilePath $installer.FullName -ArgumentList "/S /D=$installDir" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "NSIS exited with $($setup.ExitCode)." }
+          foreach ($file in 'Still Bird.exe', 'resources/engine/still-engine.exe', 'resources/LICENSE', 'resources/THIRD_PARTY_NOTICES.md') {
+            if (!(Test-Path -LiteralPath (Join-Path $installDir $file) -PathType Leaf)) {
+              throw "Installed file is missing: $file."
+            }
+          }
+          if (Test-Path -LiteralPath (Join-Path $installDir 'resources/app-update.yml')) {
+            throw 'Candidate unexpectedly includes automatic update configuration.'
+          }
+          '' | & (Join-Path $installDir 'resources/engine/still-engine.exe') | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Installed engine failed to start.' }
+
+          "installer=$filename" >> $env:GITHUB_OUTPUT
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Upload unsigned installer
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: windows-x64-unsigned-${{ steps.package.outputs.version }}
+          path: desktop/apps/electron/dist/${{ steps.package.outputs.installer }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

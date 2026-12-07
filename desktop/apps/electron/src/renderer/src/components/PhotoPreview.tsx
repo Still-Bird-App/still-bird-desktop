@@ -17,6 +17,7 @@ import { PhotoDetailImage, pointRegion } from "./PhotoDetailImage";
 
 type PhotoPreviewProps = {
   details?: ReactNode;
+  notice?: ReactNode;
   loadRegion?: RegionLoader;
   name: string;
   path?: string;
@@ -48,6 +49,7 @@ type PhotoPreviewProps = {
 /** Large review preview, drawn in the window rather than a separate native window. */
 export function PhotoPreview({
   details,
+  notice,
   name,
   path,
   rating,
@@ -214,6 +216,7 @@ export function PhotoPreview({
               </Button>
             </div>
           </div>
+          {notice}
           {alert ? (
             <div role="alert" className="mt-3 flex items-start gap-2 rounded-lg border border-red-400/30 bg-red-500/15 py-2 pr-1.5 pl-3 text-[12.5px] text-red-100">
               <p className="min-w-0 flex-1 py-0.5 whitespace-pre-wrap">{alert}</p>

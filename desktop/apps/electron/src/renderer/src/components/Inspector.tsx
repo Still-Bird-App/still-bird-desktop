@@ -637,8 +637,10 @@ function LocationCard({
 }) {
   const latitude = details?.latitude ?? file?.latitude ?? null;
   const longitude = details?.longitude ?? file?.longitude ?? null;
+  const automaticMaps = import.meta.env.VITE_STILL_DISABLE_AUTOMATIC_MAPS !== "1";
   const dark = usePrefersDark();
-  const map = useSystemMap(latitude ?? 0, longitude ?? 0, latitude == null || longitude == null ? undefined : systemMap, dark);
+  const mapLoader = automaticMaps && latitude != null && longitude != null ? systemMap : undefined;
+  const map = useSystemMap(latitude ?? 0, longitude ?? 0, mapLoader, dark);
   if (latitude == null || longitude == null) {
     if (!details || details.metadataStatus === "unavailable") return null;
     return (
@@ -662,50 +664,54 @@ function LocationCard({
   return (
     <section className="rounded-xl border bg-card p-4" aria-label={t("Capture location")}>
       <p className="eyebrow text-muted-foreground">{t("CAPTURE LOCATION")}</p>
-      <div className="relative mt-2 h-[120px] overflow-hidden rounded-lg bg-photo-well" aria-hidden="true" data-map={map.status === "ready" ? "system" : map.status === "loading" ? "loading" : "openstreetmap"}>
-        {map.status === "ready" ? (
-          <img src={map.url} alt="" className="absolute inset-0 size-full object-cover duration-300 animate-in fade-in-0" draggable={false} />
-        ) : map.status === "loading" ? (
-          <span className="absolute inset-0 animate-pulse bg-foreground/[0.04]" />
-        ) : (
-          <img
-            src={tile.url}
-            alt=""
-            className="absolute w-[256px] max-w-none"
-            style={{ left: `calc(50% - ${tile.left * 256}px)`, top: `calc(50% - ${tile.top * 256}px)` }}
-            draggable={false}
-            onError={(event) => {
-              event.currentTarget.style.display = "none";
-            }}
-          />
-        )}
-        <MapPin className="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-full fill-primary text-primary-foreground drop-shadow" />
-        {map.status === "ready" ? (
-          <span className={cn("absolute right-1 bottom-0.5 text-[9px]", dark ? "text-white/70" : "text-black/60")}>{t("Apple Maps")}</span>
-        ) : map.status === "none" ? (
-          <span className="absolute right-1 bottom-0.5 text-[9px] text-black/60">© OpenStreetMap</span>
-        ) : null}
-      </div>
-      <dl className="mt-2.5 flex flex-col gap-2">
-        <div>
-          <dt className="text-[11px] text-muted-foreground">{t("Address")}</dt>
-          <dd className="m-0 text-[12.5px] font-medium" data-selectable>
-            {!address || address.status === "loading" ? (
-              <span className="text-muted-foreground">{t("Looking up address…")}</span>
-            ) : address.text ? (
-              address.text
-            ) : (
-              <span className="text-muted-foreground">
-                {address.status === "failed" ? t("Address unavailable. Try again later.") : t("No address found for these coordinates.")}
-                {address.status === "failed" && onRetry ? (
-                  <button type="button" className="ml-1.5 text-primary hover:underline" onClick={onRetry}>
-                    {t("Retry address lookup")}
-                  </button>
-                ) : null}
-              </span>
-            )}
-          </dd>
+      {automaticMaps ? (
+        <div className="relative mt-2 h-[120px] overflow-hidden rounded-lg bg-photo-well" aria-hidden="true" data-map={map.status === "ready" ? "system" : map.status === "loading" ? "loading" : "openstreetmap"}>
+          {map.status === "ready" ? (
+            <img src={map.url} alt="" className="absolute inset-0 size-full object-cover duration-300 animate-in fade-in-0" draggable={false} />
+          ) : map.status === "loading" ? (
+            <span className="absolute inset-0 animate-pulse bg-foreground/[0.04]" />
+          ) : (
+            <img
+              src={tile.url}
+              alt=""
+              className="absolute w-[256px] max-w-none"
+              style={{ left: `calc(50% - ${tile.left * 256}px)`, top: `calc(50% - ${tile.top * 256}px)` }}
+              draggable={false}
+              onError={(event) => {
+                event.currentTarget.style.display = "none";
+              }}
+            />
+          )}
+          <MapPin className="absolute top-1/2 left-1/2 size-6 -translate-x-1/2 -translate-y-full fill-primary text-primary-foreground drop-shadow" />
+          {map.status === "ready" ? (
+            <span className={cn("absolute right-1 bottom-0.5 text-[9px]", dark ? "text-white/70" : "text-black/60")}>{t("Apple Maps")}</span>
+          ) : map.status === "none" ? (
+            <span className="absolute right-1 bottom-0.5 text-[9px] text-black/60">© OpenStreetMap</span>
+          ) : null}
         </div>
+      ) : null}
+      <dl className="mt-2.5 flex flex-col gap-2">
+        {automaticMaps ? (
+          <div>
+            <dt className="text-[11px] text-muted-foreground">{t("Address")}</dt>
+            <dd className="m-0 text-[12.5px] font-medium" data-selectable>
+              {!address || address.status === "loading" ? (
+                <span className="text-muted-foreground">{t("Looking up address…")}</span>
+              ) : address.text ? (
+                address.text
+              ) : (
+                <span className="text-muted-foreground">
+                  {address.status === "failed" ? t("Address unavailable. Try again later.") : t("No address found for these coordinates.")}
+                  {address.status === "failed" && onRetry ? (
+                    <button type="button" className="ml-1.5 text-primary hover:underline" onClick={onRetry}>
+                      {t("Retry address lookup")}
+                    </button>
+                  ) : null}
+                </span>
+              )}
+            </dd>
+          </div>
+        ) : null}
         <Fact title={t("GPS coordinates")} value={coordinateText(latitude, longitude)} wide />
         {details?.altitude != null ? <Fact title={t("Altitude")} value={t("{meters} m", { meters: Math.round(details.altitude) })} wide /> : null}
       </dl>

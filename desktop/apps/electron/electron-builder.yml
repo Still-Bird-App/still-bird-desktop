@@ -55,6 +55,11 @@ win:
         - still-engine.exe
         - "*.dll"
         - "*.rtf"
+    - from: ../../..
+      to: .
+      filter:
+        - LICENSE
+        - THIRD_PARTY_NOTICES.md
   target:
     - target: nsis
       arch: [x64]

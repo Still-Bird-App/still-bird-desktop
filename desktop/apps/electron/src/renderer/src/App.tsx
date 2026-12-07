@@ -721,6 +721,7 @@ export function App({ browser: browserProp }: AppProps) {
   const focusLongitude = focusDetails?.longitude ?? (focusPath ? files[focusPath]?.longitude : null) ?? null;
   const addressKey = focusLatitude != null && focusLongitude != null ? `${focusLatitude.toFixed(4)},${focusLongitude.toFixed(4)},${language()}` : null;
   useEffect(() => {
+    if (import.meta.env.VITE_STILL_DISABLE_AUTOMATIC_MAPS === "1") return;
     if (!detailsOpen || !addressKey || focusLatitude == null || focusLongitude == null) return;
     const lookup = typeof window === "undefined" ? undefined : window.still?.lookupAddress;
     if (!lookup) return;
@@ -2358,6 +2359,19 @@ export function App({ browser: browserProp }: AppProps) {
     />
   ) : null;
 
+  const previewOpen = state.preview && state.count > 0;
+  const noticeInPreview = previewOpen && notice?.lifetime === "transient";
+  const noticeBanner = notice ? (
+    <div className={cn("flex items-center justify-between gap-2 rounded-lg border border-primary/25 bg-secondary px-3 py-2 text-[12.5px] text-secondary-foreground", noticeInPreview ? "mt-3" : "mx-[22px] mb-3")}>
+      <p role="status" className="min-w-0 whitespace-pre-wrap break-words">{notice.text}</p>
+      {notice.lifetime === "transient" && (
+        <Button type="button" variant="ghost" size="icon-xs" aria-label={t("Dismiss notification")} onClick={() => setNotice(null)}>
+          <X />
+        </Button>
+      )}
+    </div>
+  ) : null;
+
   const pickerInsight = pickerPath ? birds[pickerPath] : undefined;
   const comparisonPhotos = comparison
     ? visibleInComparison(comparison).flatMap((path) => {
@@ -2733,16 +2747,7 @@ export function App({ browser: browserProp }: AppProps) {
               </Button>
             </div>
           ) : null}
-          {notice ? (
-            <div className="mx-[22px] mb-3 flex items-center justify-between gap-2 rounded-lg border border-primary/25 bg-secondary px-3 py-2 text-[12.5px] text-secondary-foreground">
-              <p role="status" className="whitespace-pre-wrap">{notice.text}</p>
-              {notice.lifetime === "transient" && (
-                <Button type="button" variant="ghost" size="icon-xs" aria-label={t("Dismiss notification")} onClick={() => setNotice(null)}>
-                  <X />
-                </Button>
-              )}
-            </div>
-          ) : null}
+          {!noticeInPreview && noticeBanner}
           {(revealAlert || message) ? (
             <p className="mx-[22px] mb-3 rounded-lg border border-destructive/30 bg-destructive/[0.07] px-3 py-2 text-[12.5px] whitespace-pre-wrap text-destructive" role="alert">
               {revealAlert ? t(revealAlert) : message}
@@ -2869,8 +2874,9 @@ export function App({ browser: browserProp }: AppProps) {
         </main>
         {showInspector && !state.preview ? inspector : null}
       </div>
-      {state.preview && state.count > 0 ? (
+      {previewOpen ? (
         <PhotoPreview
+          notice={noticeInPreview && noticeBanner}
           details={inspector}
           name={previewName ?? t("Photo")}
           path={focusPath}

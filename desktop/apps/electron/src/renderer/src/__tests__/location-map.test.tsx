@@ -22,7 +22,10 @@ function map() {
   return card().querySelector<HTMLElement>("[data-map]")!;
 }
 
-afterEach(() => { vi.restoreAllMocks(); });
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllEnvs();
+});
 
 describe("capture location map", () => {
   it("shows Apple Maps on a Mac, in the window's language, and opens the Maps app", async () => {
@@ -69,6 +72,18 @@ describe("capture location map", () => {
     expect(within(card()).queryByRole("link", { name: "Open in Maps" })).toBeNull();
     expect(within(card()).getByRole("link", { name: "Open in Google Maps" })).toHaveAttribute("href", googleMapsUrl(48.8584, 2.2945));
     expect(within(card()).getByRole("link", { name: "Open in OpenStreetMap" })).toHaveAttribute("href", mapUrl(48.8584, 2.2945));
+  });
+
+  it("keeps GPS local until a map link is opened in the Windows candidate", () => {
+    vi.stubEnv("VITE_STILL_DISABLE_AUTOMATIC_MAPS", "1");
+    const open = vi.fn();
+    render(<Inspector {...panel} detailsState={{ status: "ready", info: at(48.8584, 2.2945) }} onOpenLink={open} />);
+    expect(map()).toBeNull();
+    expect(card()).toHaveTextContent("48.858400, 2.294500");
+    expect(card()).not.toHaveTextContent("Looking up address");
+    expect(open).not.toHaveBeenCalled();
+    fireEvent.click(within(card()).getByRole("link", { name: "Open in OpenStreetMap" }));
+    expect(open).toHaveBeenCalledWith(mapUrl(48.8584, 2.2945));
   });
 
   it("reuses a map already drawn for the same place", async () => {
