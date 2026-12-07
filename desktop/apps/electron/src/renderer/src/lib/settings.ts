@@ -37,10 +37,14 @@ export type Settings = {
   shareAppInfo: boolean;
   /** Share cards also carry the website and its QR code. Off until someone asks for it. */
   shareWebsite: boolean;
+  /** Save edited copies directly into the original photo's folder without asking for a folder. */
+  editSaveInSameFolder: boolean;
+  /** Last custom folder chosen when saving an edited copy elsewhere. */
+  editSaveFolder: string | null;
 };
 
 const KEY = "still.settings";
-const DEFAULTS: Settings = { ignoredImageExtensions: [], sort: "name", grouping: "none", groupSort: "default", groupDirection: "desc", withinSort: "date", withinDirection: "desc", defaultFolderRegion: null, outlineBirds: false, collapseBursts: false, externalEditor: null, didOfferTour: false, recentServers: [], recentFolders: [], phoneAccess: DEFAULT_SESSION_LENGTH, fieldGuidePrompt: true, fieldGuideBadges: true, fieldGuideView: "grid", shareAppInfo: true, shareWebsite: false };
+const DEFAULTS: Settings = { ignoredImageExtensions: [], sort: "name", grouping: "none", groupSort: "default", groupDirection: "desc", withinSort: "date", withinDirection: "desc", defaultFolderRegion: null, outlineBirds: false, collapseBursts: false, externalEditor: null, didOfferTour: false, recentServers: [], recentFolders: [], phoneAccess: DEFAULT_SESSION_LENGTH, fieldGuidePrompt: true, fieldGuideBadges: true, fieldGuideView: "grid", shareAppInfo: true, shareWebsite: false, editSaveInSameFolder: true, editSaveFolder: null };
 const listeners = new Set<() => void>();
 
 function load(): Settings {
@@ -74,6 +78,8 @@ function load(): Settings {
       fieldGuideView: value.fieldGuideView === "taxonomy" ? "taxonomy" : "grid",
       shareAppInfo: value.shareAppInfo !== false,
       shareWebsite: value.shareWebsite === true,
+      editSaveInSameFolder: value.editSaveInSameFolder !== false,
+      editSaveFolder: typeof value.editSaveFolder === "string" && value.editSaveFolder.trim() ? value.editSaveFolder.trim() : null,
     };
   } catch {
     return { ...DEFAULTS };

@@ -39,3 +39,14 @@ it.each(["heif", "raw"] as const)("remembers only the ignored %s extension after
   vi.resetModules();
   expect((await import("./settings")).settings()).toMatchObject({ recentFolders: ["/birds"], ignoredImageExtensions: [kind] });
 });
+
+it("defaults editSaveInSameFolder to true and persists custom edit save preferences", async () => {
+  localStorage.setItem("still.settings", JSON.stringify({ editSaveFolder: "  " }));
+  vi.resetModules();
+  let prefs = await import("./settings");
+  expect(prefs.settings()).toMatchObject({ editSaveInSameFolder: true, editSaveFolder: null });
+  prefs.updateSettings({ editSaveInSameFolder: false, editSaveFolder: "/exports" });
+  vi.resetModules();
+  prefs = await import("./settings");
+  expect(prefs.settings()).toMatchObject({ editSaveInSameFolder: false, editSaveFolder: "/exports" });
+});

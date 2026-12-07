@@ -744,6 +744,63 @@ mod tests {
             "path": path, "edit": {}, "format": "png", "destination": path,
         }));
         assert!(same.is_err());
+
+        // Overwrite an existing copy in another folder when overwrite is true.
+        let other_dir = root.join("exports");
+        std::fs::create_dir_all(&other_dir).unwrap();
+        let copy_dest = other_dir.join("heron copy.jpg");
+        std::fs::write(&copy_dest, b"old bytes").unwrap();
+        let overwritten_copy = run(&session, "export_edit", json!({
+            "path": path,
+            "edit": { "quarterTurns": 1 },
+            "format": "jpeg",
+            "destination": copy_dest.to_string_lossy(),
+            "overwrite": true,
+        })).unwrap();
+        assert_eq!(overwritten_copy, json!(copy_dest.to_string_lossy()));
+        assert_eq!((image::open(&copy_dest).unwrap().width(), image::open(&copy_dest).unwrap().height()), (16, 24));
+
+        // Overwriting the original in place requires matching format, preserves reviews, and updates dimensions.
+        run(&session, "save_review", json!({ "path": path, "rating": 5, "mark": "keep" })).unwrap();
+        let original_bytes = std::fs::read(&path).unwrap();
+        let wrong_format = run(&session, "export_edit", json!({
+            "path": path, "edit": { "quarterTurns": 1 }, "format": "jpeg", "destination": path, "overwrite": true,
+        })).unwrap_err();
+        assert!(wrong_format.contains("JPEG, PNG, and TIFF"));
+        assert_eq!(std::fs::read(&path).unwrap(), original_bytes);
+
+        let overwritten = run(&session, "export_edit", json!({
+            "path": path,
+            "edit": { "quarterTurns": 1, "crop": [0.0, 0.0, 1.0, 0.5] },
+            "format": "png",
+            "destination": path,
+            "overwrite": true,
+        })).unwrap();
+        assert_eq!(overwritten, json!(path));
+        let edited_original = image::open(&path).unwrap();
+        assert_eq!((edited_original.width(), edited_original.height()), (16, 12));
+        let details = run(&session, "photo_details", json!({ "path": path })).unwrap();
+        assert_eq!((details["width"].as_u64(), details["height"].as_u64()), (Some(16), Some(12)));
+        let thumb = run(&session, "photo_thumbnail", json!({ "path": path })).unwrap();
+        assert_eq!((thumb["width"].as_u64(), thumb["height"].as_u64()), (Some(16), Some(12)));
+        let rescan = run(&session, "scan_folder", json!({ "path": folder.to_string_lossy() })).unwrap();
+        let heron_after = rescan["photos"].as_array().unwrap().iter()
+            .find(|p| p["path"] == json!(path)).unwrap();
+        assert_eq!(heron_after["width"], 16);
+        assert_eq!(heron_after["height"], 12);
+        assert_eq!(heron_after["rating"], 5);
+        assert_eq!(heron_after["mark"], "keep");
+
+        // Non-writable original formats (such as HEIC) cannot be overwritten in place.
+        let heic = folder.join("bird.heic");
+        std::fs::write(&heic, tiny_png()).unwrap();
+        let heic_scan = run(&session, "scan_folder", json!({ "path": folder.to_string_lossy() })).unwrap();
+        let heic_path = heic_scan["photos"].as_array().unwrap().iter()
+            .find(|p| p["name"] == "bird.heic").unwrap()["path"].as_str().unwrap().to_string();
+        assert!(run(&session, "export_edit", json!({
+            "path": heic_path, "edit": {}, "format": "jpeg", "destination": heic_path, "overwrite": true,
+        })).is_err());
+
         let measured = run(&session, "measure_photo", json!({ "path": path })).unwrap();
         assert!(measured["focusScore"].as_i64().is_some());
     }
@@ -862,6 +919,15 @@ mod tests {
         let outside = root.join("elsewhere.png");
         std::fs::write(&outside, tiny_png()).unwrap();
         assert!(run(&session, "photo_thumbnail", json!({ "path": outside })).is_err());
+
+        // Listed libraries cannot overwrite their cached original, while exporting a copy to disk works.
+        assert!(run(&session, "export_edit", json!({
+            "path": path, "edit": {}, "format": "png", "destination": path, "overwrite": true,
+        })).unwrap_err().contains("library"));
+        let disk_copy = root.join("exported.jpg");
+        assert!(run(&session, "export_edit", json!({
+            "path": path, "edit": {}, "format": "jpeg", "destination": disk_copy,
+        })).is_ok());
 
         // A folder on disk opened afterwards is checked against the disk again.
         let folder = root.join("photos");

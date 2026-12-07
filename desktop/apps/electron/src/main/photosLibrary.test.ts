@@ -408,6 +408,24 @@ describe("an open album", () => {
     expect(existsSync(dirname(String(imported.file)))).toBe(false);
   });
 
+  it("exports an edited Photos item directly to disk without importing when toDisk is set", async () => {
+    const { library, engine, root, egretPath, helperCalls, engineCalls } = await opened();
+    const target = join(root, "IMG_1 edited.jpg");
+    const saved = await library.handle("export_edit", {
+      path: egretPath,
+      edit: {},
+      format: "jpeg",
+      destination: target,
+      overwrite: true,
+      toDisk: true,
+    }, engine);
+    expect(saved).toBe(target);
+    expect(helperCalls.map(([cmd]) => cmd)).toEqual(["export"]);
+    expect(engineCalls[0][1].destination).toBe(target);
+    expect(engineCalls[0][1].overwrite).toBe(true);
+    expect(engineCalls[0][1].toDisk).toBeUndefined();
+  });
+
   it("fetches a video when it is played, and refuses what needs a file of the person's own", async () => {
     const { library, clipPath, helperCalls, root } = await opened();
     await library.prepare(join(dirname(root), "Field day", "clip.mov"));

@@ -315,8 +315,13 @@ export type FolderBrowser = {
    */
   organizeIntoFolders?(files: Array<{ path: string; bytes: number; modifiedUnixMs: number; folder: string[] }>): Promise<OrganizeResult>;
   restoreOrganize?(moved: OrganizedMove[], createdFolders: string[], record?: PhotosOrganizeRecord): Promise<OrganizeResult>;
-  exportEdit?(path: string, edit: PhotoEditSpec, format: ExportFormat, destination: string): Promise<string>;
+  exportEdit?(path: string, edit: PhotoEditSpec, format: ExportFormat, destination: string, options?: ExportEditOptions): Promise<string>;
   measurePhoto?(path: string): Promise<FrameQuality>;
+};
+
+export type ExportEditOptions = {
+  overwrite?: boolean;
+  toDisk?: boolean;
 };
 
 export function gridFromPhotos(photos: ScannedPhoto[], columns = COLUMN_COUNT): GridState {
@@ -437,7 +442,14 @@ export function electronBrowser(): FolderBrowser | null {
     organizeByDate: (files) => still.invoke<OrganizeResult>("organize_by_date", { files }),
     organizeIntoFolders: (files) => still.invoke<OrganizeResult>("organize_into_folders", { files }),
     restoreOrganize: (moved, createdFolders, record) => still.invoke<OrganizeResult>("restore_organize", { moved, createdFolders, ...(record ? { record } : {}) }),
-    exportEdit: (path, edit, format, destination) => still.invoke<string>("export_edit", { path, edit, format, destination }),
+    exportEdit: (path, edit, format, destination, options) => still.invoke<string>("export_edit", {
+      path,
+      edit,
+      format,
+      destination,
+      ...(options?.overwrite ? { overwrite: true } : {}),
+      ...(options?.toDisk ? { toDisk: true } : {}),
+    }),
     measurePhoto: (path) => still.invoke<FrameQuality>("measure_photo", { path }),
   };
 }

@@ -23,7 +23,17 @@ import {
   type Size,
 } from "@/model/crop";
 import { Input } from "@/components/ui/input";
-import { editedCopyPath } from "@/model/editedCopy";
+import { editedCopyPath, originalOverwriteFormat } from "@/model/editedCopy";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -67,25 +77,49 @@ type PhotoEditorProps = {
   original: Size | null;
   birdBox?: Crop | null;
   onDetectBird?: () => Promise<Crop | null>;
+  inPhotos?: boolean;
+  saveInSameFolder?: boolean;
+  onSaveInSameFolderChange?: (sameFolder: boolean) => void;
   saving: boolean;
   error?: string | null;
   onSave: (edit: PhotoEditSpec, format: ExportFormat, filename: string) => void;
+  onSaveAs?: (edit: PhotoEditSpec, format: ExportFormat, filename: string) => void;
+  onOverwrite?: (edit: PhotoEditSpec, format: ExportFormat) => void;
   onClose: () => void;
 };
 
-/** Rotate, flip, and crop a photo, then save an edited copy. The original is kept. */
-export function PhotoEditor({ name, src, original, birdBox, onDetectBird, saving: isSaving, error, onSave, onClose }: PhotoEditorProps) {
+/** Rotate, flip, and crop a photo, then save an edited copy or overwrite a writable original. */
+export function PhotoEditor({
+  name,
+  src,
+  original,
+  birdBox,
+  onDetectBird,
+  inPhotos = false,
+  saveInSameFolder,
+  onSaveInSameFolderChange,
+  saving: isSaving,
+  error,
+  onSave,
+  onSaveAs,
+  onOverwrite,
+  onClose,
+}: PhotoEditorProps) {
   const [detecting, setDetecting] = useState(false);
   const [cropError, setCropError] = useState<string | null>(null);
   const saving = isSaving || detecting;
+  const overwriteFormat = inPhotos ? null : originalOverwriteFormat(name);
   const [history, setHistory] = useState<Snapshot[]>([INITIAL]);
   const [position, setPosition] = useState(0);
   const [confirmingName, setConfirmingName] = useState(false);
+  const [confirmingOverwrite, setConfirmingOverwrite] = useState(false);
+  const [sameFolderLocal, setSameFolderLocal] = useState(true);
+  const sameFolder = saveInSameFolder ?? sameFolderLocal;
   const [filename, setFilename] = useState(() => `${name.replace(/\.[^.]+$/, "")} ${t("edited")}`);
   let filenameError: string | null = null;
   try { editedCopyPath("/photo/original.jpg", filename, "jpeg"); }
   catch { filenameError = t("Enter a valid filename without folder separators."); }
-  const [format, setFormat] = useState<ExportFormat>("jpeg");
+  const [format, setFormat] = useState<ExportFormat>(() => originalOverwriteFormat(name) ?? "jpeg");
   const [image, setImage] = useState<HTMLImageElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
@@ -204,7 +238,7 @@ export function PhotoEditor({ name, src, original, birdBox, onDetectBird, saving
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    if (saving) return;
+    if (saving || confirmingOverwrite) return;
     const mod = event.metaKey || event.ctrlKey;
     if (mod && event.key.toLowerCase() === "z") {
       event.preventDefault();
@@ -213,21 +247,30 @@ export function PhotoEditor({ name, src, original, birdBox, onDetectBird, saving
     }
   }
 
+  function toggleSameFolder(checked: boolean) {
+    if (onSaveInSameFolderChange) onSaveInSameFolderChange(checked);
+    else setSameFolderLocal(checked);
+    if (!checked) setConfirmingName(false);
+  }
+
   const [cx, cy, cw, ch] = edit.crop;
 
   return (
-    <Dialog open onOpenChange={(open) => (open || saving ? undefined : onClose())}>
-      <DialogContent
-        sizeKey="edit-photo"
-        className="flex h-[calc(100vh-var(--titlebar-height)-40px)] min-h-[440px] w-[min(1200px,calc(100vw-40px))] min-w-[620px] max-w-none flex-col gap-3 sm:max-w-none"
-        onKeyDown={onKeyDown}
-      >
-        <DialogHeader>
-          <DialogTitle>{t("Edit photo")}</DialogTitle>
-          <DialogDescription>
-            {name} · {t("Edits are applied to a new file when you save.")}
-          </DialogDescription>
-        </DialogHeader>
+    <>
+      <Dialog open onOpenChange={(open) => (open || saving || confirmingOverwrite ? undefined : onClose())}>
+        <DialogContent
+          sizeKey="edit-photo"
+          className="flex h-[calc(100vh-var(--titlebar-height)-40px)] min-h-[440px] w-[min(1200px,calc(100vw-40px))] min-w-[620px] max-w-none flex-col gap-3 sm:max-w-none"
+          onKeyDown={onKeyDown}
+        >
+          <DialogHeader>
+            <DialogTitle>{t("Edit photo")}</DialogTitle>
+            <DialogDescription>
+              {name} · {overwriteFormat && onOverwrite
+                ? t("Save a copy or overwrite the original when you finish.")
+                : t("Edits are applied to a new file when you save.")}
+            </DialogDescription>
+          </DialogHeader>
         <div className="flex min-h-0 flex-1 gap-4">
           <div ref={setStageElement} className="relative min-w-0 flex-1 overflow-hidden rounded-lg bg-photo-well" onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
             {!image ? <p className="absolute inset-0 grid place-items-center text-[13px] text-muted-foreground">{t("Loading photo…")}</p> : null}
@@ -374,7 +417,19 @@ export function PhotoEditor({ name, src, original, birdBox, onDetectBird, saving
             </section>
             {error ? <p className="rounded-md bg-destructive/10 px-2.5 py-2 text-[12px] text-destructive" role="alert">{error}</p> : null}
             <div className="mt-auto flex flex-col gap-2">
-              {confirmingName ? (
+              {onSaveAs ? (
+                <label className="flex cursor-pointer items-center gap-2 text-[12px] text-foreground select-none">
+                  <input
+                    type="checkbox"
+                    className="size-3.5 shrink-0 accent-primary"
+                    checked={sameFolder}
+                    disabled={saving}
+                    onChange={(event) => toggleSameFolder(event.target.checked)}
+                  />
+                  <span>{inPhotos ? t("Save in Photos") : t("Save in same folder")}</span>
+                </label>
+              ) : null}
+              {sameFolder && confirmingName ? (
                 <form className="flex flex-col gap-2" onSubmit={(event) => {
                   event.preventDefault();
                   if (!saving && image && !filenameError) onSave(edit, format, filename);
@@ -391,21 +446,73 @@ export function PhotoEditor({ name, src, original, birdBox, onDetectBird, saving
                   </Button>
                 </form>
               ) : (
-                <Button type="button" disabled={saving || !image} onClick={() => setConfirmingName(true)}>
-                  {t("Save copy…")}
+                <Button
+                  type="button"
+                  disabled={saving || !image}
+                  onClick={() => {
+                    if (sameFolder || !onSaveAs) setConfirmingName(true);
+                    else onSaveAs(edit, format, filename);
+                  }}
+                >
+                  {saving && !sameFolder ? t("Saving at full resolution…") : t("Save copy…")}
                 </Button>
               )}
+              {!inPhotos && onOverwrite && !confirmingName ? (
+                <>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    disabled={saving || !image || !overwriteFormat}
+                    onClick={() => setConfirmingOverwrite(true)}
+                  >
+                    {t("Overwrite original…")}
+                  </Button>
+                  {!overwriteFormat ? (
+                    <p className="text-[11px] text-muted-foreground">{t("Only JPEG, PNG, and TIFF originals can be overwritten.")}</p>
+                  ) : null}
+                </>
+              ) : null}
               <Button type="button" variant="outline" disabled={saving} onClick={() => {
                 if (confirmingName) setConfirmingName(false);
                 else onClose();
               }}>
                 {t("Cancel")}
               </Button>
-              <p className="text-[11px] text-muted-foreground">{t("Confirm the filename to save beside the original and add it to the library.")}</p>
+              <p className="text-[11px] text-muted-foreground">
+                {!sameFolder && onSaveAs
+                  ? t("Choose a destination folder and filename when you save.")
+                  : inPhotos
+                    ? t("Confirm the filename to save a new item to Photos.")
+                    : t("Confirm the filename to save beside the original and add it to the library.")}
+              </p>
             </div>
           </aside>
         </div>
-      </DialogContent>
-    </Dialog>
+        </DialogContent>
+      </Dialog>
+      <AlertDialog open={confirmingOverwrite} onOpenChange={(open) => (open || saving ? undefined : setConfirmingOverwrite(false))}>
+        <AlertDialogContent size="sm">
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("Overwrite original photo?")}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t('Replace "{name}" on disk with the edited image? The original file cannot be restored.', { name })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={saving}>{t("Cancel")}</AlertDialogCancel>
+            <AlertDialogAction
+              variant="destructive"
+              disabled={saving || !overwriteFormat}
+              onClick={() => {
+                setConfirmingOverwrite(false);
+                if (overwriteFormat && onOverwrite) onOverwrite(edit, overwriteFormat);
+              }}
+            >
+              {t("Overwrite original")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

@@ -298,9 +298,24 @@ pub struct ExportEditIn {
     pub edit: still_image::PhotoEdit,
     pub format: still_image::ExportFormat,
     pub destination: String,
+    #[serde(default)]
+    pub overwrite: bool,
 }
 
-/// Save an edited copy. The original is never written, and an existing file is never replaced.
+fn overwrite_format(path: &Path) -> Option<still_image::ExportFormat> {
+    let ext = path.extension()?.to_str()?;
+    if ext.eq_ignore_ascii_case("jpg") || ext.eq_ignore_ascii_case("jpeg") {
+        Some(still_image::ExportFormat::Jpeg)
+    } else if ext.eq_ignore_ascii_case("png") {
+        Some(still_image::ExportFormat::Png)
+    } else if ext.eq_ignore_ascii_case("tif") || ext.eq_ignore_ascii_case("tiff") {
+        Some(still_image::ExportFormat::Tiff)
+    } else {
+        None
+    }
+}
+
+/// Save an edited copy, or overwrite a writable original when explicitly requested.
 pub fn export_edit(session: &BrowseSession, input: ExportEditIn) -> Result<String, String> {
     review_key_for_save(session, &input.path)?;
     if still_core::is_video_extension(Path::new(&input.path).extension().and_then(|e| e.to_str()).unwrap_or("")) {
@@ -311,19 +326,73 @@ pub fn export_edit(session: &BrowseSession, input: ExportEditIn) -> Result<Strin
         return Err("Choose where to save the edited copy.".to_string());
     }
     let source = fs::canonicalize(&input.path).map_err(|_| "The original photo could not be read.".to_string())?;
-    if fs::canonicalize(&destination).ok().as_deref() == Some(source.as_path()) {
-        return Err("Save the edited photo as a copy with a different name.".to_string());
+    let same_as_source = fs::canonicalize(&destination).ok().as_deref() == Some(source.as_path());
+    if same_as_source {
+        if !input.overwrite {
+            return Err("Save the edited photo as a copy with a different name.".to_string());
+        }
+        crate::require_disk_folder(session)?;
+        if overwrite_format(&source) != Some(input.format) {
+            return Err("Only JPEG, PNG, and TIFF originals can be overwritten in place. Save a copy instead.".to_string());
+        }
     }
     let bytes = crate::read_photo_bytes(&input.path)?;
     let encoded = still_image::export_edit(&bytes, &input.edit, input.format).map_err(|error| error.to_string())?;
     let parent = destination.parent().ok_or("Choose where to save the edited copy.")?;
-    if let Err(error) = save_copy(parent, &destination, &encoded) {
+    let result = if input.overwrite {
+        save_overwrite(parent, &destination, &encoded)
+    } else {
+        save_copy(parent, &destination, &encoded)
+    };
+    if let Err(error) = result {
+        if same_as_source {
+            return Err(format!("The original photo could not be overwritten: {error}"));
+        }
         if error.kind() == io::ErrorKind::AlreadyExists {
             return Err("A file with this name already exists. Choose another name.".to_string());
         }
         return Err(format!("The edited copy could not be saved: {error}"));
     }
+    if same_as_source {
+        if let Ok(metadata) = fs::metadata(&destination) {
+            let stamp = FileStamp {
+                bytes: metadata.len(),
+                modified_unix_ms: still_core::modified_unix_ms(&metadata),
+            };
+            let mut stamps = session.stamps.lock().expect("browse session");
+            stamps.insert(input.path.clone(), stamp);
+            if let Some(key) = scanned_review_path(&input.path) {
+                stamps.insert(key, stamp);
+            }
+            if let Some(key) = scanned_review_path(&source.to_string_lossy()) {
+                stamps.insert(key, stamp);
+            }
+        }
+    }
     Ok(destination.to_string_lossy().into_owned())
+}
+
+fn save_overwrite(parent: &Path, destination: &Path, encoded: &[u8]) -> io::Result<()> {
+    let mut builder = tempfile::Builder::new();
+    builder.prefix(".still-edit-").suffix(".part");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = fs::metadata(destination).map(|m| m.permissions().mode() & 0o777).unwrap_or(0o666);
+        builder.permissions(fs::Permissions::from_mode(mode));
+    }
+    let mut temporary = builder.tempfile_in(parent)?;
+    temporary.write_all(encoded)?;
+    let _ = temporary.as_file().sync_all();
+    match temporary.into_temp_path().persist(destination) {
+        Ok(()) => return Ok(()),
+        Err(error) if unsupported_publish(&error.error) => drop(error),
+        Err(error) => return Err(error.error),
+    }
+
+    // Some SMB shares refuse renaming over an existing file. Write in place after the temp
+    // fallback fails so confirmed overwrites still succeed on those shares.
+    fs::write(destination, encoded)
 }
 
 fn save_copy(parent: &Path, destination: &Path, encoded: &[u8]) -> io::Result<()> {

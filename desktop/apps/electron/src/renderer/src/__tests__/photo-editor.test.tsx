@@ -143,3 +143,117 @@ describe("crop preview auto-fit", () => {
       flipVertical: false, crop: [0.125, 0.125, 0.5, 0.5] }, "jpeg", "bird edited");
   });
 });
+
+describe("save destination and overwrite original", () => {
+  it("checks Save in same folder by default and skips OS folder dialog, then calls onSaveAs when unchecked", () => {
+    const onSave = vi.fn();
+    const onSaveAs = vi.fn();
+    const onSaveInSameFolderChange = vi.fn();
+    const { rerender } = render(
+      <PhotoEditor
+        name="bird.jpg"
+        src="preview"
+        original={{ width: 6000, height: 4000 }}
+        saveInSameFolder={true}
+        onSaveInSameFolderChange={onSaveInSameFolderChange}
+        saving={false}
+        onSave={onSave}
+        onSaveAs={onSaveAs}
+        onClose={vi.fn()}
+      />,
+    );
+    act(() => loadedImage.onload?.(new Event("load")));
+
+    const checkbox = screen.getByRole("checkbox", { name: "Save in same folder" }) as HTMLInputElement;
+    expect(checkbox.checked).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Save copy…" }));
+    expect(onSaveAs).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: "Confirm filename and save" })).toBeInTheDocument();
+
+    fireEvent.click(checkbox);
+    expect(onSaveInSameFolderChange).toHaveBeenCalledWith(false);
+    rerender(
+      <PhotoEditor
+        name="bird.jpg"
+        src="preview"
+        original={{ width: 6000, height: 4000 }}
+        saveInSameFolder={false}
+        onSaveInSameFolderChange={onSaveInSameFolderChange}
+        saving={false}
+        onSave={onSave}
+        onSaveAs={onSaveAs}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Confirm filename and save" })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Save copy…" }));
+    expect(onSaveAs).toHaveBeenCalledWith(expect.objectContaining({ quarterTurns: 0 }), "jpeg", "bird edited");
+    expect(onSave).not.toHaveBeenCalled();
+  });
+
+  it("requires confirmation before overwriting and always uses the original format", async () => {
+    const onOverwrite = vi.fn();
+    render(
+      <PhotoEditor
+        name="bird.png"
+        src="preview"
+        original={{ width: 6000, height: 4000 }}
+        saving={false}
+        onSave={vi.fn()}
+        onOverwrite={onOverwrite}
+        onClose={vi.fn()}
+      />,
+    );
+    act(() => loadedImage.onload?.(new Event("load")));
+    expect(screen.getByRole("combobox", { name: "Format" })).toHaveTextContent("PNG");
+
+    // Switching export format for copies must not change the format used for overwriting the PNG original.
+    await chooseOption("Format", "JPEG");
+    fireEvent.click(screen.getByRole("button", { name: "Right 90°" }));
+    fireEvent.click(screen.getByRole("button", { name: "Overwrite original…" }));
+
+    expect(screen.getByText("Overwrite original photo?")).toBeInTheDocument();
+    expect(onOverwrite).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(onOverwrite).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Overwrite original…" }));
+    fireEvent.click(screen.getByRole("button", { name: "Overwrite original" }));
+    expect(onOverwrite).toHaveBeenCalledWith(expect.objectContaining({ quarterTurns: 1 }), "png");
+  });
+
+  it("disables Overwrite original for non-writable formats and hides it in Photos library mode", () => {
+    const { rerender } = render(
+      <PhotoEditor
+        name="bird.heic"
+        src="preview"
+        original={{ width: 6000, height: 4000 }}
+        saving={false}
+        onSave={vi.fn()}
+        onOverwrite={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    act(() => loadedImage.onload?.(new Event("load")));
+    expect(screen.getByRole("button", { name: "Overwrite original…" })).toBeDisabled();
+    expect(screen.getByText("Only JPEG, PNG, and TIFF originals can be overwritten.")).toBeInTheDocument();
+
+    rerender(
+      <PhotoEditor
+        name="bird.jpg"
+        src="preview"
+        original={{ width: 6000, height: 4000 }}
+        inPhotos={true}
+        saveInSameFolder={true}
+        saving={false}
+        onSave={vi.fn()}
+        onSaveAs={vi.fn()}
+        onOverwrite={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("button", { name: "Overwrite original…" })).not.toBeInTheDocument();
+    expect(screen.getByRole("checkbox", { name: "Save in Photos" })).toBeInTheDocument();
+  });
+});

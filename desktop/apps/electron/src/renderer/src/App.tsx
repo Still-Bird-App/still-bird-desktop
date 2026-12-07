@@ -5,7 +5,7 @@ import { FolderRegionDialog } from "@/components/FolderRegionDialog";
 import { BirdModelsDialog } from "@/components/BirdModelsDialog";
 import { SoftwareUpdate } from "@/components/SoftwareUpdate";
 import { MobileSharingDialog } from "@/components/MobileSharingDialog";
-import { editedCopyPath } from "@/model/editedCopy";
+import { editedCopyFilename, editedCopyPath, exportExtension, isInsideFolder, isSamePath } from "@/model/editedCopy";
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { ArrowDownWideNarrow, BookOpen, CalendarClock, CircleDot, Columns2, FilterX, Grid2x2, Grid3x3, Images, Keyboard, Layers, Search, Square, Trash2, Undo2, Wand2, X } from "lucide-react";
 import {
@@ -1756,31 +1756,94 @@ export function App({ browser: browserProp }: AppProps) {
     loadPreviewUrl(path).then(setEditorSrc, (error: unknown) => setEditorError(errorMessage(error)));
   }
 
-  async function saveEdit(edit: PhotoEditSpec, format: ExportFormat, filename: string) {
+  async function commitEditExport(run: (path: string) => Promise<{ saved: string; reload: boolean; notice: string } | null>) {
     const path = editorPath;
-    const still = typeof window === "undefined" ? undefined : window.still;
-    const exportEdit = browserRef.current?.exportEdit;
-    if (!path || !still || !exportEdit) return;
+    if (!path) return;
     setEditorError(null);
     setEditorSaving(true);
     try {
-      const destination = editedCopyPath(path, filename, format);
-      const saved = await exportEdit(path, edit, format, destination);
+      const outcome = await run(path);
+      if (!outcome) return;
       feature("edit");
       feature("export");
       setEditorPath(null);
-      await loadFolder(folderRef.current ?? folderOf(path), { undo: undoStack, reveal: saved });
-      setNotice(
-        libraryRef.current === "photos"
-          ? t("Added {name} to Photos as a new item. The original is unchanged.", { name: baseName(saved) })
-          : t("Saved {name} in the original folder.", { name: baseName(saved) }),
-        "transient",
-      );
+      if (outcome.reload) {
+        await loadFolder(folderRef.current ?? folderOf(path), { undo: undoStack, reveal: outcome.saved });
+      }
+      setNotice(outcome.notice, "transient");
     } catch (error) {
       setEditorError(errorMessage(error));
     } finally {
       setEditorSaving(false);
     }
+  }
+
+  function saveEdit(edit: PhotoEditSpec, format: ExportFormat, filename: string) {
+    return commitEditExport(async (path) => {
+      const still = typeof window === "undefined" ? undefined : window.still;
+      const exportEdit = browserRef.current?.exportEdit;
+      if (!still || !exportEdit) return null;
+      const destination = editedCopyPath(path, filename, format);
+      const saved = await exportEdit(path, edit, format, destination);
+      return {
+        saved,
+        reload: true,
+        notice: libraryRef.current === "photos"
+          ? t("Added {name} to Photos as a new item. The original is unchanged.", { name: baseName(saved) })
+          : t("Saved {name} in the original folder.", { name: baseName(saved) }),
+      };
+    });
+  }
+
+  function saveEditAs(edit: PhotoEditSpec, format: ExportFormat, filename: string) {
+    return commitEditExport(async (path) => {
+      const still = typeof window === "undefined" ? undefined : window.still;
+      const exportEdit = browserRef.current?.exportEdit;
+      if (!still?.saveDialog || !exportEdit) return null;
+      const inPhotosNow = libraryRef.current === "photos";
+      let defaultName: string;
+      try {
+        defaultName = editedCopyFilename(filename, format);
+      } catch {
+        defaultName = editedCopyFilename(`${baseName(path).replace(/\.[^.]+$/, "")} ${t("edited")}`, format);
+      }
+      const startFolder = preferences.editSaveFolder ?? (inPhotosNow ? undefined : folderOf(path));
+      const destination = await still.saveDialog({
+        title: t("Save edited copy"),
+        defaultName,
+        extensions: [exportExtension(format)],
+        ...(startFolder ? { folder: startFolder } : {}),
+      });
+      if (!destination) return null;
+      const saved = await exportEdit(path, edit, format, destination, {
+        overwrite: true,
+        ...(inPhotosNow ? { toDisk: true } : {}),
+      });
+      const savedFolder = folderOf(saved);
+      updateSettings({ editSaveFolder: savedFolder });
+      const openRoot = folderRef.current;
+      const reload = !inPhotosNow && !!openRoot && isInsideFolder(saved, openRoot);
+      const notice = !inPhotosNow && isSamePath(saved, path)
+        ? t("Overwrote {name}.", { name: baseName(saved) })
+        : !inPhotosNow && isSamePath(savedFolder, folderOf(path))
+          ? t("Saved {name} in the original folder.", { name: baseName(saved) })
+          : t("Saved {name} to {folder}.", { name: baseName(saved), folder: folderTitle(savedFolder) });
+      return { saved, reload, notice };
+    });
+  }
+
+  function overwriteEdit(edit: PhotoEditSpec, format: ExportFormat) {
+    return commitEditExport(async (path) => {
+      const still = typeof window === "undefined" ? undefined : window.still;
+      const exportEdit = browserRef.current?.exportEdit;
+      if (!still || !exportEdit) return null;
+      const saved = await exportEdit(path, edit, format, path, { overwrite: true });
+      return {
+        saved,
+        reload: true,
+        notice: t("Overwrote {name}.", { name: baseName(saved) }),
+      };
+    });
   }
 
   async function openExternal(path: string | undefined) {
@@ -2849,6 +2912,7 @@ export function App({ browser: browserProp }: AppProps) {
       ) : null}
       {editorPath ? (
         <PhotoEditor
+          key={editorPath}
           name={baseName(editorPath)}
           src={editorSrc}
           birdBox={birds[editorPath]?.birdBox}
@@ -2857,9 +2921,14 @@ export function App({ browser: browserProp }: AppProps) {
             return insight.birdBox ?? null;
           } : undefined}
           original={editorFile?.width && editorFile?.height ? { width: editorFile.width, height: editorFile.height } : null}
+          inPhotos={inPhotos}
+          saveInSameFolder={preferences.editSaveInSameFolder}
+          onSaveInSameFolderChange={(editSaveInSameFolder) => updateSettings({ editSaveInSameFolder })}
           saving={editorSaving}
           error={editorError}
           onSave={(edit, format, filename) => void saveEdit(edit, format, filename)}
+          onSaveAs={window.still?.saveDialog ? (edit, format, filename) => void saveEditAs(edit, format, filename) : undefined}
+          onOverwrite={!inPhotos ? (edit, format) => void overwriteEdit(edit, format) : undefined}
           onClose={() => setEditorPath(null)}
         />
       ) : null}

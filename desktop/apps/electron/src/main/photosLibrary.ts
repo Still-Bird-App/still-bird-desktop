@@ -528,15 +528,24 @@ export class PhotosLibrary {
     return { moved, failures: [], createdFolders: record.albums.filter((album) => album.created).map((album) => album.title), library: "photos" };
   }
 
-  /** Save an edited copy as a new item in Photos, in the open album when Photos lets items be added to it. */
+  /** Save an edited copy as a new item in Photos, or directly to a chosen folder on disk. */
   private async exportEdit(asset: Asset, payload: Record<string, unknown>, engine: EngineCall): Promise<string> {
+    const toDisk = payload.toDisk === true;
+    if (toDisk) {
+      const destination = typeof payload.destination === "string" ? payload.destination : "";
+      if (!destination) throw new Error("Choose where to save the edited copy.");
+      await this.fetch(asset, true);
+      const { toDisk: _drop, ...enginePayload } = payload;
+      return await engine("export_edit", enginePayload) as string;
+    }
     const name = basename(String(payload.destination ?? ""));
     if (!name || name.startsWith(".")) throw new Error("Choose a name for the edited copy.");
     await this.fetch(asset, true);
     const folder = await mkdtemp(join(this.root, "Edit-"));
     try {
       const file = join(folder, name);
-      await engine("export_edit", { ...payload, destination: file });
+      const { overwrite: _dropOverwrite, toDisk: _dropToDisk, ...enginePayload } = payload;
+      await engine("export_edit", { ...enginePayload, destination: file });
       const added = await this.helper<{ id: string }>("import", { file, ...(this.album ? { album: this.album } : {}) });
       if (typeof added?.id !== "string" || !IDENTIFIER.test(added.id)) throw new Error("Photos did not add the edited copy.");
       return join(this.directories().originals, ...added.id.split("/"), name);
