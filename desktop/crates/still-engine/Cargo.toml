@@ -1,0 +1,19 @@
+[package]
+name = "still-engine"
+version = "0.0.0"
+edition = "2021"
+description = "Still Bird engine for the Electron shell: JSON lines over stdin and stdout"
+publish = false
+
+[[bin]]
+name = "still-engine"
+path = "src/main.rs"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+still-session = { path = "../still-session" }
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+still-core = { path = "../still-core" }

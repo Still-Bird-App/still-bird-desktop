@@ -1,0 +1,148 @@
+{
+  "embedding": {
+    "logitScale": 1.0,
+    "embeddingSize": 2,
+    "species": [
+      {
+        "code": "a",
+        "commonName": "Alpha",
+        "scientificName": "Alpha one",
+        "family": "FamA",
+        "familyName": "Family A",
+        "reportRate": 0.5
+      },
+      {
+        "code": "b",
+        "commonName": "Beta",
+        "scientificName": "Beta two",
+        "family": "FamA",
+        "familyName": "Family A",
+        "reportRate": 0.25
+      },
+      {
+        "code": "c",
+        "commonName": "Gamma",
+        "scientificName": "Gamma three",
+        "family": "FamB",
+        "familyName": "Family B",
+        "reportRate": 0.25
+      }
+    ],
+    "embeddings": [1.0, 0.0, 0.0, 1.0, 0.5, 0.0],
+    "query": [1.0, 0.0],
+    "probabilities": [0.592062108454811, 0.15401314440207595, 0.25392474714311303],
+    "level": "species",
+    "label": "Alpha",
+    "speciesCode": "a"
+  },
+  "unweighted": {
+    "logitScale": 1.0,
+    "embeddingSize": 2,
+    "species": [
+      {
+        "code": "a",
+        "commonName": "Alpha",
+        "scientificName": "Alpha one",
+        "family": "FamA",
+        "familyName": "Family A"
+      },
+      {
+        "code": "b",
+        "commonName": "Beta",
+        "scientificName": "Beta two",
+        "family": "FamB",
+        "familyName": "Family B"
+      }
+    ],
+    "embeddings": [1.0, 0.0, 0.0, 1.0],
+    "query": [1.0, 0.0],
+    "probabilities": [0.7310585786300049, 0.2689414213699951],
+    "level": "species",
+    "label": "Alpha",
+    "speciesCode": "a"
+  },
+  "decisions": [
+    {
+      "name": "species-at-threshold",
+      "probabilities": [0.5, 0.25, 0.25],
+      "level": "species",
+      "label": "Alpha",
+      "speciesCode": "a",
+      "confidence": 0.5,
+      "species": [
+        {"code": "a", "commonName": "Alpha", "scientificName": "Alpha one", "family": "FamA", "familyName": "Family A"},
+        {"code": "b", "commonName": "Beta", "scientificName": "Beta two", "family": "FamA", "familyName": "Family A"},
+        {"code": "c", "commonName": "Gamma", "scientificName": "Gamma three", "family": "FamB", "familyName": "Family B"}
+      ]
+    },
+    {
+      "name": "species-tie-keeps-earlier",
+      "probabilities": [0.5, 0.5],
+      "level": "species",
+      "label": "Alpha",
+      "speciesCode": "a",
+      "confidence": 0.5,
+      "species": [
+        {"code": "a", "commonName": "Alpha", "scientificName": "Alpha one", "family": "FamA", "familyName": "Family A"},
+        {"code": "b", "commonName": "Beta", "scientificName": "Beta two", "family": "FamB", "familyName": "Family B"}
+      ]
+    },
+    {
+      "name": "genus",
+      "probabilities": [0.375, 0.375, 0.125, 0.125],
+      "level": "genus",
+      "label": "Anas sp.",
+      "speciesCode": null,
+      "confidence": 0.75,
+      "species": [
+        {"code": "a1", "commonName": "Teal", "scientificName": "Anas crecca", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "a2", "commonName": "Pintail", "scientificName": "Anas acuta", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "b1", "commonName": "Canada Goose", "scientificName": "Branta canadensis", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "b2", "commonName": "Brant", "scientificName": "Branta bernicla", "family": "Anatidae", "familyName": "Ducks"}
+      ]
+    },
+    {
+      "name": "genus-tie-keeps-earlier",
+      "probabilities": [0.375, 0.25, 0.375, 0.25],
+      "level": "genus",
+      "label": "Anas sp.",
+      "speciesCode": null,
+      "confidence": 0.625,
+      "species": [
+        {"code": "a1", "commonName": "Teal", "scientificName": "Anas crecca", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "a2", "commonName": "Pintail", "scientificName": "Anas acuta", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "b1", "commonName": "Canada Goose", "scientificName": "Branta canadensis", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "b2", "commonName": "Brant", "scientificName": "Branta bernicla", "family": "Anatidae", "familyName": "Ducks"}
+      ]
+    },
+    {
+      "name": "family",
+      "probabilities": [0.25, 0.25, 0.125, 0.25, 0.125],
+      "level": "family",
+      "label": "Ducks",
+      "speciesCode": null,
+      "confidence": 0.625,
+      "species": [
+        {"code": "a", "commonName": "Teal", "scientificName": "Anas crecca", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "b", "commonName": "Canada Goose", "scientificName": "Branta canadensis", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "c", "commonName": "Swan", "scientificName": "Cygnus olor", "family": "Anatidae", "familyName": "Ducks"},
+        {"code": "d", "commonName": "Sparrow", "scientificName": "Passer domesticus", "family": "Passeridae", "familyName": "Sparrows"},
+        {"code": "e", "commonName": "Nuthatch", "scientificName": "Sitta europaea", "family": "Sittidae", "familyName": "Nuthatches"}
+      ]
+    },
+    {
+      "name": "unknown",
+      "probabilities": [0.25, 0.25, 0.25, 0.25],
+      "level": "unknown",
+      "label": "Unknown bird",
+      "speciesCode": null,
+      "confidence": 0.25,
+      "species": [
+        {"code": "a", "commonName": "Alpha", "scientificName": "Alpha one", "family": "FamA", "familyName": "Family A"},
+        {"code": "b", "commonName": "Beta", "scientificName": "Beta two", "family": "FamB", "familyName": "Family B"},
+        {"code": "c", "commonName": "Gamma", "scientificName": "Gamma three", "family": "FamC", "familyName": "Family C"},
+        {"code": "d", "commonName": "Delta", "scientificName": "Delta four", "family": "FamD", "familyName": "Family D"}
+      ]
+    }
+  ]
+}

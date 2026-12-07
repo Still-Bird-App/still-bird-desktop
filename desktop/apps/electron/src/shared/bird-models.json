@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "release": "birdid-models-v1",
+  "files": [
+    {
+      "name": "BirdDetector.onnx",
+      "bytes": 172200304,
+      "sha256": "c492a03fdae466f22aa1884aff8b063804d6ce6bc606ab68228700309ce93ec5",
+      "downloadBytes": 159397906
+    },
+    {
+      "name": "BirdEncoder.onnx",
+      "bytes": 1216093509,
+      "sha256": "4a370bba9f2f81edcf099b1a96d1c9aaafec38b69624166458b54fd1fb0738a0",
+      "downloadBytes": 560748704
+    }
+  ]
+}

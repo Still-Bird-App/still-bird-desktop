@@ -1,0 +1,19 @@
+[package]
+name = "still-core"
+version = "0.0.0"
+edition = "2021"
+description = "Still Bird library records, folder scan, and species ranking"
+publish = false
+
+[dependencies]
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+still-image = { path = "../still-image" }
+thiserror = "2"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["png"] }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde_json = "1"

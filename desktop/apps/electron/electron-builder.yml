@@ -1,0 +1,65 @@
+appId: local.still.photo-sorter.electron
+productName: Still Bird
+copyright: Still Bird
+directories:
+  output: dist
+toolsets:
+  nsis: "1.2.1"
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: ../../Resources/BirdID
+    to: BirdID
+    # The bird models are downloaded on first use (src/shared/bird-models.json), not bundled.
+    filter:
+      - "names.zh-Hans.json"
+asar: true
+artifactName: "Still-Bird-${version}-${os}-${arch}.${ext}"
+publish: null
+mac:
+  extendInfo:
+    NSLocalNetworkUsageDescription: "Connect your phone to browse the Still Bird photos you choose to share on your local network."
+    NSPhotoLibraryUsageDescription: "Still Bird shows the albums you open from your Photos library, and changes favorites, albums, and deletions there only when you ask."
+  # Electron Builder's defaults, plus access to the Photos library under the hardened runtime.
+  # The Photos helper is signed with the same file, because it is the process that asks.
+  entitlements: resources/entitlements.mac.plist
+  entitlementsInherit: resources/entitlements.mac.plist
+  extraResources:
+    - from: resources/engine
+      to: engine
+      filter:
+        - still-engine
+    - from: resources/photos
+      to: photos
+  category: public.app-category.photography
+  icon: resources/icon/icon.icns
+  # Electron 45 and the Photos helper both require macOS 13 or later.
+  minimumSystemVersion: "13.0"
+  # BirdID holds data, not code: never pass it to codesign.
+  signIgnore:
+    - "/BirdID/"
+  target:
+    - target: dmg
+    - target: zip
+dmg:
+  title: Still Bird
+win:
+  signtoolOptions:
+    signingHashAlgorithms: [sha256]
+  icon: resources/icon/icon.ico
+  extraResources:
+    - from: resources/engine
+      to: engine
+      filter:
+        - still-engine.exe
+        - "*.dll"
+        - "*.rtf"
+  target:
+    - target: nsis
+      arch: [x64]
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: Still Bird

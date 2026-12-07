@@ -1,0 +1,84 @@
+[
+  {
+    "id": "southeast-asia",
+    "name": "Southeast Asia",
+    "version": "southeast-asia-350ccbff88cf",
+    "species": 2704,
+    "files": [
+      {
+        "name": "southeast-asia.json",
+        "bytes": 479267,
+        "sha256": "92a124d9a44b9b825cecdb3c631f8eae18a409ca282272b1ff2b5b40218b82aa"
+      },
+      {
+        "name": "southeast-asia-embeddings.bin",
+        "bytes": 8306688,
+        "sha256": "b3ff004f9c8fe03405e18f2306ff453a901cb49fca83bcfd2930efe0b7876bac"
+      }
+    ],
+    "areas": [
+      {
+        "id": "brunei",
+        "name": "Brunei"
+      },
+      {
+        "id": "cambodia",
+        "name": "Cambodia"
+      },
+      {
+        "id": "indonesia",
+        "name": "Indonesia"
+      },
+      {
+        "id": "laos",
+        "name": "Laos"
+      },
+      {
+        "id": "malaysia",
+        "name": "Malaysia"
+      },
+      {
+        "id": "myanmar",
+        "name": "Myanmar"
+      },
+      {
+        "id": "philippines",
+        "name": "Philippines"
+      },
+      {
+        "id": "singapore",
+        "name": "Singapore"
+      },
+      {
+        "id": "thailand",
+        "name": "Thailand"
+      },
+      {
+        "id": "timor-leste",
+        "name": "Timor-Leste"
+      },
+      {
+        "id": "vietnam",
+        "name": "Vietnam"
+      }
+    ]
+  },
+  {
+    "id": "china",
+    "name": "China (pilot)",
+    "version": "china-2de62cec4343",
+    "species": 861,
+    "files": [
+      {
+        "name": "china.json",
+        "bytes": 141126,
+        "sha256": "7cefb242ecb69388efdb81ea79db7d6e507f2d8480b37916f314150b4ea4c901"
+      },
+      {
+        "name": "china-embeddings.bin",
+        "bytes": 2644992,
+        "sha256": "db8949d68a7e6c91ee3cfd08de64586467b83a94b93adde1faebb9e012a14822"
+      }
+    ]
+  }
+]

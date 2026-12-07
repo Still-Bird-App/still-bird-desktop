@@ -1,0 +1,8 @@
+node_modules/
+out/
+dist/
+resources/engine/
+e2e/artifacts/
+resources/photos/
+resources/mobile/cloudflared
+resources/mobile/cloudflared.exe

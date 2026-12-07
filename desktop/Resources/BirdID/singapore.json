@@ -1,0 +1,3600 @@
+{
+ "region": "Singapore",
+ "embeddingSize": 768,
+ "logitScale": 100.0,
+ "species": [
+  {
+   "code": "wawduc1",
+   "commonName": "Wandering Whistling-Duck",
+   "scientificName": "Dendrocygna arcuata",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "lewduc1",
+   "commonName": "Lesser Whistling-Duck",
+   "scientificName": "Dendrocygna javanica",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "swagoo1",
+   "commonName": "Swan Goose",
+   "scientificName": "Anser cygnoides",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "mutswa",
+   "commonName": "Mute Swan",
+   "scientificName": "Cygnus olor",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "blkswa",
+   "commonName": "Black Swan",
+   "scientificName": "Cygnus atratus",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "radshe1",
+   "commonName": "Radjah Shelduck",
+   "scientificName": "Radjah radjah",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "musduc",
+   "commonName": "Muscovy Duck",
+   "scientificName": "Cairina moschata",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "copgoo1",
+   "commonName": "Cotton Pygmy-Goose",
+   "scientificName": "Nettapus coromandelianus",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "wooduc",
+   "commonName": "Wood Duck",
+   "scientificName": "Aix sponsa",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "manduc",
+   "commonName": "Mandarin Duck",
+   "scientificName": "Aix galericulata",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "gargan",
+   "commonName": "Garganey",
+   "scientificName": "Spatula querquedula",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "norsho",
+   "commonName": "Northern Shoveler",
+   "scientificName": "Spatula clypeata",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "gadwal",
+   "commonName": "Gadwall",
+   "scientificName": "Mareca strepera",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "eurwig",
+   "commonName": "Eurasian Wigeon",
+   "scientificName": "Mareca penelope",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "mallar3",
+   "commonName": "Mallard",
+   "scientificName": "Anas platyrhynchos",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "norpin",
+   "commonName": "Northern Pintail",
+   "scientificName": "Anas acuta",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "tufduc",
+   "commonName": "Tufted Duck",
+   "scientificName": "Aythya fuligula",
+   "family": "Anatidae",
+   "familyName": "Ducks, Geese, and Waterfowl"
+  },
+  {
+   "code": "helgui",
+   "commonName": "Helmeted Guineafowl",
+   "scientificName": "Numida meleagris",
+   "family": "Numididae",
+   "familyName": "Guineafowl"
+  },
+  {
+   "code": "laaphe1",
+   "commonName": "Lady Amherst's Pheasant",
+   "scientificName": "Chrysolophus amherstiae",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "silphe",
+   "commonName": "Silver Pheasant",
+   "scientificName": "Lophura nycthemera",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "compea",
+   "commonName": "Indian Peafowl",
+   "scientificName": "Pavo cristatus",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "grepea1",
+   "commonName": "Green Peafowl",
+   "scientificName": "Pavo muticus",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "redjun",
+   "commonName": "Red Junglefowl",
+   "scientificName": "Gallus gallus",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "blbqua1",
+   "commonName": "Blue-breasted Quail",
+   "scientificName": "Synoicus chinensis",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "japqua",
+   "commonName": "Japanese Quail",
+   "scientificName": "Coturnix japonica",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "chukar",
+   "commonName": "Chukar",
+   "scientificName": "Alectoris chukar",
+   "family": "Phasianidae",
+   "familyName": "Pheasants, Grouse, and Allies"
+  },
+  {
+   "code": "rocpig",
+   "commonName": "Rock Pigeon",
+   "scientificName": "Columba livia",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "ortdov",
+   "commonName": "Oriental Turtle-Dove",
+   "scientificName": "Streptopelia orientalis",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "afcdov1",
+   "commonName": "African Collared-Dove",
+   "scientificName": "Streptopelia roseogrisea",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "recdov1",
+   "commonName": "Red Collared-Dove",
+   "scientificName": "Streptopelia tranquebarica",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "spodov",
+   "commonName": "Spotted Dove",
+   "scientificName": "Spilopelia chinensis",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "emedov2",
+   "commonName": "Asian Emerald Dove",
+   "scientificName": "Chalcophaps indica",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "zebdov",
+   "commonName": "Zebra Dove",
+   "scientificName": "Geopelia striata",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "ligpig1",
+   "commonName": "Little Green-Pigeon",
+   "scientificName": "Treron olax",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "pinpig3",
+   "commonName": "Pink-necked Green-Pigeon",
+   "scientificName": "Treron vernans",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "cihpig1",
+   "commonName": "Cinnamon-headed Green-Pigeon",
+   "scientificName": "Treron fulvicollis",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "pomgrp5",
+   "commonName": "Ashy-headed Green-Pigeon",
+   "scientificName": "Treron phayrei",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "thbpig1",
+   "commonName": "Thick-billed Green-Pigeon",
+   "scientificName": "Treron curvirostra",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "jafdov1",
+   "commonName": "Jambu Fruit-Dove",
+   "scientificName": "Ramphiculus jambu",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "gripig1",
+   "commonName": "Green Imperial-Pigeon",
+   "scientificName": "Ducula aenea",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "moipig1",
+   "commonName": "Mountain Imperial-Pigeon",
+   "scientificName": "Ducula badia",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "piipig1",
+   "commonName": "Pied Imperial-Pigeon",
+   "scientificName": "Ducula bicolor",
+   "family": "Columbidae",
+   "familyName": "Pigeons and Doves"
+  },
+  {
+   "code": "viotur1",
+   "commonName": "Violet Turaco",
+   "scientificName": "Tauraco violaceus",
+   "family": "Musophagidae",
+   "familyName": "Turacos"
+  },
+  {
+   "code": "livtur1",
+   "commonName": "Livingstone's Turaco",
+   "scientificName": "Tauraco livingstonii",
+   "family": "Musophagidae",
+   "familyName": "Turacos"
+  },
+  {
+   "code": "grecou1",
+   "commonName": "Greater Coucal",
+   "scientificName": "Centropus sinensis",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "lescou1",
+   "commonName": "Lesser Coucal",
+   "scientificName": "Centropus bengalensis",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "chbmal1",
+   "commonName": "Chestnut-bellied Malkoha",
+   "scientificName": "Phaenicophaeus sumatranus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "chwcuc1",
+   "commonName": "Chestnut-winged Cuckoo",
+   "scientificName": "Clamator coromandus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "piecuc1",
+   "commonName": "Pied Cuckoo",
+   "scientificName": "Clamator jacobinus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "asikoe2",
+   "commonName": "Asian Koel",
+   "scientificName": "Eudynamys scolopaceus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "asecuc1",
+   "commonName": "Asian Emerald Cuckoo",
+   "scientificName": "Chrysococcyx maculatus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "viocuc1",
+   "commonName": "Violet Cuckoo",
+   "scientificName": "Chrysococcyx xanthorhynchus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "hobcuc1",
+   "commonName": "Horsfield's Bronze-Cuckoo",
+   "scientificName": "Chalcites basalis",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "libcuc1",
+   "commonName": "Little Bronze-Cuckoo",
+   "scientificName": "Chalcites minutillus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "babcuc2",
+   "commonName": "Banded Bay Cuckoo",
+   "scientificName": "Cacomantis sonneratii",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "placuc1",
+   "commonName": "Plaintive Cuckoo",
+   "scientificName": "Cacomantis merulinus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "brucuc2",
+   "commonName": "Sunda Brush Cuckoo",
+   "scientificName": "Cacomantis sepulcralis",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "asidrc3",
+   "commonName": "Square-tailed Drongo-Cuckoo",
+   "scientificName": "Surniculus lugubris",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "larhac2",
+   "commonName": "Large Hawk-Cuckoo",
+   "scientificName": "Hierococcyx sparverioides",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "hodhac1",
+   "commonName": "Hodgson's Hawk-Cuckoo",
+   "scientificName": "Hierococcyx nisicolor",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "malhac1",
+   "commonName": "Malayan Hawk-Cuckoo",
+   "scientificName": "Hierococcyx fugax",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "indcuc1",
+   "commonName": "Indian Cuckoo",
+   "scientificName": "Cuculus micropterus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "himcuc1",
+   "commonName": "Himalayan Cuckoo",
+   "scientificName": "Cuculus saturatus",
+   "family": "Cuculidae",
+   "familyName": "Cuckoos"
+  },
+  {
+   "code": "malnig1",
+   "commonName": "Malayan Eared-Nightjar",
+   "scientificName": "Lyncornis temminckii",
+   "family": "Caprimulgidae",
+   "familyName": "Nightjars and Allies"
+  },
+  {
+   "code": "grynig1",
+   "commonName": "Gray Nightjar",
+   "scientificName": "Caprimulgus jotaka",
+   "family": "Caprimulgidae",
+   "familyName": "Nightjars and Allies"
+  },
+  {
+   "code": "latnig2",
+   "commonName": "Large-tailed Nightjar",
+   "scientificName": "Caprimulgus macrurus",
+   "family": "Caprimulgidae",
+   "familyName": "Nightjars and Allies"
+  },
+  {
+   "code": "savnig1",
+   "commonName": "Savanna Nightjar",
+   "scientificName": "Caprimulgus affinis",
+   "family": "Caprimulgidae",
+   "familyName": "Nightjars and Allies"
+  },
+  {
+   "code": "whtnee",
+   "commonName": "White-throated Needletail",
+   "scientificName": "Hirundapus caudacutus",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "sibnee1",
+   "commonName": "Silver-backed Needletail",
+   "scientificName": "Hirundapus cochinchinensis",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "brbnee1",
+   "commonName": "Brown-backed Needletail",
+   "scientificName": "Hirundapus giganteus",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "pltswi1",
+   "commonName": "Plume-toed Swiftlet",
+   "scientificName": "Collocalia affinis",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "blnswi1",
+   "commonName": "Black-nest Swiftlet",
+   "scientificName": "Aerodramus maximus",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "y00731",
+   "commonName": "White-nest Swiftlet",
+   "scientificName": "Aerodramus fuciphagus",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "comswi",
+   "commonName": "Common Swift",
+   "scientificName": "Apus apus",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "fotswi",
+   "commonName": "Pacific Swift",
+   "scientificName": "Apus pacificus",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "y00960",
+   "commonName": "Little Swift",
+   "scientificName": "Apus affinis",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "aspswi1",
+   "commonName": "Asian Palm Swift",
+   "scientificName": "Cypsiurus balasiensis",
+   "family": "Apodidae",
+   "familyName": "Swifts"
+  },
+  {
+   "code": "gyrtre1",
+   "commonName": "Gray-rumped Treeswift",
+   "scientificName": "Hemiprocne longipennis",
+   "family": "Hemiprocnidae",
+   "familyName": "Treeswifts"
+  },
+  {
+   "code": "whitre1",
+   "commonName": "Whiskered Treeswift",
+   "scientificName": "Hemiprocne comata",
+   "family": "Hemiprocnidae",
+   "familyName": "Treeswifts"
+  },
+  {
+   "code": "slbrai1",
+   "commonName": "Slaty-breasted Rail",
+   "scientificName": "Lewinia striata",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "commoo3",
+   "commonName": "Eurasian Moorhen",
+   "scientificName": "Gallinula chloropus",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "purswa4",
+   "commonName": "Black-backed Swamphen",
+   "scientificName": "Porphyrio indicus",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "purswa3",
+   "commonName": "Gray-headed Swamphen",
+   "scientificName": "Porphyrio poliocephalus",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "whbcra1",
+   "commonName": "White-browed Crake",
+   "scientificName": "Poliolimnas cinereus",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "waterc1",
+   "commonName": "Watercock",
+   "scientificName": "Gallicrex cinerea",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "whbwat1",
+   "commonName": "White-breasted Waterhen",
+   "scientificName": "Amaurornis phoenicurus",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "relcra1",
+   "commonName": "Red-legged Crake",
+   "scientificName": "Rallina fasciata",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "sllcra1",
+   "commonName": "Slaty-legged Crake",
+   "scientificName": "Rallina eurizonoides",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "rubcra1",
+   "commonName": "Ruddy-breasted Crake",
+   "scientificName": "Zapornia fusca",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "babcra1",
+   "commonName": "Band-bellied Crake",
+   "scientificName": "Zapornia paykullii",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "baicra1",
+   "commonName": "Baillon's Crake",
+   "scientificName": "Zapornia pusilla",
+   "family": "Rallidae",
+   "familyName": "Rails, Gallinules, and Coots"
+  },
+  {
+   "code": "masfin3",
+   "commonName": "Masked Finfoot",
+   "scientificName": "Heliopais personatus",
+   "family": "Heliornithidae",
+   "familyName": "Finfoots"
+  },
+  {
+   "code": "grccra1",
+   "commonName": "Gray Crowned-Crane",
+   "scientificName": "Balearica regulorum",
+   "family": "Gruidae",
+   "familyName": "Cranes"
+  },
+  {
+   "code": "bkwsti",
+   "commonName": "Black-winged Stilt",
+   "scientificName": "Himantopus himantopus",
+   "family": "Recurvirostridae",
+   "familyName": "Stilts and Avocets"
+  },
+  {
+   "code": "piesti1",
+   "commonName": "Pied Stilt",
+   "scientificName": "Himantopus leucocephalus",
+   "family": "Recurvirostridae",
+   "familyName": "Stilts and Avocets"
+  },
+  {
+   "code": "bkbplo",
+   "commonName": "Black-bellied Plover",
+   "scientificName": "Pluvialis squatarola",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "pagplo",
+   "commonName": "Pacific Golden-Plover",
+   "scientificName": "Pluvialis fulva",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "lirplo",
+   "commonName": "Little Ringed Plover",
+   "scientificName": "Thinornis dubius",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "gyhlap1",
+   "commonName": "Gray-headed Lapwing",
+   "scientificName": "Vanellus cinereus",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "rewlap1",
+   "commonName": "Red-wattled Lapwing",
+   "scientificName": "Vanellus indicus",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "maslap1",
+   "commonName": "Masked Lapwing",
+   "scientificName": "Vanellus miles",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "oriplo1",
+   "commonName": "Oriental Plover",
+   "scientificName": "Anarhynchus veredus",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "lessap1",
+   "commonName": "Tibetan Sand-Plover",
+   "scientificName": "Anarhynchus atrifrons",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "grsplo",
+   "commonName": "Greater Sand-Plover",
+   "scientificName": "Anarhynchus leschenaultii",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "malplo1",
+   "commonName": "Malaysian Plover",
+   "scientificName": "Anarhynchus peronii",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "javplo1",
+   "commonName": "Javan Plover",
+   "scientificName": "Anarhynchus javanicus",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "kenplo1",
+   "commonName": "Kentish Plover",
+   "scientificName": "Anarhynchus alexandrinus",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "whfplo2",
+   "commonName": "White-faced Plover",
+   "scientificName": "Anarhynchus dealbatus",
+   "family": "Charadriidae",
+   "familyName": "Plovers and Lapwings"
+  },
+  {
+   "code": "grpsni1",
+   "commonName": "Greater Painted-Snipe",
+   "scientificName": "Rostratula benghalensis",
+   "family": "Rostratulidae",
+   "familyName": "Painted-Snipes"
+  },
+  {
+   "code": "phtjac1",
+   "commonName": "Pheasant-tailed Jacana",
+   "scientificName": "Hydrophasianus chirurgus",
+   "family": "Jacanidae",
+   "familyName": "Jacanas"
+  },
+  {
+   "code": "whimbr5",
+   "commonName": "Eurasian Whimbrel",
+   "scientificName": "Numenius phaeopus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "eurcur",
+   "commonName": "Eurasian Curlew",
+   "scientificName": "Numenius arquata",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "batgod",
+   "commonName": "Bar-tailed Godwit",
+   "scientificName": "Limosa lapponica",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "bktgod",
+   "commonName": "Black-tailed Godwit",
+   "scientificName": "Limosa limosa",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "asidow1",
+   "commonName": "Asian Dowitcher",
+   "scientificName": "Limnodromus semipalmatus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "swisni1",
+   "commonName": "Swinhoe's Snipe",
+   "scientificName": "Gallinago megala",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "pitsni",
+   "commonName": "Pin-tailed Snipe",
+   "scientificName": "Gallinago stenura",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "comsni",
+   "commonName": "Common Snipe",
+   "scientificName": "Gallinago gallinago",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "renpha",
+   "commonName": "Red-necked Phalarope",
+   "scientificName": "Phalaropus lobatus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "tersan",
+   "commonName": "Terek Sandpiper",
+   "scientificName": "Xenus cinereus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "comsan",
+   "commonName": "Common Sandpiper",
+   "scientificName": "Actitis hypoleucos",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "grnsan",
+   "commonName": "Green Sandpiper",
+   "scientificName": "Tringa ochropus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "gyttat1",
+   "commonName": "Gray-tailed Tattler",
+   "scientificName": "Tringa brevipes",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "marsan",
+   "commonName": "Marsh Sandpiper",
+   "scientificName": "Tringa stagnatilis",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "woosan",
+   "commonName": "Wood Sandpiper",
+   "scientificName": "Tringa glareola",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "comred1",
+   "commonName": "Common Redshank",
+   "scientificName": "Tringa totanus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "norgre1",
+   "commonName": "Nordmann's Greenshank",
+   "scientificName": "Tringa guttifer",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "comgre",
+   "commonName": "Common Greenshank",
+   "scientificName": "Tringa nebularia",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "rudtur",
+   "commonName": "Ruddy Turnstone",
+   "scientificName": "Arenaria interpres",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "grekno",
+   "commonName": "Great Knot",
+   "scientificName": "Calidris tenuirostris",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "redkno",
+   "commonName": "Red Knot",
+   "scientificName": "Calidris canutus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "ruff",
+   "commonName": "Ruff",
+   "scientificName": "Calidris pugnax",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "brbsan",
+   "commonName": "Broad-billed Sandpiper",
+   "scientificName": "Calidris falcinellus",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "shtsan",
+   "commonName": "Sharp-tailed Sandpiper",
+   "scientificName": "Calidris acuminata",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "cursan",
+   "commonName": "Curlew Sandpiper",
+   "scientificName": "Calidris ferruginea",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "lotsti",
+   "commonName": "Long-toed Stint",
+   "scientificName": "Calidris subminuta",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "rensti",
+   "commonName": "Red-necked Stint",
+   "scientificName": "Calidris ruficollis",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "spbsan1",
+   "commonName": "Spoon-billed Sandpiper",
+   "scientificName": "Calidris pygmaea",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "sander",
+   "commonName": "Sanderling",
+   "scientificName": "Calidris alba",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "litsti",
+   "commonName": "Little Stint",
+   "scientificName": "Calidris minuta",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "pecsan",
+   "commonName": "Pectoral Sandpiper",
+   "scientificName": "Calidris melanotos",
+   "family": "Scolopacidae",
+   "familyName": "Sandpipers and Allies"
+  },
+  {
+   "code": "barbut1",
+   "commonName": "Barred Buttonquail",
+   "scientificName": "Turnix suscitator",
+   "family": "Turnicidae",
+   "familyName": "Buttonquail"
+  },
+  {
+   "code": "smapra1",
+   "commonName": "Small Pratincole",
+   "scientificName": "Glareola lactea",
+   "family": "Glareolidae",
+   "familyName": "Pratincoles and Coursers"
+  },
+  {
+   "code": "oripra",
+   "commonName": "Oriental Pratincole",
+   "scientificName": "Glareola maldivarum",
+   "family": "Glareolidae",
+   "familyName": "Pratincoles and Coursers"
+  },
+  {
+   "code": "lotjae",
+   "commonName": "Long-tailed Jaeger",
+   "scientificName": "Stercorarius longicaudus",
+   "family": "Stercorariidae",
+   "familyName": "Skuas and Jaegers"
+  },
+  {
+   "code": "parjae",
+   "commonName": "Parasitic Jaeger",
+   "scientificName": "Stercorarius parasiticus",
+   "family": "Stercorariidae",
+   "familyName": "Skuas and Jaegers"
+  },
+  {
+   "code": "pomjae",
+   "commonName": "Pomarine Jaeger",
+   "scientificName": "Stercorarius pomarinus",
+   "family": "Stercorariidae",
+   "familyName": "Skuas and Jaegers"
+  },
+  {
+   "code": "bkhgul",
+   "commonName": "Black-headed Gull",
+   "scientificName": "Chroicocephalus ridibundus",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "aleter1",
+   "commonName": "Aleutian Tern",
+   "scientificName": "Onychoprion aleuticus",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "briter1",
+   "commonName": "Bridled Tern",
+   "scientificName": "Onychoprion anaethetus",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "litter1",
+   "commonName": "Little Tern",
+   "scientificName": "Sternula albifrons",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "gubter2",
+   "commonName": "Gull-billed Tern",
+   "scientificName": "Gelochelidon nilotica",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "caster1",
+   "commonName": "Caspian Tern",
+   "scientificName": "Hydroprogne caspia",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "whiter2",
+   "commonName": "Whiskered Tern",
+   "scientificName": "Chlidonias hybrida",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "whwter",
+   "commonName": "White-winged Tern",
+   "scientificName": "Chlidonias leucopterus",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "comter",
+   "commonName": "Common Tern",
+   "scientificName": "Sterna hirundo",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "blnter1",
+   "commonName": "Black-naped Tern",
+   "scientificName": "Sterna sumatrana",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "lecter2",
+   "commonName": "Lesser Crested Tern",
+   "scientificName": "Thalasseus bengalensis",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "grcter1",
+   "commonName": "Greater Crested Tern",
+   "scientificName": "Thalasseus bergii",
+   "family": "Laridae",
+   "familyName": "Gulls, Terns, and Skimmers"
+  },
+  {
+   "code": "litgre1",
+   "commonName": "Little Grebe",
+   "scientificName": "Tachybaptus ruficollis",
+   "family": "Podicipedidae",
+   "familyName": "Grebes"
+  },
+  {
+   "code": "swspet",
+   "commonName": "Swinhoe's Storm-Petrel",
+   "scientificName": "Hydrobates monorhis",
+   "family": "Hydrobatidae",
+   "familyName": "Northern Storm-Petrels"
+  },
+  {
+   "code": "bulpet",
+   "commonName": "Bulwer's Petrel",
+   "scientificName": "Bulweria bulwerii",
+   "family": "Procellariidae",
+   "familyName": "Shearwaters and Petrels"
+  },
+  {
+   "code": "wetshe",
+   "commonName": "Wedge-tailed Shearwater",
+   "scientificName": "Ardenna pacifica",
+   "family": "Procellariidae",
+   "familyName": "Shearwaters and Petrels"
+  },
+  {
+   "code": "shtshe",
+   "commonName": "Short-tailed Shearwater",
+   "scientificName": "Ardenna tenuirostris",
+   "family": "Procellariidae",
+   "familyName": "Shearwaters and Petrels"
+  },
+  {
+   "code": "asiope1",
+   "commonName": "Asian Openbill",
+   "scientificName": "Anastomus oscitans",
+   "family": "Ciconiidae",
+   "familyName": "Storks"
+  },
+  {
+   "code": "lesadj1",
+   "commonName": "Lesser Adjutant",
+   "scientificName": "Leptoptilos javanicus",
+   "family": "Ciconiidae",
+   "familyName": "Storks"
+  },
+  {
+   "code": "milsto1",
+   "commonName": "Milky Stork",
+   "scientificName": "Mycteria cinerea",
+   "family": "Ciconiidae",
+   "familyName": "Storks"
+  },
+  {
+   "code": "paisto1",
+   "commonName": "Painted Stork",
+   "scientificName": "Mycteria leucocephala",
+   "family": "Ciconiidae",
+   "familyName": "Storks"
+  },
+  {
+   "code": "lesfri",
+   "commonName": "Lesser Frigatebird",
+   "scientificName": "Fregata ariel",
+   "family": "Fregatidae",
+   "familyName": "Frigatebirds"
+  },
+  {
+   "code": "chifri1",
+   "commonName": "Christmas Island Frigatebird",
+   "scientificName": "Fregata andrewsi",
+   "family": "Fregatidae",
+   "familyName": "Frigatebirds"
+  },
+  {
+   "code": "refboo",
+   "commonName": "Red-footed Booby",
+   "scientificName": "Sula sula",
+   "family": "Sulidae",
+   "familyName": "Boobies and Gannets"
+  },
+  {
+   "code": "brnboo",
+   "commonName": "Brown Booby",
+   "scientificName": "Sula leucogaster",
+   "family": "Sulidae",
+   "familyName": "Boobies and Gannets"
+  },
+  {
+   "code": "darter2",
+   "commonName": "Oriental Darter",
+   "scientificName": "Anhinga melanogaster",
+   "family": "Anhingidae",
+   "familyName": "Anhingas"
+  },
+  {
+   "code": "grecor",
+   "commonName": "Great Cormorant",
+   "scientificName": "Phalacrocorax carbo",
+   "family": "Phalacrocoracidae",
+   "familyName": "Cormorants and Shags"
+  },
+  {
+   "code": "gloibi",
+   "commonName": "Glossy Ibis",
+   "scientificName": "Plegadis falcinellus",
+   "family": "Threskiornithidae",
+   "familyName": "Ibises and Spoonbills"
+  },
+  {
+   "code": "blhibi1",
+   "commonName": "Black-headed Ibis",
+   "scientificName": "Threskiornis melanocephalus",
+   "family": "Threskiornithidae",
+   "familyName": "Ibises and Spoonbills"
+  },
+  {
+   "code": "blabit1",
+   "commonName": "Black Bittern",
+   "scientificName": "Botaurus flavicollis",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "cinbit1",
+   "commonName": "Cinnamon Bittern",
+   "scientificName": "Botaurus cinnamomeus",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "schbit1",
+   "commonName": "Schrenck's Bittern",
+   "scientificName": "Botaurus eurhythmus",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "yelbit",
+   "commonName": "Yellow Bittern",
+   "scientificName": "Botaurus sinensis",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "bcnher",
+   "commonName": "Black-crowned Night Heron",
+   "scientificName": "Nycticorax nycticorax",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "manher1",
+   "commonName": "Malayan Night Heron",
+   "scientificName": "Gorsachius melanolophus",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "pacreh1",
+   "commonName": "Pacific Reef-Heron",
+   "scientificName": "Egretta sacra",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "chiegr",
+   "commonName": "Chinese Egret",
+   "scientificName": "Egretta eulophotes",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "litegr",
+   "commonName": "Little Egret",
+   "scientificName": "Egretta garzetta",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "strher1",
+   "commonName": "Little Heron",
+   "scientificName": "Butorides atricapilla",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "inpher1",
+   "commonName": "Indian Pond-Heron",
+   "scientificName": "Ardeola grayii",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "chpher1",
+   "commonName": "Chinese Pond-Heron",
+   "scientificName": "Ardeola bacchus",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "japher1",
+   "commonName": "Javan Pond-Heron",
+   "scientificName": "Ardeola speciosa",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "categr2",
+   "commonName": "Eastern Cattle-Egret",
+   "scientificName": "Ardea coromanda",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "greegr",
+   "commonName": "Great Egret",
+   "scientificName": "Ardea alba",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "integr1",
+   "commonName": "Medium Egret",
+   "scientificName": "Ardea intermedia",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "graher1",
+   "commonName": "Gray Heron",
+   "scientificName": "Ardea cinerea",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "purher1",
+   "commonName": "Purple Heron",
+   "scientificName": "Ardea purpurea",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "grbher2",
+   "commonName": "Great-billed Heron",
+   "scientificName": "Ardea sumatrana",
+   "family": "Ardeidae",
+   "familyName": "Herons, Egrets, and Bitterns"
+  },
+  {
+   "code": "brnpel",
+   "commonName": "Brown Pelican",
+   "scientificName": "Pelecanus occidentalis",
+   "family": "Pelecanidae",
+   "familyName": "Pelicans"
+  },
+  {
+   "code": "grwpel1",
+   "commonName": "Great White Pelican",
+   "scientificName": "Pelecanus onocrotalus",
+   "family": "Pelecanidae",
+   "familyName": "Pelicans"
+  },
+  {
+   "code": "auspel1",
+   "commonName": "Australian Pelican",
+   "scientificName": "Pelecanus conspicillatus",
+   "family": "Pelecanidae",
+   "familyName": "Pelicans"
+  },
+  {
+   "code": "spbpel1",
+   "commonName": "Spot-billed Pelican",
+   "scientificName": "Pelecanus philippensis",
+   "family": "Pelecanidae",
+   "familyName": "Pelicans"
+  },
+  {
+   "code": "osprey",
+   "commonName": "Osprey",
+   "scientificName": "Pandion haliaetus",
+   "family": "Pandionidae",
+   "familyName": "Osprey"
+  },
+  {
+   "code": "bkskit1",
+   "commonName": "Black-winged Kite",
+   "scientificName": "Elanus caeruleus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "jerbaz1",
+   "commonName": "Jerdon's Baza",
+   "scientificName": "Aviceda jerdoni",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "blabaz1",
+   "commonName": "Black Baza",
+   "scientificName": "Aviceda leuphotes",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "orihob2",
+   "commonName": "Oriental Honey-buzzard",
+   "scientificName": "Pernis ptilorhynchus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "cinvul1",
+   "commonName": "Cinereous Vulture",
+   "scientificName": "Aegypius monachus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "himgri1",
+   "commonName": "Himalayan Griffon",
+   "scientificName": "Gyps himalayensis",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "crseag1",
+   "commonName": "Crested Serpent-Eagle",
+   "scientificName": "Spilornis cheela",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "shteag1",
+   "commonName": "Short-toed Snake-Eagle",
+   "scientificName": "Circaetus gallicus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "y00839",
+   "commonName": "Changeable Hawk-Eagle",
+   "scientificName": "Nisaetus cirrhatus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "rubeag2",
+   "commonName": "Rufous-bellied Eagle",
+   "scientificName": "Lophotriorchis kienerii",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "grseag1",
+   "commonName": "Greater Spotted Eagle",
+   "scientificName": "Clanga clanga",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "booeag1",
+   "commonName": "Booted Eagle",
+   "scientificName": "Hieraaetus pennatus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "steeag1",
+   "commonName": "Steppe Eagle",
+   "scientificName": "Aquila nipalensis",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "impeag1",
+   "commonName": "Eastern Imperial Eagle",
+   "scientificName": "Aquila heliaca",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "bathaw1",
+   "commonName": "Bat Hawk",
+   "scientificName": "Macheiramphus alcinus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "cregos1",
+   "commonName": "Crested Goshawk",
+   "scientificName": "Lophospiza trivirgata",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "besra1",
+   "commonName": "Besra",
+   "scientificName": "Tachyspiza virgata",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "japspa1",
+   "commonName": "Japanese Sparrowhawk",
+   "scientificName": "Tachyspiza gularis",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "shikra1",
+   "commonName": "Shikra",
+   "scientificName": "Tachyspiza badia",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "grfhaw1",
+   "commonName": "Chinese Sparrowhawk",
+   "scientificName": "Tachyspiza soloensis",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "eurspa1",
+   "commonName": "Eurasian Sparrowhawk",
+   "scientificName": "Accipiter nisus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "easmah1",
+   "commonName": "Eastern Marsh Harrier",
+   "scientificName": "Circus spilonotus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "piehar1",
+   "commonName": "Pied Harrier",
+   "scientificName": "Circus melanoleucos",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "blakit1",
+   "commonName": "Black Kite",
+   "scientificName": "Milvus migrans",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "brakit1",
+   "commonName": "Brahminy Kite",
+   "scientificName": "Haliastur indus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "wbseag1",
+   "commonName": "White-bellied Sea-Eagle",
+   "scientificName": "Icthyophaga leucogaster",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "gyhfie1",
+   "commonName": "Gray-headed Fish-Eagle",
+   "scientificName": "Icthyophaga ichthyaetus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "gyfbuz1",
+   "commonName": "Gray-faced Buzzard",
+   "scientificName": "Butastur indicus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "hrshaw",
+   "commonName": "Harris's Hawk",
+   "scientificName": "Parabuteo unicinctus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "combuz1",
+   "commonName": "Common Buzzard",
+   "scientificName": "Buteo buteo",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "combuz6",
+   "commonName": "Eastern Buzzard",
+   "scientificName": "Buteo japonicus",
+   "family": "Accipitridae",
+   "familyName": "Hawks, Eagles, and Kites"
+  },
+  {
+   "code": "eabowl1",
+   "commonName": "Eastern Barn Owl",
+   "scientificName": "Tyto javanica",
+   "family": "Tytonidae",
+   "familyName": "Barn-Owls"
+  },
+  {
+   "code": "cosowl1",
+   "commonName": "Collared Scops-Owl",
+   "scientificName": "Otus lettia",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "orsowl",
+   "commonName": "Oriental Scops-Owl",
+   "scientificName": "Otus sunia",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "bufowl2",
+   "commonName": "Buffy Fish-Owl",
+   "scientificName": "Ketupa ketupu",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "brfowl1",
+   "commonName": "Brown Fish-Owl",
+   "scientificName": "Ketupa zeylonensis",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "baeowl1",
+   "commonName": "Barred Eagle-Owl",
+   "scientificName": "Ketupa sumatrana",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "spwowl1",
+   "commonName": "Spotted Wood-Owl",
+   "scientificName": "Strix seloputo",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "brwowl1",
+   "commonName": "Brown Wood-Owl",
+   "scientificName": "Strix leptogrammica",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "sheowl",
+   "commonName": "Short-eared Owl",
+   "scientificName": "Asio flammeus",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "brnhao1",
+   "commonName": "Brown Boobook",
+   "scientificName": "Ninox scutulata",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "norboo1",
+   "commonName": "Northern Boobook",
+   "scientificName": "Ninox japonica",
+   "family": "Strigidae",
+   "familyName": "Owls"
+  },
+  {
+   "code": "grewoo2",
+   "commonName": "Green Woodhoopoe",
+   "scientificName": "Phoeniculus purpureus",
+   "family": "Phoeniculidae",
+   "familyName": "Woodhoopoes and Scimitarbills"
+  },
+  {
+   "code": "soghor1",
+   "commonName": "Southern Ground-Hornbill",
+   "scientificName": "Bucorvus leadbeateri",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "rebhor1",
+   "commonName": "Northern Red-billed Hornbill",
+   "scientificName": "Tockus erythrorhynchus",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "whchor2",
+   "commonName": "White-crowned Hornbill",
+   "scientificName": "Berenicornis comatus",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "truhor1",
+   "commonName": "Trumpeter Hornbill",
+   "scientificName": "Bycanistes bucinator",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "rhihor1",
+   "commonName": "Rhinoceros Hornbill",
+   "scientificName": "Buceros rhinoceros",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "grehor1",
+   "commonName": "Great Hornbill",
+   "scientificName": "Buceros bicornis",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "blahor1",
+   "commonName": "Black Hornbill",
+   "scientificName": "Anthracoceros malayanus",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "orphor1",
+   "commonName": "Oriental Pied-Hornbill",
+   "scientificName": "Anthracoceros albirostris",
+   "family": "Bucerotidae",
+   "familyName": "Hornbills"
+  },
+  {
+   "code": "btbeat2",
+   "commonName": "Blue-throated Bee-eater",
+   "scientificName": "Merops viridis",
+   "family": "Meropidae",
+   "familyName": "Bee-eaters"
+  },
+  {
+   "code": "btbeat1",
+   "commonName": "Blue-tailed Bee-eater",
+   "scientificName": "Merops philippinus",
+   "family": "Meropidae",
+   "familyName": "Bee-eaters"
+  },
+  {
+   "code": "comkin1",
+   "commonName": "Common Kingfisher",
+   "scientificName": "Alcedo atthis",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "blekin1",
+   "commonName": "Blue-eared Kingfisher",
+   "scientificName": "Alcedo meninting",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "bkbkin1",
+   "commonName": "Black-backed Dwarf-Kingfisher",
+   "scientificName": "Ceyx erithaca",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "rubkin1",
+   "commonName": "Rufous-backed Dwarf-Kingfisher",
+   "scientificName": "Ceyx rufidorsa",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "stbkin1",
+   "commonName": "Stork-billed Kingfisher",
+   "scientificName": "Pelargopsis capensis",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "rudkin1",
+   "commonName": "Ruddy Kingfisher",
+   "scientificName": "Halcyon coromanda",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "whtkin2",
+   "commonName": "White-throated Kingfisher",
+   "scientificName": "Halcyon smyrnensis",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "blckin1",
+   "commonName": "Black-capped Kingfisher",
+   "scientificName": "Halcyon pileata",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "colkin1",
+   "commonName": "Collared Kingfisher",
+   "scientificName": "Todiramphus chloris",
+   "family": "Alcedinidae",
+   "familyName": "Kingfishers"
+  },
+  {
+   "code": "dollar1",
+   "commonName": "Oriental Dollarbird",
+   "scientificName": "Eurystomus orientalis",
+   "family": "Coraciidae",
+   "familyName": "Rollers"
+  },
+  {
+   "code": "copbar1",
+   "commonName": "Coppersmith Barbet",
+   "scientificName": "Psilopogon haemacephalus",
+   "family": "Megalaimidae",
+   "familyName": "Asian Barbets"
+  },
+  {
+   "code": "recbar1",
+   "commonName": "Red-crowned Barbet",
+   "scientificName": "Psilopogon rafflesii",
+   "family": "Megalaimidae",
+   "familyName": "Asian Barbets"
+  },
+  {
+   "code": "linbar1",
+   "commonName": "Lineated Barbet",
+   "scientificName": "Psilopogon lineatus",
+   "family": "Megalaimidae",
+   "familyName": "Asian Barbets"
+  },
+  {
+   "code": "bncwoo2",
+   "commonName": "Sunda Pygmy Woodpecker",
+   "scientificName": "Yungipicus moluccensis",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "grefla1",
+   "commonName": "Greater Flameback",
+   "scientificName": "Chrysocolaptes guttacristatus",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "rufwoo2",
+   "commonName": "Rufous Woodpecker",
+   "scientificName": "Micropternus brachyurus",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "burwoo1",
+   "commonName": "Buff-rumped Woodpecker",
+   "scientificName": "Meiglyptes grammithorax",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "comfla1",
+   "commonName": "Common Flameback",
+   "scientificName": "Dinopium javanense",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "crwwoo1",
+   "commonName": "Crimson-winged Woodpecker",
+   "scientificName": "Picus puniceus",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "lacwoo1",
+   "commonName": "Laced Woodpecker",
+   "scientificName": "Picus vittatus",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "banwoo2",
+   "commonName": "Banded Woodpecker",
+   "scientificName": "Chrysophlegma miniaceum",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "grswoo1",
+   "commonName": "Great Slaty Woodpecker",
+   "scientificName": "Mulleripicus pulverulentus",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "whbwoo2",
+   "commonName": "White-bellied Woodpecker",
+   "scientificName": "Dryocopus javensis",
+   "family": "Picidae",
+   "familyName": "Woodpeckers"
+  },
+  {
+   "code": "bltfal1",
+   "commonName": "Black-thighed Falconet",
+   "scientificName": "Microhierax fringillarius",
+   "family": "Falconidae",
+   "familyName": "Falcons and Caracaras"
+  },
+  {
+   "code": "leskes1",
+   "commonName": "Lesser Kestrel",
+   "scientificName": "Falco naumanni",
+   "family": "Falconidae",
+   "familyName": "Falcons and Caracaras"
+  },
+  {
+   "code": "eurkes",
+   "commonName": "Eurasian Kestrel",
+   "scientificName": "Falco tinnunculus",
+   "family": "Falconidae",
+   "familyName": "Falcons and Caracaras"
+  },
+  {
+   "code": "amufal1",
+   "commonName": "Amur Falcon",
+   "scientificName": "Falco amurensis",
+   "family": "Falconidae",
+   "familyName": "Falcons and Caracaras"
+  },
+  {
+   "code": "eurhob",
+   "commonName": "Eurasian Hobby",
+   "scientificName": "Falco subbuteo",
+   "family": "Falconidae",
+   "familyName": "Falcons and Caracaras"
+  },
+  {
+   "code": "perfal",
+   "commonName": "Peregrine Falcon",
+   "scientificName": "Falco peregrinus",
+   "family": "Falconidae",
+   "familyName": "Falcons and Caracaras"
+  },
+  {
+   "code": "cockat",
+   "commonName": "Cockatiel",
+   "scientificName": "Nymphicus hollandicus",
+   "family": "Cacatuidae",
+   "familyName": "Cockatoos"
+  },
+  {
+   "code": "palcoc1",
+   "commonName": "Palm Cockatoo",
+   "scientificName": "Probosciger aterrimus",
+   "family": "Cacatuidae",
+   "familyName": "Cockatoos"
+  },
+  {
+   "code": "tancoc1",
+   "commonName": "Tanimbar Corella",
+   "scientificName": "Cacatua goffiniana",
+   "family": "Cacatuidae",
+   "familyName": "Cockatoos"
+  },
+  {
+   "code": "saccoc",
+   "commonName": "Salmon-crested Cockatoo",
+   "scientificName": "Cacatua moluccensis",
+   "family": "Cacatuidae",
+   "familyName": "Cockatoos"
+  },
+  {
+   "code": "succoc",
+   "commonName": "Sulphur-crested Cockatoo",
+   "scientificName": "Cacatua galerita",
+   "family": "Cacatuidae",
+   "familyName": "Cockatoos"
+  },
+  {
+   "code": "eclpar4",
+   "commonName": "Papuan Eclectus",
+   "scientificName": "Eclectus polychloros",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "blrpar1",
+   "commonName": "Blue-rumped Parrot",
+   "scientificName": "Psittinus cyanurus",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "alepar2",
+   "commonName": "Alexandrine Parakeet",
+   "scientificName": "Psittacula eupatria",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "rorpar",
+   "commonName": "Rose-ringed Parakeet",
+   "scientificName": "Psittacula krameri",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "blhpar3",
+   "commonName": "Blossom-headed Parakeet",
+   "scientificName": "Psittacula roseata",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "rebpar4",
+   "commonName": "Red-breasted Parakeet",
+   "scientificName": "Psittacula alexandri",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "lotpar2",
+   "commonName": "Long-tailed Parakeet",
+   "scientificName": "Psittacula longicauda",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "budger",
+   "commonName": "Budgerigar",
+   "scientificName": "Melopsittacus undulatus",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "blclor1",
+   "commonName": "Black-capped Lory",
+   "scientificName": "Lorius lory",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "blslor1",
+   "commonName": "Blue-streaked Lory",
+   "scientificName": "Trichoglossus reticulatus",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "redlor1",
+   "commonName": "Red Lory",
+   "scientificName": "Trichoglossus borneus",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "railor4",
+   "commonName": "Coconut Lorikeet",
+   "scientificName": "Trichoglossus haematodus",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "bchpar1",
+   "commonName": "Blue-crowned Hanging-Parrot",
+   "scientificName": "Loriculus galgulus",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "peflov",
+   "commonName": "Rosy-faced Lovebird",
+   "scientificName": "Agapornis roseicollis",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "fislov1",
+   "commonName": "Fischer's Lovebird",
+   "scientificName": "Agapornis fischeri",
+   "family": "Psittaculidae",
+   "familyName": "Old World Parrots"
+  },
+  {
+   "code": "grepar",
+   "commonName": "Gray Parrot",
+   "scientificName": "Psittacus erithacus",
+   "family": "Psittacidae",
+   "familyName": "New World and African Parrots"
+  },
+  {
+   "code": "monpar",
+   "commonName": "Monk Parakeet",
+   "scientificName": "Myiopsitta monachus",
+   "family": "Psittacidae",
+   "familyName": "New World and African Parrots"
+  },
+  {
+   "code": "ywcpar",
+   "commonName": "Yellow-crowned Amazon",
+   "scientificName": "Amazona ochrocephala",
+   "family": "Psittacidae",
+   "familyName": "New World and African Parrots"
+  },
+  {
+   "code": "baymac",
+   "commonName": "Blue-and-yellow Macaw",
+   "scientificName": "Ara ararauna",
+   "family": "Psittacidae",
+   "familyName": "New World and African Parrots"
+  },
+  {
+   "code": "resmac2",
+   "commonName": "Red-shouldered Macaw",
+   "scientificName": "Diopsittaca nobilis",
+   "family": "Psittacidae",
+   "familyName": "New World and African Parrots"
+  },
+  {
+   "code": "grebro1",
+   "commonName": "Green Broadbill",
+   "scientificName": "Calyptomena viridis",
+   "family": "Calyptomenidae",
+   "familyName": "African and Green Broadbills"
+  },
+  {
+   "code": "barbro3",
+   "commonName": "Black-and-red Broadbill",
+   "scientificName": "Cymbirhynchus macrorhynchos",
+   "family": "Eurylaimidae",
+   "familyName": "Asian and Grauer's Broadbills"
+  },
+  {
+   "code": "blwpit1",
+   "commonName": "Blue-winged Pitta",
+   "scientificName": "Pitta moluccensis",
+   "family": "Pittidae",
+   "familyName": "Pittas"
+  },
+  {
+   "code": "faipit1",
+   "commonName": "Fairy Pitta",
+   "scientificName": "Pitta nympha",
+   "family": "Pittidae",
+   "familyName": "Pittas"
+  },
+  {
+   "code": "wehpit1",
+   "commonName": "Western Hooded Pitta",
+   "scientificName": "Pitta sordida",
+   "family": "Pittidae",
+   "familyName": "Pittas"
+  },
+  {
+   "code": "manpit1",
+   "commonName": "Mangrove Pitta",
+   "scientificName": "Pitta megarhyncha",
+   "family": "Pittidae",
+   "familyName": "Pittas"
+  },
+  {
+   "code": "gobger1",
+   "commonName": "Golden-bellied Gerygone",
+   "scientificName": "Gerygone sulphurea",
+   "family": "Acanthizidae",
+   "familyName": "Thornbills and Allies"
+  },
+  {
+   "code": "scamin1",
+   "commonName": "Scarlet Minivet",
+   "scientificName": "Pericrocotus speciosus",
+   "family": "Campephagidae",
+   "familyName": "Cuckooshrikes"
+  },
+  {
+   "code": "ashmin1",
+   "commonName": "Ashy Minivet",
+   "scientificName": "Pericrocotus divaricatus",
+   "family": "Campephagidae",
+   "familyName": "Cuckooshrikes"
+  },
+  {
+   "code": "pietri1",
+   "commonName": "Pied Triller",
+   "scientificName": "Lalage nigra",
+   "family": "Campephagidae",
+   "familyName": "Cuckooshrikes"
+  },
+  {
+   "code": "lescus1",
+   "commonName": "Lesser Cuckooshrike",
+   "scientificName": "Lalage fimbriata",
+   "family": "Campephagidae",
+   "familyName": "Cuckooshrikes"
+  },
+  {
+   "code": "whbyuh1",
+   "commonName": "White-bellied Erpornis",
+   "scientificName": "Erpornis zantholeuca",
+   "family": "Vireonidae",
+   "familyName": "Vireos, Shrike-Babblers, and Erpornis"
+  },
+  {
+   "code": "manwhi1",
+   "commonName": "Mangrove Whistler",
+   "scientificName": "Pachycephala cinerea",
+   "family": "Pachycephalidae",
+   "familyName": "Whistlers and Allies"
+  },
+  {
+   "code": "blnori1",
+   "commonName": "Black-naped Oriole",
+   "scientificName": "Oriolus chinensis",
+   "family": "Oriolidae",
+   "familyName": "Old World Orioles"
+  },
+  {
+   "code": "larwoo1",
+   "commonName": "Large Woodshrike",
+   "scientificName": "Tephrodornis virgatus",
+   "family": "Vangidae",
+   "familyName": "Vangas, Helmetshrikes, and Allies"
+  },
+  {
+   "code": "bwfshr2",
+   "commonName": "Black-winged Flycatcher-shrike",
+   "scientificName": "Hemipus hirundinaceus",
+   "family": "Vangidae",
+   "familyName": "Vangas, Helmetshrikes, and Allies"
+  },
+  {
+   "code": "comior1",
+   "commonName": "Common Iora",
+   "scientificName": "Aegithina tiphia",
+   "family": "Aegithinidae",
+   "familyName": "Ioras"
+  },
+  {
+   "code": "piefan1",
+   "commonName": "Sunda Pied-Fantail",
+   "scientificName": "Rhipidura javanica",
+   "family": "Rhipiduridae",
+   "familyName": "Fantails"
+  },
+  {
+   "code": "bladro1",
+   "commonName": "Black Drongo",
+   "scientificName": "Dicrurus macrocercus",
+   "family": "Dicruridae",
+   "familyName": "Drongos"
+  },
+  {
+   "code": "ashdro1",
+   "commonName": "Ashy Drongo",
+   "scientificName": "Dicrurus leucophaeus",
+   "family": "Dicruridae",
+   "familyName": "Drongos"
+  },
+  {
+   "code": "crbdro1",
+   "commonName": "Crow-billed Drongo",
+   "scientificName": "Dicrurus annectens",
+   "family": "Dicruridae",
+   "familyName": "Drongos"
+  },
+  {
+   "code": "hacdro1",
+   "commonName": "Hair-crested Drongo",
+   "scientificName": "Dicrurus hottentottus",
+   "family": "Dicruridae",
+   "familyName": "Drongos"
+  },
+  {
+   "code": "grtdro1",
+   "commonName": "Greater Racket-tailed Drongo",
+   "scientificName": "Dicrurus paradiseus",
+   "family": "Dicruridae",
+   "familyName": "Drongos"
+  },
+  {
+   "code": "kbopar1",
+   "commonName": "King Bird-of-Paradise",
+   "scientificName": "Cicinnurus regius",
+   "family": "Paradisaeidae",
+   "familyName": "Birds-of-Paradise"
+  },
+  {
+   "code": "blnmon1",
+   "commonName": "Black-naped Monarch",
+   "scientificName": "Hypothymis azurea",
+   "family": "Monarchidae",
+   "familyName": "Monarch Flycatchers"
+  },
+  {
+   "code": "japfly1",
+   "commonName": "Black Paradise-Flycatcher",
+   "scientificName": "Terpsiphone atrocaudata",
+   "family": "Monarchidae",
+   "familyName": "Monarch Flycatchers"
+  },
+  {
+   "code": "amupaf1",
+   "commonName": "Amur Paradise-Flycatcher",
+   "scientificName": "Terpsiphone incei",
+   "family": "Monarchidae",
+   "familyName": "Monarch Flycatchers"
+  },
+  {
+   "code": "blypaf1",
+   "commonName": "Blyth's Paradise-Flycatcher",
+   "scientificName": "Terpsiphone affinis",
+   "family": "Monarchidae",
+   "familyName": "Monarch Flycatchers"
+  },
+  {
+   "code": "aspfly1",
+   "commonName": "Indian Paradise-Flycatcher",
+   "scientificName": "Terpsiphone paradisi",
+   "family": "Monarchidae",
+   "familyName": "Monarch Flycatchers"
+  },
+  {
+   "code": "tigshr1",
+   "commonName": "Tiger Shrike",
+   "scientificName": "Lanius tigrinus",
+   "family": "Laniidae",
+   "familyName": "Shrikes"
+  },
+  {
+   "code": "brnshr",
+   "commonName": "Brown Shrike",
+   "scientificName": "Lanius cristatus",
+   "family": "Laniidae",
+   "familyName": "Shrikes"
+  },
+  {
+   "code": "lotshr1",
+   "commonName": "Long-tailed Shrike",
+   "scientificName": "Lanius schach",
+   "family": "Laniidae",
+   "familyName": "Shrikes"
+  },
+  {
+   "code": "rbbmag",
+   "commonName": "Red-billed Blue-Magpie",
+   "scientificName": "Urocissa erythroryncha",
+   "family": "Corvidae",
+   "familyName": "Crows, Jays, and Magpies"
+  },
+  {
+   "code": "orimag1",
+   "commonName": "Oriental Magpie",
+   "scientificName": "Pica serica",
+   "family": "Corvidae",
+   "familyName": "Crows, Jays, and Magpies"
+  },
+  {
+   "code": "eurmag1",
+   "commonName": "Eurasian Magpie",
+   "scientificName": "Pica pica",
+   "family": "Corvidae",
+   "familyName": "Crows, Jays, and Magpies"
+  },
+  {
+   "code": "houcro1",
+   "commonName": "House Crow",
+   "scientificName": "Corvus splendens",
+   "family": "Corvidae",
+   "familyName": "Crows, Jays, and Magpies"
+  },
+  {
+   "code": "labcro1",
+   "commonName": "Large-billed Crow",
+   "scientificName": "Corvus macrorhynchos",
+   "family": "Corvidae",
+   "familyName": "Crows, Jays, and Magpies"
+  },
+  {
+   "code": "piecro1",
+   "commonName": "Pied Crow",
+   "scientificName": "Corvus albus",
+   "family": "Corvidae",
+   "familyName": "Crows, Jays, and Magpies"
+  },
+  {
+   "code": "cintit13",
+   "commonName": "Asian Tit",
+   "scientificName": "Parus cinereus",
+   "family": "Paridae",
+   "familyName": "Tits, Chickadees, and Titmice"
+  },
+  {
+   "code": "skylar",
+   "commonName": "Eurasian Skylark",
+   "scientificName": "Alauda arvensis",
+   "family": "Alaudidae",
+   "familyName": "Larks"
+  },
+  {
+   "code": "comtai1",
+   "commonName": "Common Tailorbird",
+   "scientificName": "Orthotomus sutorius",
+   "family": "Cisticolidae",
+   "familyName": "Cisticolas and Allies"
+  },
+  {
+   "code": "dantai1",
+   "commonName": "Dark-necked Tailorbird",
+   "scientificName": "Orthotomus atrogularis",
+   "family": "Cisticolidae",
+   "familyName": "Cisticolas and Allies"
+  },
+  {
+   "code": "ashtai1",
+   "commonName": "Ashy Tailorbird",
+   "scientificName": "Orthotomus ruficeps",
+   "family": "Cisticolidae",
+   "familyName": "Cisticolas and Allies"
+  },
+  {
+   "code": "ruttai1",
+   "commonName": "Rufous-tailed Tailorbird",
+   "scientificName": "Orthotomus sericeus",
+   "family": "Cisticolidae",
+   "familyName": "Cisticolas and Allies"
+  },
+  {
+   "code": "yebpri1",
+   "commonName": "Yellow-bellied Prinia",
+   "scientificName": "Prinia flaviventris",
+   "family": "Cisticolidae",
+   "familyName": "Cisticolas and Allies"
+  },
+  {
+   "code": "zitcis1",
+   "commonName": "Zitting Cisticola",
+   "scientificName": "Cisticola juncidis",
+   "family": "Cisticolidae",
+   "familyName": "Cisticolas and Allies"
+  },
+  {
+   "code": "boowar1",
+   "commonName": "Booted Warbler",
+   "scientificName": "Iduna caligata",
+   "family": "Acrocephalidae",
+   "familyName": "Reed Warblers and Allies"
+  },
+  {
+   "code": "bbrwar1",
+   "commonName": "Black-browed Reed Warbler",
+   "scientificName": "Acrocephalus bistrigiceps",
+   "family": "Acrocephalidae",
+   "familyName": "Reed Warblers and Allies"
+  },
+  {
+   "code": "orrwar1",
+   "commonName": "Oriental Reed Warbler",
+   "scientificName": "Acrocephalus orientalis",
+   "family": "Acrocephalidae",
+   "familyName": "Reed Warblers and Allies"
+  },
+  {
+   "code": "pagwar1",
+   "commonName": "Pallas's Grasshopper Warbler",
+   "scientificName": "Helopsaltes certhiola",
+   "family": "Locustellidae",
+   "familyName": "Grassbirds and Allies"
+  },
+  {
+   "code": "lanwar",
+   "commonName": "Lanceolated Warbler",
+   "scientificName": "Locustella lanceolata",
+   "family": "Locustellidae",
+   "familyName": "Grassbirds and Allies"
+  },
+  {
+   "code": "banswa",
+   "commonName": "Bank Swallow",
+   "scientificName": "Riparia riparia",
+   "family": "Hirundinidae",
+   "familyName": "Swallows"
+  },
+  {
+   "code": "pacswa1",
+   "commonName": "Pacific Swallow",
+   "scientificName": "Hirundo javanica",
+   "family": "Hirundinidae",
+   "familyName": "Swallows"
+  },
+  {
+   "code": "barswa",
+   "commonName": "Barn Swallow",
+   "scientificName": "Hirundo rustica",
+   "family": "Hirundinidae",
+   "familyName": "Swallows"
+  },
+  {
+   "code": "comhom2",
+   "commonName": "Siberian House-Martin",
+   "scientificName": "Delichon lagopodum",
+   "family": "Hirundinidae",
+   "familyName": "Swallows"
+  },
+  {
+   "code": "ashmar1",
+   "commonName": "Asian House-Martin",
+   "scientificName": "Delichon dasypus",
+   "family": "Hirundinidae",
+   "familyName": "Swallows"
+  },
+  {
+   "code": "y00621",
+   "commonName": "Eastern Red-rumped Swallow",
+   "scientificName": "Cecropis daurica",
+   "family": "Hirundinidae",
+   "familyName": "Swallows"
+  },
+  {
+   "code": "cinbul1",
+   "commonName": "Cinereous Bulbul",
+   "scientificName": "Hemixos cinereus",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "strbul1",
+   "commonName": "Streaked Bulbul",
+   "scientificName": "Ixos malaccensis",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "bawbul2",
+   "commonName": "Black-and-white Bulbul",
+   "scientificName": "Microtarsus melanoleucos",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "blhbul1",
+   "commonName": "Black-headed Bulbul",
+   "scientificName": "Microtarsus melanocephalos",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "blcbul2",
+   "commonName": "Black-crested Bulbul",
+   "scientificName": "Rubigula flaviventris",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "crvbul1",
+   "commonName": "Cream-vented Bulbul",
+   "scientificName": "Pycnonotus simplex",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "olwbul9",
+   "commonName": "Olive-winged Bulbul",
+   "scientificName": "Pycnonotus plumosus",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "reebul1",
+   "commonName": "Red-eyed Bulbul",
+   "scientificName": "Pycnonotus brunneus",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "sttbul3",
+   "commonName": "Stripe-throated Bulbul",
+   "scientificName": "Pycnonotus finlaysoni",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "livbul1",
+   "commonName": "Light-vented Bulbul",
+   "scientificName": "Pycnonotus sinensis",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "rewbul",
+   "commonName": "Red-whiskered Bulbul",
+   "scientificName": "Pycnonotus jocosus",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "yevbul1",
+   "commonName": "Yellow-vented Bulbul",
+   "scientificName": "Pycnonotus goiavier",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "sohbul1",
+   "commonName": "Sooty-headed Bulbul",
+   "scientificName": "Pycnonotus aurigaster",
+   "family": "Pycnonotidae",
+   "familyName": "Bulbuls"
+  },
+  {
+   "code": "yebwar3",
+   "commonName": "Yellow-browed Warbler",
+   "scientificName": "Phylloscopus inornatus",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "duswar",
+   "commonName": "Dusky Warbler",
+   "scientificName": "Phylloscopus fuscatus",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "wlwwar",
+   "commonName": "Willow Warbler",
+   "scientificName": "Phylloscopus trochilus",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "eacwar1",
+   "commonName": "Eastern Crowned Warbler",
+   "scientificName": "Phylloscopus coronatus",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "grewar2",
+   "commonName": "Two-barred Warbler",
+   "scientificName": "Phylloscopus plumbeitarsus",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "pllwar1",
+   "commonName": "Pale-legged Leaf Warbler",
+   "scientificName": "Phylloscopus tenellipes",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "salwar1",
+   "commonName": "Sakhalin Leaf Warbler",
+   "scientificName": "Phylloscopus borealoides",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "arcwar1",
+   "commonName": "Arctic Warbler",
+   "scientificName": "Phylloscopus borealis",
+   "family": "Phylloscopidae",
+   "familyName": "Leaf Warblers"
+  },
+  {
+   "code": "swiwhe1",
+   "commonName": "Swinhoe's White-eye",
+   "scientificName": "Zosterops simplex",
+   "family": "Zosteropidae",
+   "familyName": "White-eyes, Yuhinas, and Allies"
+  },
+  {
+   "code": "sttbab1",
+   "commonName": "Pin-striped Tit-Babbler",
+   "scientificName": "Mixornis gularis",
+   "family": "Timaliidae",
+   "familyName": "Tree-Babblers, Scimitar-Babblers, and Allies"
+  },
+  {
+   "code": "chwbab1",
+   "commonName": "Chestnut-winged Babbler",
+   "scientificName": "Cyanoderma erythropterum",
+   "family": "Timaliidae",
+   "familyName": "Tree-Babblers, Scimitar-Babblers, and Allies"
+  },
+  {
+   "code": "shtbab1",
+   "commonName": "Short-tailed Babbler",
+   "scientificName": "Pellorneum malaccense",
+   "family": "Pellorneidae",
+   "familyName": "Ground Babblers and Allies"
+  },
+  {
+   "code": "whcbab1",
+   "commonName": "White-chested Babbler",
+   "scientificName": "Pellorneum rostratum",
+   "family": "Pellorneidae",
+   "familyName": "Ground Babblers and Allies"
+  },
+  {
+   "code": "abbbab1",
+   "commonName": "Abbott's Babbler",
+   "scientificName": "Malacocincla abbotti",
+   "family": "Pellorneidae",
+   "familyName": "Ground Babblers and Allies"
+  },
+  {
+   "code": "melthr",
+   "commonName": "Chinese Hwamei",
+   "scientificName": "Garrulax canorus",
+   "family": "Leiothrichidae",
+   "familyName": "Laughingthrushes and Allies"
+  },
+  {
+   "code": "whclau2",
+   "commonName": "White-crested Laughingthrush",
+   "scientificName": "Garrulax leucolophus",
+   "family": "Leiothrichidae",
+   "familyName": "Laughingthrushes and Allies"
+  },
+  {
+   "code": "bltlau1",
+   "commonName": "Black-throated Laughingthrush",
+   "scientificName": "Pterorhinus chinensis",
+   "family": "Leiothrichidae",
+   "familyName": "Laughingthrushes and Allies"
+  },
+  {
+   "code": "gnlthr",
+   "commonName": "Greater Necklaced Laughingthrush",
+   "scientificName": "Pterorhinus pectoralis",
+   "family": "Leiothrichidae",
+   "familyName": "Laughingthrushes and Allies"
+  },
+  {
+   "code": "asgsta1",
+   "commonName": "Asian Glossy Starling",
+   "scientificName": "Aplonis panayensis",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "hilmyn",
+   "commonName": "Common Hill Myna",
+   "scientificName": "Gracula religiosa",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "eursta",
+   "commonName": "European Starling",
+   "scientificName": "Sturnus vulgaris",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "rossta2",
+   "commonName": "Rosy Starling",
+   "scientificName": "Pastor roseus",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "dausta1",
+   "commonName": "Daurian Starling",
+   "scientificName": "Agropsar sturninus",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "chcsta1",
+   "commonName": "Chestnut-cheeked Starling",
+   "scientificName": "Agropsar philippensis",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "bkcsta1",
+   "commonName": "Black-collared Starling",
+   "scientificName": "Gracupica nigricollis",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "aspsta7",
+   "commonName": "Siamese Pied Starling",
+   "scientificName": "Gracupica floweri",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "whssta2",
+   "commonName": "White-shouldered Starling",
+   "scientificName": "Sturnia sinensis",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "brasta1",
+   "commonName": "Brahminy Starling",
+   "scientificName": "Sturnia pagodarum",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "rebsta1",
+   "commonName": "Red-billed Starling",
+   "scientificName": "Spodiopsar sericeus",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "whcsta1",
+   "commonName": "White-cheeked Starling",
+   "scientificName": "Spodiopsar cineraceus",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "commyn",
+   "commonName": "Common Myna",
+   "scientificName": "Acridotheres tristis",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "vibsta4",
+   "commonName": "Vinous-breasted Myna",
+   "scientificName": "Acridotheres leucocephalus",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "whvmyn",
+   "commonName": "Javan Myna",
+   "scientificName": "Acridotheres javanicus",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "rewsta1",
+   "commonName": "Red-winged Starling",
+   "scientificName": "Onychognathus morio",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "supsta1",
+   "commonName": "Superb Starling",
+   "scientificName": "Lamprotornis superbus",
+   "family": "Sturnidae",
+   "familyName": "Starlings"
+  },
+  {
+   "code": "scathr2",
+   "commonName": "White's Thrush",
+   "scientificName": "Zoothera aurea",
+   "family": "Turdidae",
+   "familyName": "Thrushes and Allies"
+  },
+  {
+   "code": "sibthr1",
+   "commonName": "Siberian Thrush",
+   "scientificName": "Geokichla sibirica",
+   "family": "Turdidae",
+   "familyName": "Thrushes and Allies"
+  },
+  {
+   "code": "orhthr1",
+   "commonName": "Orange-headed Thrush",
+   "scientificName": "Geokichla citrina",
+   "family": "Turdidae",
+   "familyName": "Thrushes and Allies"
+  },
+  {
+   "code": "chibla1",
+   "commonName": "Chinese Blackbird",
+   "scientificName": "Turdus mandarinus",
+   "family": "Turdidae",
+   "familyName": "Thrushes and Allies"
+  },
+  {
+   "code": "eyethr",
+   "commonName": "Eyebrowed Thrush",
+   "scientificName": "Turdus obscurus",
+   "family": "Turdidae",
+   "familyName": "Thrushes and Allies"
+  },
+  {
+   "code": "gysfly1",
+   "commonName": "Gray-streaked Flycatcher",
+   "scientificName": "Muscicapa griseisticta",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "dasfly",
+   "commonName": "Dark-sided Flycatcher",
+   "scientificName": "Muscicapa sibirica",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "ferfly1",
+   "commonName": "Ferruginous Flycatcher",
+   "scientificName": "Muscicapa ferruginea",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "asbfly",
+   "commonName": "Asian Brown Flycatcher",
+   "scientificName": "Muscicapa dauurica",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "brbfly2",
+   "commonName": "Brown-breasted Flycatcher",
+   "scientificName": "Muscicapa muttui",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "bnsfly1",
+   "commonName": "Brown-streaked Flycatcher",
+   "scientificName": "Muscicapa williamsoni",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "spofly2",
+   "commonName": "Spotted Flycatcher",
+   "scientificName": "Muscicapa striata",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "magrob",
+   "commonName": "Oriental Magpie-Robin",
+   "scientificName": "Copsychus saularis",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "whrsha",
+   "commonName": "White-rumped Shama",
+   "scientificName": "Copsychus malabaricus",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "bawfly2",
+   "commonName": "Blue-and-white Flycatcher",
+   "scientificName": "Cyanoptila cyanomelana",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "zapfly1",
+   "commonName": "Zappey's Flycatcher",
+   "scientificName": "Cyanoptila cumatilis",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "butfly2",
+   "commonName": "Chinese Blue Flycatcher",
+   "scientificName": "Cyornis glaucicomans",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "mabfly2",
+   "commonName": "Mangrove Blue Flycatcher",
+   "scientificName": "Cyornis rufigastra",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "bncjuf1",
+   "commonName": "Brown-chested Jungle Flycatcher",
+   "scientificName": "Cyornis brunneatus",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "sibrob",
+   "commonName": "Siberian Blue Robin",
+   "scientificName": "Larvivora cyane",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "comnig1",
+   "commonName": "Common Nightingale",
+   "scientificName": "Luscinia megarhynchos",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "bluwht1",
+   "commonName": "Chinese Whistling-Thrush",
+   "scientificName": "Myophonus caeruleus",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "korfly1",
+   "commonName": "Yellow-rumped Flycatcher",
+   "scientificName": "Ficedula zanthopygia",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "narfly1",
+   "commonName": "Green-backed Flycatcher",
+   "scientificName": "Ficedula elisae",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "narfly2",
+   "commonName": "Narcissus Flycatcher",
+   "scientificName": "Ficedula narcissina",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "mugfly",
+   "commonName": "Mugimaki Flycatcher",
+   "scientificName": "Ficedula mugimaki",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "taifly1",
+   "commonName": "Taiga Flycatcher",
+   "scientificName": "Ficedula albicilla",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "blared1",
+   "commonName": "Black Redstart",
+   "scientificName": "Phoenicurus ochruros",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "daured1",
+   "commonName": "Daurian Redstart",
+   "scientificName": "Phoenicurus auroreus",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "wtrthr1",
+   "commonName": "White-throated Rock-Thrush",
+   "scientificName": "Monticola gularis",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "burthr",
+   "commonName": "Blue Rock-Thrush",
+   "scientificName": "Monticola solitarius",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "stonec7",
+   "commonName": "Amur Stonechat",
+   "scientificName": "Saxicola stejnegeri",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "piebus1",
+   "commonName": "Pied Bushchat",
+   "scientificName": "Saxicola caprata",
+   "family": "Muscicapidae",
+   "familyName": "Old World Flycatchers"
+  },
+  {
+   "code": "crbflo1",
+   "commonName": "Crimson-breasted Flowerpecker",
+   "scientificName": "Prionochilus percussus",
+   "family": "Dicaeidae",
+   "familyName": "Flowerpeckers"
+  },
+  {
+   "code": "scbflo2",
+   "commonName": "Scarlet-breasted Flowerpecker",
+   "scientificName": "Prionochilus thoracicus",
+   "family": "Dicaeidae",
+   "familyName": "Flowerpeckers"
+  },
+  {
+   "code": "thbflo1",
+   "commonName": "Thick-billed Flowerpecker",
+   "scientificName": "Pachyglossa agilis",
+   "family": "Dicaeidae",
+   "familyName": "Flowerpeckers"
+  },
+  {
+   "code": "yevflo1",
+   "commonName": "Yellow-vented Flowerpecker",
+   "scientificName": "Pachyglossa chrysorrhea",
+   "family": "Dicaeidae",
+   "familyName": "Flowerpeckers"
+  },
+  {
+   "code": "orbflo1",
+   "commonName": "Orange-bellied Flowerpecker",
+   "scientificName": "Dicaeum trigonostigma",
+   "family": "Dicaeidae",
+   "familyName": "Flowerpeckers"
+  },
+  {
+   "code": "scbflo1",
+   "commonName": "Scarlet-backed Flowerpecker",
+   "scientificName": "Dicaeum cruentatum",
+   "family": "Dicaeidae",
+   "familyName": "Flowerpeckers"
+  },
+  {
+   "code": "rucsun2",
+   "commonName": "Ruby-cheeked Sunbird",
+   "scientificName": "Chalcoparia singalensis",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "pltsun2",
+   "commonName": "Brown-throated Sunbird",
+   "scientificName": "Anthreptes malacensis",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "vahsun1",
+   "commonName": "Van Hasselt's Sunbird",
+   "scientificName": "Leptocoma brasiliana",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "cotsun2",
+   "commonName": "Copper-throated Sunbird",
+   "scientificName": "Leptocoma calcostetha",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "olbsun4",
+   "commonName": "Ornate Sunbird",
+   "scientificName": "Cinnyris ornatus",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "bltsun1",
+   "commonName": "Black-throated Sunbird",
+   "scientificName": "Aethopyga saturata",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "eacsun1",
+   "commonName": "Crimson Sunbird",
+   "scientificName": "Aethopyga siparaja",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "thbspi1",
+   "commonName": "Thick-billed Spiderhunter",
+   "scientificName": "Arachnothera crassirostris",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "litspi1",
+   "commonName": "Little Spiderhunter",
+   "scientificName": "Arachnothera longirostra",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "yeespi1",
+   "commonName": "Yellow-eared Spiderhunter",
+   "scientificName": "Arachnothera chrysogenys",
+   "family": "Nectariniidae",
+   "familyName": "Sunbirds and Spiderhunters"
+  },
+  {
+   "code": "asfblu1",
+   "commonName": "Asian Fairy-bluebird",
+   "scientificName": "Irena puella",
+   "family": "Irenidae",
+   "familyName": "Fairy-bluebirds"
+  },
+  {
+   "code": "leglea1",
+   "commonName": "Lesser Green Leafbird",
+   "scientificName": "Chloropsis cyanopogon",
+   "family": "Chloropseidae",
+   "familyName": "Leafbirds"
+  },
+  {
+   "code": "blwlea1",
+   "commonName": "Blue-winged Leafbird",
+   "scientificName": "Chloropsis moluccensis",
+   "family": "Chloropseidae",
+   "familyName": "Leafbirds"
+  },
+  {
+   "code": "goflea1",
+   "commonName": "Golden-fronted Leafbird",
+   "scientificName": "Chloropsis aurifrons",
+   "family": "Chloropseidae",
+   "familyName": "Leafbirds"
+  },
+  {
+   "code": "vimwea1",
+   "commonName": "Vitelline Masked-Weaver",
+   "scientificName": "Ploceus vitellinus",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "vilwea1",
+   "commonName": "Village Weaver",
+   "scientificName": "Ploceus cucullatus",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "blhwea1",
+   "commonName": "Black-headed Weaver",
+   "scientificName": "Ploceus melanocephalus",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "gobwea1",
+   "commonName": "Golden-backed Weaver",
+   "scientificName": "Ploceus jacksoni",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "strwea2",
+   "commonName": "Streaked Weaver",
+   "scientificName": "Ploceus manyar",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "baywea1",
+   "commonName": "Baya Weaver",
+   "scientificName": "Ploceus philippinus",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "asgwea2",
+   "commonName": "Asian Golden Weaver",
+   "scientificName": "Ploceus hypoxanthus",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "rehque1",
+   "commonName": "Red-headed Quelea",
+   "scientificName": "Quelea erythrops",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "orabis1",
+   "commonName": "Northern Red Bishop",
+   "scientificName": "Euplectes franciscanus",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "redbis",
+   "commonName": "Southern Red Bishop",
+   "scientificName": "Euplectes orix",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "zanbis1",
+   "commonName": "Zanzibar Red Bishop",
+   "scientificName": "Euplectes nigroventris",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "blwbis1",
+   "commonName": "Black-winged Bishop",
+   "scientificName": "Euplectes hordeaceus",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "yecbis",
+   "commonName": "Yellow-crowned Bishop",
+   "scientificName": "Euplectes afer",
+   "family": "Ploceidae",
+   "familyName": "Weavers and Allies"
+  },
+  {
+   "code": "zebfin2",
+   "commonName": "Zebra Finch",
+   "scientificName": "Taeniopygia guttata",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "broman1",
+   "commonName": "Bronze Mannikin",
+   "scientificName": "Spermestes cucullata",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "magman1",
+   "commonName": "Magpie Mannikin",
+   "scientificName": "Spermestes fringilloides",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "bawman1",
+   "commonName": "Black-and-white Mannikin",
+   "scientificName": "Spermestes bicolor",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "indsil",
+   "commonName": "Indian Silverbill",
+   "scientificName": "Euodice malabarica",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "nutman",
+   "commonName": "Scaly-breasted Munia",
+   "scientificName": "Lonchura punctulata",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "whrmun",
+   "commonName": "White-rumped Munia",
+   "scientificName": "Lonchura striata",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "javmun1",
+   "commonName": "Javan Munia",
+   "scientificName": "Lonchura leucogastroides",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "chemun",
+   "commonName": "Chestnut Munia",
+   "scientificName": "Lonchura atricapilla",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "whcmun1",
+   "commonName": "White-capped Munia",
+   "scientificName": "Lonchura ferruginosa",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "whhmun1",
+   "commonName": "White-headed Munia",
+   "scientificName": "Lonchura maja",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "orcwax",
+   "commonName": "Orange-cheeked Waxbill",
+   "scientificName": "Estrilda melpoda",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "comwax",
+   "commonName": "Common Waxbill",
+   "scientificName": "Estrilda astrild",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "bkrwax",
+   "commonName": "Black-rumped Waxbill",
+   "scientificName": "Estrilda troglodytes",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "crrwax1",
+   "commonName": "Crimson-rumped Waxbill",
+   "scientificName": "Estrilda rhodopyga",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "cutthr1",
+   "commonName": "Cut-throat Finch",
+   "scientificName": "Amadina fasciata",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "zebwax2",
+   "commonName": "Zebra Waxbill",
+   "scientificName": "Amandava subflava",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "redava",
+   "commonName": "Red Avadavat",
+   "scientificName": "Amandava amandava",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "reccor",
+   "commonName": "Red-cheeked Cordonbleu",
+   "scientificName": "Uraeginthus bengalus",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "blccor1",
+   "commonName": "Blue-capped Cordonbleu",
+   "scientificName": "Uraeginthus cyanocephalus",
+   "family": "Estrildidae",
+   "familyName": "Waxbills and Allies"
+  },
+  {
+   "code": "pitwhy",
+   "commonName": "Pin-tailed Whydah",
+   "scientificName": "Vidua macroura",
+   "family": "Viduidae",
+   "familyName": "Whydahs and Indigobirds"
+  },
+  {
+   "code": "houspa",
+   "commonName": "House Sparrow",
+   "scientificName": "Passer domesticus",
+   "family": "Passeridae",
+   "familyName": "Old World Sparrows"
+  },
+  {
+   "code": "eutspa",
+   "commonName": "Eurasian Tree Sparrow",
+   "scientificName": "Passer montanus",
+   "family": "Passeridae",
+   "familyName": "Old World Sparrows"
+  },
+  {
+   "code": "forwag1",
+   "commonName": "Forest Wagtail",
+   "scientificName": "Dendronanthus indicus",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "grywag",
+   "commonName": "Gray Wagtail",
+   "scientificName": "Motacilla cinerea",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "eaywag",
+   "commonName": "Eastern Yellow Wagtail",
+   "scientificName": "Motacilla tschutschensis",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "citwag",
+   "commonName": "Citrine Wagtail",
+   "scientificName": "Motacilla citreola",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "afpwag1",
+   "commonName": "African Pied Wagtail",
+   "scientificName": "Motacilla aguimp",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "whiwag",
+   "commonName": "White Wagtail",
+   "scientificName": "Motacilla alba",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "oripip1",
+   "commonName": "Paddyfield Pipit",
+   "scientificName": "Anthus rufulus",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "trepip",
+   "commonName": "Tree Pipit",
+   "scientificName": "Anthus trivialis",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "retpip",
+   "commonName": "Red-throated Pipit",
+   "scientificName": "Anthus cervinus",
+   "family": "Motacillidae",
+   "familyName": "Wagtails and Pipits"
+  },
+  {
+   "code": "whrsee",
+   "commonName": "White-rumped Seedeater",
+   "scientificName": "Crithagra leucopygia",
+   "family": "Fringillidae",
+   "familyName": "Finches, Euphonias, and Allies"
+  },
+  {
+   "code": "yefcan",
+   "commonName": "Yellow-fronted Canary",
+   "scientificName": "Crithagra mozambica",
+   "family": "Fringillidae",
+   "familyName": "Finches, Euphonias, and Allies"
+  },
+  {
+   "code": "bltcan1",
+   "commonName": "Black-throated Canary",
+   "scientificName": "Crithagra atrogularis",
+   "family": "Fringillidae",
+   "familyName": "Finches, Euphonias, and Allies"
+  }
+ ],
+ "attribution": "Cornell Lab of Ornithology, EOD via GBIF (doi:10.15468/aomfnb), CC BY 4.0. Adapted presence list for Singapore, 2000–2025, at least 2 records per scientific name. Names matched to eBird taxonomy. Embeddings: Imageomics BioCLIP 2 (MIT).",
+ "id": "singapore-6c892747cd4e"
+}

@@ -1,0 +1,62 @@
+{
+  "name": "still-bird-electron",
+  "productName": "Still Bird",
+  "private": true,
+  "version": "0.1.6",
+  "description": "Still Bird for macOS and Windows, built on Electron.",
+  "author": "Still Bird",
+  "main": "out/main/index.js",
+  "scripts": {
+    "engine": "node scripts/build-engine.mjs",
+    "engine:release": "node scripts/build-engine.mjs --release",
+    "dev": "npm run photos && npm run engine && electron-vite dev",
+    "start": "electron-vite preview",
+    "build": "npm run photos && npm run typecheck && electron-vite build",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "test": "vitest run",
+    "dist:mac": "npm run photos && npm run engine:release && electron-vite build && electron-builder --mac",
+    "dist:win": "npm run engine:release && electron-vite build && electron-builder --win",
+    "photos": "node scripts/build-photos.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-virtual": "^3.14.26",
+    "@tanstack/virtual-core": "^3.19.11",
+    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.8",
+    "@types/node": "^26.6.6",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.2.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "jsdom": "^31.0.0",
+    "lucide-react": "^1.70.0",
+    "playwright-core": "^1.65.0",
+    "qrcode": "^1.5.4",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.6",
+    "vitest": "^5.1.0"
+  },
+  "overrides": {
+    "@electron/osx-sign": {
+      "isbinaryfile": "5.0.7"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "6.8.12"
+  },
+  "license": "GPL-3.0-only"
+}

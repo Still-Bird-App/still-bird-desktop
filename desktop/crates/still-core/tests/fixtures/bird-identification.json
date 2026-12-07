@@ -1,0 +1,22 @@
+{
+  "path": "/fixtures/yellow-vented-bulbul.jpg",
+  "speciesCode": "yevbul1",
+  "confidence": 0.9968644868158759,
+  "box": [
+    [0.4437255859375, 0.4632568359375],
+    [0.110595703125, 0.290283203125]
+  ],
+  "modifiedAt": 812691754,
+  "candidates": [
+    {"code": "yevbul1", "probability": 0.9968644868158759},
+    {"code": "whhmun1", "probability": 0.0010060201620905103},
+    {"code": "rewbul", "probability": 0.0006423628264890411},
+    {"code": "whclau2", "probability": 0.0006259860520093102},
+    {"code": "olwbul1", "probability": 0.00023415858175265195}
+  ],
+  "detectorScore": 0.9091796875,
+  "label": "Yellow-vented Bulbul",
+  "resultID": "sg-7e4b4f88e7dd-v1",
+  "bytes": 12408986,
+  "level": "species"
+}

@@ -1,0 +1,44 @@
+{
+  "source": "iNaturalist research-grade observations in Singapore with an open photo license",
+  "samples": [
+    {
+      "file": "Todiramphus_chloris_412141650.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/758306189/original.jpg",
+      "scientificName": "Todiramphus chloris",
+      "commonName": "Collared Kingfisher",
+      "isBird": true,
+      "observedOn": "2026-11-01",
+      "observation": "https://www.inaturalist.org/observations/412141650",
+      "observer": "sohkamyung",
+      "license": "cc-by-nc",
+      "note": "the Collared Kingfisher used by export_coreml.py",
+      "sha256": "841f950f4fe638db7cb6089652fbfacbe99630f5f8440559062e891526155313"
+    },
+    {
+      "file": "Pycnonotus_goiavier_412349640.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/758731823/original.jpg",
+      "scientificName": "Pycnonotus goiavier",
+      "commonName": "Yellow-vented Bulbul",
+      "isBird": true,
+      "observedOn": "2026-11-02",
+      "observation": "https://www.inaturalist.org/observations/412349640",
+      "observer": "fatyyogibear",
+      "license": "cc-by-nc",
+      "note": "a common Singapore bulbul",
+      "sha256": "1e28c8d6898629b761979c1373d936a85642486742e34e4436ef0d774b656a43"
+    },
+    {
+      "file": "Calotes_versicolor_412381403.jpg",
+      "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/758796726/original.jpg",
+      "scientificName": "Calotes versicolor",
+      "commonName": "Indian Garden Lizard",
+      "isBird": false,
+      "observedOn": "2026-11-02",
+      "observation": "https://www.inaturalist.org/observations/412381403",
+      "observer": "maxdebeer",
+      "license": "cc-by-nc",
+      "note": "a lizard, so the detector can return no bird",
+      "sha256": "9440c21064050ee4312f578f4405c652d1dd51fbecb7f85addfa748220e749e3"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+.build/
+build/
+.DS_Store
+.swiftpm/
+Resources/BirdID/*.mlmodelc/
+Resources/BirdID/*.onnx
+Resources/BirdID/*.onnx.data
+target/

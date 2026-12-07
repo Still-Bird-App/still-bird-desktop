@@ -1,0 +1,2009 @@
+{
+ "attribution": "Orders, families and their sequence: eBird/Clements taxonomy, Cornell Lab of Ornithology. Chinese names: 郑光美《中国鸟类分类与分布名录》 where it covers the family; genera: Wikidata (CC0) and AviList v2026 (CC BY 4.0), see genus_names.zh.tsv.",
+ "orders": [
+  {
+   "name": "Casuariiformes",
+   "zh": "鹤鸵目",
+   "families": [
+    {
+     "name": "Casuariidae",
+     "english": "Cassowaries and Emu",
+     "zh": "鹤鸵科",
+     "genera": [
+      {"name": "Casuarius", "zh": "鹤鸵属", "species": ["soucas1", "dwacas1", "norcas1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Anseriformes",
+   "zh": "雁形目",
+   "families": [
+    {
+     "name": "Anseranatidae",
+     "english": "Magpie Goose",
+     "zh": "鹊雁科",
+     "genera": [
+      {"name": "Anseranas", "zh": "鹊雁属", "species": ["maggoo1"]}
+     ]
+    },
+    {
+     "name": "Anatidae",
+     "english": "Ducks, Geese, and Waterfowl",
+     "zh": "鸭科",
+     "genera": [
+      {"name": "Dendrocygna", "zh": "树鸭属", "species": ["spwduc1", "plwduc1", "fuwduc", "wawduc1", "lewduc1"]},
+      {"name": "Anser", "zh": "雁属", "species": ["bahgoo", "gragoo", "swagoo1", "gwfgoo", "lwfgoo", "taibeg1", "tunbeg1"]},
+      {"name": "Branta", "zh": "黑雁属", "species": ["brant"]},
+      {"name": "Cygnus", "zh": "天鹅属", "species": ["mutswa", "blkswa", "tunswa", "whoswa"]},
+      {"name": "Sarkidiornis", "zh": "瘤鸭属", "species": ["comduc2"]},
+      {"name": "Radjah", "zh": "白腹麻鸭属", "species": ["radshe1"]},
+      {"name": "Alopochen", "zh": "埃及雁属", "species": ["egygoo"]},
+      {"name": "Tadorna", "zh": "麻鸭属", "species": ["rudshe", "comshe"]},
+      {"name": "Cairina", "zh": "疣鼻栖鸭属", "species": ["musduc"]},
+      {"name": "Nettapus", "zh": "棉凫属", "species": ["grnpyg1", "copgoo1"]},
+      {"name": "Aix", "zh": "鸳鸯属", "species": ["wooduc", "manduc"]},
+      {"name": "Chenonetta", "zh": "鬃林鸭属", "species": ["manduc1"]},
+      {"name": "Salvadorina", "zh": "花纹鸭属", "species": ["saltea1"]},
+      {"name": "Sibirionetta", "zh": "花脸鸭属", "species": ["baitea"]},
+      {"name": "Spatula", "zh": "匙嘴鸭属", "species": ["gargan", "norsho"]},
+      {"name": "Mareca", "zh": "亚鸭属", "species": ["gadwal", "falduc", "eurwig"]},
+      {"name": "Anas", "zh": "鸭属", "species": ["pabduc1", "isbduc1", "spbduc", "mallar3", "norpin", "gnwtea", "suntea1", "gretea1"]},
+      {"name": "Asarcornis", "zh": "白翅栖鸭属", "species": ["whwduc1"]},
+      {"name": "Netta", "zh": "狭嘴潜鸭属", "species": ["recpoc"]},
+      {"name": "Aythya", "zh": "潜鸭属", "species": ["compoc", "ferduc", "baepoc1", "wheduc1", "tufduc", "gresca"]},
+      {"name": "Melanitta", "zh": "海番鸭属", "species": ["whwsco1"]},
+      {"name": "Clangula", "zh": "长尾鸭属", "species": ["lotduc"]},
+      {"name": "Bucephala", "zh": "鹊鸭属", "species": ["comgol"]},
+      {"name": "Mergellus", "zh": "白秋沙鸭属", "species": ["smew"]},
+      {"name": "Mergus", "zh": "秋沙鸭属", "species": ["commer", "rebmer", "scsmer1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Galliformes",
+   "zh": "鸡形目",
+   "families": [
+    {
+     "name": "Megapodiidae",
+     "english": "Megapodes",
+     "zh": "冢雉科",
+     "genera": [
+      {"name": "Aepypodius", "zh": "肉垂冢雉属", "species": ["watbrt1", "brubrt1"]},
+      {"name": "Talegalla", "species": ["rebbrt1", "bkbbrt1", "bncbrt1"]},
+      {"name": "Macrocephalon", "species": ["maleo1"]},
+      {"name": "Eulipoa", "zh": "摩鹿加冢雉属", "species": ["molscr1"]},
+      {"name": "Megapodius", "zh": "冢雉属", "species": ["tabscr1", "sulscr1", "tanscr1", "dusscr1", "dusscr3", "negscr1", "orfscr1"]}
+     ]
+    },
+    {
+     "name": "Numididae",
+     "english": "Guineafowl",
+     "zh": "珠鸡科",
+     "genera": [
+      {"name": "Numida", "zh": "盔珠鸡属", "species": ["helgui"]}
+     ]
+    },
+    {
+     "name": "Phasianidae",
+     "english": "Pheasants, Grouse, and Allies",
+     "zh": "雉科",
+     "genera": [
+      {"name": "Caloperdix", "zh": "绣红林鹧鸪属", "species": ["ferpar2"]},
+      {"name": "Rollulus", "zh": "冕鹧鸪属", "species": ["crepar1"]},
+      {"name": "Melanoperdix", "zh": "黑鹑属", "species": ["blapar2"]},
+      {"name": "Arborophila", "zh": "山鹧鸪属", "species": ["hilpar1", "sicpar1", "rutpar1", "rebpar3", "chhpar1", "whcpar1", "babpar1", "ornpar1", "rebpar5", "gybpar3", "gybpar5", "gybpar6", "chbpar1", "gybpar4"]},
+      {"name": "Lerwa", "zh": "雪鹑属", "species": ["snopar1"]},
+      {"name": "Ithaginis", "zh": "血雉属", "species": ["blophe1"]},
+      {"name": "Tragopan", "zh": "角雉属", "species": ["blytra1", "temtra1"]},
+      {"name": "Tetraophasis", "zh": "雉鹑属", "species": ["verpar1", "szepar1"]},
+      {"name": "Lophophorus", "zh": "虹雉属", "species": ["himmon1", "chimon1"]},
+      {"name": "Pucrasia", "zh": "勺鸡属", "species": ["kokphe1"]},
+      {"name": "Meleagris", "zh": "火鸡属", "species": ["wiltur"]},
+      {"name": "Tetrastes", "zh": "榛鸡属", "species": ["sevgro1"]},
+      {"name": "Rhizothera", "zh": "长嘴山鹑属", "species": ["lobpar3"]},
+      {"name": "Perdix", "zh": "山鹑属", "species": ["tibpar1"]},
+      {"name": "Syrmaticus", "zh": "长尾雉属", "species": ["humphe1"]},
+      {"name": "Chrysolophus", "zh": "锦鸡属", "species": ["golphe", "laaphe1"]},
+      {"name": "Phasianus", "zh": "雉属", "species": ["rinphe1"]},
+      {"name": "Crossoptilon", "zh": "马鸡属", "species": ["whieap1", "blephe1"]},
+      {"name": "Lophura", "zh": "鹇属", "species": ["bulphe1", "kalphe", "silphe", "crefir5", "crefir6", "siafir1", "salphe1", "crefir3", "crefir4"]},
+      {"name": "Rheinardia", "zh": "眼斑雉属", "species": ["crearg1", "crearg3"]},
+      {"name": "Argusianus", "zh": "大眼斑雉属", "species": ["grearg1"]},
+      {"name": "Pavo", "zh": "孔雀属", "species": ["compea", "grepea1"]},
+      {"name": "Tropicoperdix", "zh": "树鹧鸪属", "species": ["scbpar1", "chnpar1", "chnpar3"]},
+      {"name": "Haematortyx", "zh": "红头林鹧鸪属", "species": ["crhpar1"]},
+      {"name": "Polyplectron", "zh": "孔雀雉属", "species": ["palpep1", "mapphe1", "gepphe1", "grypep2", "mopphe1", "btpphe1"]},
+      {"name": "Bambusicola", "zh": "竹鸡属", "species": ["mobpar1", "chbpar3"]},
+      {"name": "Gallus", "zh": "原鸡属", "species": ["grejun1", "redjun"]},
+      {"name": "Francolinus", "zh": "鹧鸪属", "species": ["chifra1"]},
+      {"name": "Tetraogallus", "zh": "雪鸡属", "species": ["tibsno1"]},
+      {"name": "Synoicus", "zh": "蓝鹑属", "species": ["broqua1", "snmqua2", "blbqua1"]},
+      {"name": "Coturnix", "zh": "鹑属", "species": ["japqua", "raiqua1"]},
+      {"name": "Alectoris", "zh": "石鸡属", "species": ["chukar"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Columbiformes",
+   "zh": "鸽形目",
+   "families": [
+    {
+     "name": "Columbidae",
+     "english": "Pigeons and Doves",
+     "zh": "鸠鸽科",
+     "genera": [
+      {"name": "Columba", "zh": "鸽属", "species": ["rocpig", "hilpig1", "snopig1", "spwpig1", "aswpig1", "pacpig1", "metpig1"]},
+      {"name": "Streptopelia", "zh": "斑鸠属", "species": ["ortdov", "iscdov1", "phicod1", "eucdov", "eurcod2", "afcdov1", "recdov1"]},
+      {"name": "Spilopelia", "zh": "副斑鸠属", "species": ["spodov"]},
+      {"name": "Macropygia", "zh": "鹃鸠属", "species": ["bacdov1", "ducdov1", "timcud1", "tancud1", "sbcdov1", "sulcud4", "phcdov1", "rucdov1", "engcud1", "barcud1", "bbcdov1", "licdov1"]},
+      {"name": "Reinwardtoena", "species": ["grcdov2"]},
+      {"name": "Turacoena", "species": ["wfcdov1", "sulcud2", "slacud1"]},
+      {"name": "Chalcophaps", "zh": "金鸠属", "species": ["emedov2", "emedov3", "stedov1"]},
+      {"name": "Henicophaps", "species": ["negbro1"]},
+      {"name": "Pampusana", "zh": "紫珠鸠属", "species": ["brgdov1", "wbgdov1"]},
+      {"name": "Geopelia", "zh": "姬地鸠属", "species": ["zebdov", "peadov1", "bardov2", "basdov1"]},
+      {"name": "Caloenas", "zh": "蓑鸠属", "species": ["nicpig1"]},
+      {"name": "Gallicolumba", "zh": "鸡鸠属", "species": ["sugdov1", "cigdov2", "mibhea2", "nebhea1", "lubhea1", "minblh1"]},
+      {"name": "Trugon", "zh": "厚嘴地鸠属", "species": ["tbgpig2"]},
+      {"name": "Otidiphaps", "zh": "雉鸠属", "species": ["phepig1"]},
+      {"name": "Phapitreron", "species": ["whedov1", "amedov1", "daedov2", "daedov3"]},
+      {"name": "Treron", "zh": "绿鸠属", "species": ["ligpig1", "pinpig3", "cihpig1", "orbpig1", "pomgrp5", "pomgrp1", "pomgrp3", "thbpig1", "gycpig1", "sugpig2", "flgpig1", "timgrp1", "lagpig1", "yefpig1", "yevpig1", "pitpig1", "gnspig1", "wetpig1", "whbpig1", "whgpig1"]},
+      {"name": "Megaloprepia", "species": ["sbfdov1", "wofdov1"]},
+      {"name": "Ramphiculus", "species": ["fbfdov1", "crbfrd1", "ybfdov2", "refdov1", "jafdov1", "bcfdov1", "macfrd2", "macfrd1", "macfrd3"]},
+      {"name": "Ptilinopus", "zh": "果鸠属", "species": ["bknfrd1", "dwafrd1", "phfdov1", "bbfdov1", "rnfdov1", "sufdov1", "whbfrd1", "yebfrd1", "obfdov1", "cbfdov1", "gyhfrd1", "cafdov1", "psfdov1", "wafdov1", "offdov1", "orfdov1", "befdov1", "bcfdov2", "cofdov1", "rcfdov1"]},
+      {"name": "Ducula", "zh": "皇鸠属", "species": ["pbipig1", "wbipig1", "miipig2", "gyhimp1", "spipig3", "gripig1", "grnimp5", "wheimp2", "wheimp1", "elipig1", "spipig1", "spiimp2", "ptipig1", "cbipig2", "rufimp1", "phipig1", "gryimp1", "piipig2", "coipig1", "zoeimp1", "moipig1", "dbipig1", "tiipig1", "piipig1", "torimp1", "whiimp1"]},
+      {"name": "Cryptophaps", "zh": "苏拉威西乌鸠属", "species": ["sompig2"]},
+      {"name": "Gymnophaps", "zh": "山鸠属", "species": ["pampig2", "lotmop1", "lotmop2"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pterocliformes",
+   "zh": "沙鸡目",
+   "families": [
+    {
+     "name": "Pteroclidae",
+     "english": "Sandgrouse",
+     "zh": "沙鸡科",
+     "genera": [
+      {"name": "Syrrhaptes", "zh": "毛腿沙鸡属", "species": ["tibsan1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Otidiformes",
+   "zh": "鸨形目",
+   "families": [
+    {
+     "name": "Otididae",
+     "english": "Bustards",
+     "zh": "鸨科",
+     "genera": [
+      {"name": "Ardeotis", "zh": "鹭鸨属", "species": ["ausbus1"]},
+      {"name": "Houbaropsis", "zh": "南亚鸨属", "species": ["benflo2"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Musophagiformes",
+   "zh": "蕉鹃目",
+   "families": [
+    {
+     "name": "Musophagidae",
+     "english": "Turacos",
+     "zh": "蕉鹃科",
+     "genera": [
+      {"name": "Tauraco", "zh": "冠蕉鹃属", "species": ["viotur1", "livtur1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Cuculiformes",
+   "zh": "鹃形目",
+   "families": [
+    {
+     "name": "Cuculidae",
+     "english": "Cuckoos",
+     "zh": "杜鹃科",
+     "genera": [
+      {"name": "Carpococcyx", "zh": "婆罗洲地鹃属", "species": ["sugcuc1", "bogcuc1", "cbgcuc1"]},
+      {"name": "Centropus", "zh": "鸦鹃属", "species": ["biacou1", "grbcou1", "rufcou1", "blfcou1", "shtcou1", "blhcou1", "baycou1", "grecou1", "golcou1", "phicou1", "lescou1", "lebcou1", "phecou2"]},
+      {"name": "Rhinortha", "zh": "棕胸地鹃属", "species": ["rafmal1"]},
+      {"name": "Zanclostomus", "zh": "红嘴地鹃属", "species": ["rebmal2"]},
+      {"name": "Phaenicophaeus", "zh": "地鹃属", "species": ["chbmal2", "chbmal3", "chbmal1", "blbmal1", "grbmal1"]},
+      {"name": "Rhamphococcyx", "zh": "火红嘴地鹃属", "species": ["yebmal1"]},
+      {"name": "Dasylophus", "species": ["recmal1", "scfmal1"]},
+      {"name": "Clamator", "zh": "凤头鹃属", "species": ["chwcuc1", "piecuc1"]},
+      {"name": "Microdynamis", "zh": "黑顶鹃属", "species": ["dwakoe1"]},
+      {"name": "Eudynamys", "zh": "噪鹃属", "species": ["asikoe2", "bkbkoe1", "asikoe3"]},
+      {"name": "Scythrops", "zh": "沟嘴鹃属", "species": ["chbcuc2"]},
+      {"name": "Chrysococcyx", "zh": "金鹃属", "species": ["asecuc1", "viocuc1"]},
+      {"name": "Chalcites", "species": ["lobcuc1", "hobcuc1", "rtbcuc1", "shbcuc1", "webcuc1", "libcuc1", "litbrc5"]},
+      {"name": "Heteroscenes", "zh": "淡色杜鹃属", "species": ["palcuc1"]},
+      {"name": "Caliechthrus", "zh": "白顶噪鹃属", "species": ["whckoe1"]},
+      {"name": "Cacomantis", "zh": "八声杜鹃属", "species": ["chbcuc3", "fatcuc1", "babcuc2", "placuc1", "brucuc2", "brucuc5", "molcuc1", "brucuc3"]},
+      {"name": "Surniculus", "zh": "乌鹃属", "species": ["phidrc1", "asidrc3", "asidrc4"]},
+      {"name": "Hierococcyx", "zh": "鹰鹃属", "species": ["mohcuc1", "larhac2", "larhac1", "cohcuc1", "nohcuc1", "phhcuc1", "hodhac1", "malhac1"]},
+      {"name": "Cuculus", "zh": "杜鹃属", "species": ["lescuc1", "suhcuc1", "indcuc1", "himcuc1", "suncuc2", "comcuc", "oricuc2"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Caprimulgiformes",
+   "zh": "夜鹰目",
+   "families": [
+    {
+     "name": "Caprimulgidae",
+     "english": "Nightjars and Allies",
+     "zh": "夜鹰科",
+     "genera": [
+      {"name": "Eurostopodus", "zh": "耳夜鹰属", "species": ["whtnig3", "dianig1", "papnig1", "arcnig1"]},
+      {"name": "Lyncornis", "species": ["malnig1", "grenig1"]},
+      {"name": "Caprimulgus", "zh": "夜鹰属", "species": ["grynig1", "latnig2", "timnig1", "meenig1", "phinig1", "sulnig1", "indnig1", "savnig1", "kaynig1", "bonnig1", "salnig1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Podargiformes",
+   "zh": "蟆口鸱目",
+   "families": [
+    {
+     "name": "Podargidae",
+     "english": "Frogmouths",
+     "zh": "蟆口鸱科",
+     "genera": [
+      {"name": "Podargus", "species": ["marfro1", "papfro1"]},
+      {"name": "Batrachostomus", "zh": "亚洲蟆口鸱属", "species": ["larfro1", "phifro1", "goufro1", "hodfro1", "shtfro3", "shtfro2", "javfro3", "javfro2", "palfro1", "sunfro1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Aegotheliformes",
+   "zh": "裸鼻鸱目",
+   "families": [
+    {
+     "name": "Aegothelidae",
+     "english": "Owlet-nightjars",
+     "zh": "裸鼻鸱科",
+     "genera": [
+      {"name": "Aegotheles", "zh": "裸鼻夜鹰属", "species": ["feonig1", "waonig1", "moonig1", "molown1", "auonig1", "barown2", "barown1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Apodiformes",
+   "zh": "雨燕目",
+   "families": [
+    {
+     "name": "Apodidae",
+     "english": "Swifts",
+     "zh": "雨燕科",
+     "genera": [
+      {"name": "Mearnsia", "zh": "新几内亚雨燕属", "species": ["phinee1", "papnee1"]},
+      {"name": "Rhaphidura", "zh": "银腰针尾雨燕属", "species": ["sirnee1"]},
+      {"name": "Hirundapus", "zh": "针尾雨燕属", "species": ["whtnee", "sibnee1", "brbnee1", "purnee1"]},
+      {"name": "Hydrochous", "zh": "瀑布雨燕属", "species": ["watswi1"]},
+      {"name": "Collocalia", "zh": "侏金丝燕属", "species": ["pygswi2", "cavswi3", "cavswi2", "pltswi1", "gyrswi5", "ridswi1", "tenswi1", "draswi1", "gloswi1"]},
+      {"name": "Aerodramus", "zh": "金丝燕属", "species": ["molswi5", "phiswi1", "mouswi2", "himswi2", "volswi1", "palswi2", "uniswi1", "monswi2", "blnswi1", "y00731"]},
+      {"name": "Apus", "zh": "雨燕属", "species": ["comswi", "fotswi", "saaswi1", "cooswi1", "darswi1", "y00960"]},
+      {"name": "Cypsiurus", "zh": "棕雨燕属", "species": ["aspswi1"]}
+     ]
+    },
+    {
+     "name": "Hemiprocnidae",
+     "english": "Treeswifts",
+     "zh": "凤头雨燕科",
+     "genera": [
+      {"name": "Hemiprocne", "zh": "凤头雨燕属", "species": ["cretre1", "gyrtre1", "whitre1", "moutre1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gruiformes",
+   "zh": "鹤形目",
+   "families": [
+    {
+     "name": "Sarothruridae",
+     "english": "Flufftails",
+     "zh": "侏秧鸡科",
+     "genera": [
+      {"name": "Rallicula", "species": ["chfrai1", "wsfrai1"]}
+     ]
+    },
+    {
+     "name": "Rallidae",
+     "english": "Rails, Gallinules, and Coots",
+     "zh": "秧鸡科",
+     "genera": [
+      {"name": "Rallus", "zh": "秧鸡属", "species": ["bncrai1"]},
+      {"name": "Aramidopsis", "zh": "普氏秧鸡属", "species": ["plarai1"]},
+      {"name": "Lewinia", "zh": "灰胸秧鸡属", "species": ["slbrai1", "luzrai1", "lewrai1"]},
+      {"name": "Gymnocrex", "zh": "裸眼秧鸡属", "species": ["bafrai2", "baerai1", "talrai1"]},
+      {"name": "Gallirallus", "zh": "纹秧鸡属", "species": ["calrai1", "invrai1", "bubrai1", "barrai1"]},
+      {"name": "Gallinula", "zh": "水鸡属", "species": ["commoo3", "dusmoo1"]},
+      {"name": "Fulica", "zh": "骨顶属", "species": ["eurcoo"]},
+      {"name": "Porphyrio", "zh": "紫水鸡属", "species": ["purswa4", "purswa6", "purswa5", "purswa3"]},
+      {"name": "Poliolimnas", "zh": "白眉田鸡属", "species": ["whbcra1"]},
+      {"name": "Gallicrex", "zh": "董鸡属", "species": ["waterc1"]},
+      {"name": "Amaurornis", "zh": "苦恶鸟属", "species": ["isabuh1", "plabuh1", "whbwat1", "talbuh1", "rutbuh1"]},
+      {"name": "Rallina", "zh": "斑秧鸡属", "species": ["rencra1", "relcra1", "sllcra1"]},
+      {"name": "Zapornia", "zh": "小田鸡属", "species": ["rubcra1", "babcra1", "brocra1", "baicra1", "bltcra1", "spocra2"]}
+     ]
+    },
+    {
+     "name": "Heliornithidae",
+     "english": "Finfoots",
+     "zh": "鳍趾䴘科",
+     "genera": [
+      {"name": "Heliopais", "zh": "亚洲鳍趾䴘属", "species": ["masfin3"]}
+     ]
+    },
+    {
+     "name": "Gruidae",
+     "english": "Cranes",
+     "zh": "鹤科",
+     "genera": [
+      {"name": "Balearica", "zh": "冠鹤属", "species": ["grccra1"]},
+      {"name": "Antigone", "zh": "赤颈鹤属", "species": ["brolga1", "sarcra1"]},
+      {"name": "Grus", "zh": "鹤属", "species": ["demcra1", "comcra", "blncra1", "hoocra1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Charadriiformes",
+   "zh": "鸻形目",
+   "families": [
+    {
+     "name": "Burhinidae",
+     "english": "Thick-knees",
+     "zh": "石鸻科",
+     "genera": [
+      {"name": "Esacus", "zh": "大石鸻属", "species": ["grtkne1", "beathk1"]},
+      {"name": "Burhinus", "zh": "石鸻属", "species": ["indthk1"]}
+     ]
+    },
+    {
+     "name": "Recurvirostridae",
+     "english": "Stilts and Avocets",
+     "zh": "反嘴鹬科",
+     "genera": [
+      {"name": "Himantopus", "zh": "长脚鹬属", "species": ["bkwsti", "piesti1"]},
+      {"name": "Recurvirostra", "zh": "反嘴鹬属", "species": ["pieavo1"]}
+     ]
+    },
+    {
+     "name": "Ibidorhynchidae",
+     "english": "Ibisbill",
+     "zh": "鹮嘴鹬科",
+     "genera": [
+      {"name": "Ibidorhyncha", "zh": "鹮嘴鹬属", "species": ["ibisbi1"]}
+     ]
+    },
+    {
+     "name": "Haematopodidae",
+     "english": "Oystercatchers",
+     "zh": "蛎鹬科",
+     "genera": [
+      {"name": "Haematopus", "zh": "蛎鹬属", "species": ["euroys1", "pieoys1"]}
+     ]
+    },
+    {
+     "name": "Charadriidae",
+     "english": "Plovers and Lapwings",
+     "zh": "鸻科",
+     "genera": [
+      {"name": "Pluvialis", "zh": "金鸻属", "species": ["bkbplo", "pagplo"]},
+      {"name": "Charadrius", "zh": "鸻属", "species": ["corplo"]},
+      {"name": "Thinornis", "zh": "黑头鸻属", "species": ["blfdot1", "lirplo", "lobplo1"]},
+      {"name": "Vanellus", "zh": "麦鸡属", "species": ["norlap", "rivlap1", "gyhlap1", "rewlap1", "maslap1"]},
+      {"name": "Erythrogonys", "zh": "红膝鸻属", "species": ["rekdot1"]},
+      {"name": "Anarhynchus", "zh": "弯嘴鸻属", "species": ["oriplo1", "lessap2", "lessap1", "grsplo", "recplo1", "malplo1", "javplo1", "kenplo1", "whfplo2"]}
+     ]
+    },
+    {
+     "name": "Rostratulidae",
+     "english": "Painted-Snipes",
+     "zh": "彩鹬科",
+     "genera": [
+      {"name": "Rostratula", "zh": "彩鹬属", "species": ["grpsni1"]}
+     ]
+    },
+    {
+     "name": "Jacanidae",
+     "english": "Jacanas",
+     "zh": "水雉科",
+     "genera": [
+      {"name": "Hydrophasianus", "zh": "水雉属", "species": ["phtjac1"]},
+      {"name": "Irediparra", "zh": "冠水雉属", "species": ["cocjac1"]},
+      {"name": "Metopidius", "zh": "铜翅水雉属", "species": ["brwjac1"]}
+     ]
+    },
+    {
+     "name": "Scolopacidae",
+     "english": "Sandpipers and Allies",
+     "zh": "鹬科",
+     "genera": [
+      {"name": "Numenius", "zh": "杓鹬属", "species": ["whimbr5", "litcur", "faecur", "eurcur"]},
+      {"name": "Limosa", "zh": "塍鹬属", "species": ["batgod", "bktgod"]},
+      {"name": "Limnodromus", "zh": "半蹼鹬属", "species": ["asidow1", "lobdow"]},
+      {"name": "Lymnocryptes", "zh": "姬鹬属", "species": ["jacsni"]},
+      {"name": "Scolopax", "zh": "丘鹬属", "species": ["eurwoo", "bukwoo1", "duswoo4", "duswoo3", "sulwoo1", "molwoo1"]},
+      {"name": "Gallinago", "zh": "沙锥属", "species": ["solsni1", "woosni1", "swisni1", "pitsni", "latsni1", "comsni"]},
+      {"name": "Phalaropus", "zh": "瓣蹼鹬属", "species": ["redpha1", "renpha"]},
+      {"name": "Xenus", "zh": "翘嘴鹬属", "species": ["tersan"]},
+      {"name": "Actitis", "zh": "矶鹬属", "species": ["comsan"]},
+      {"name": "Tringa", "zh": "鹬属", "species": ["grnsan", "gyttat1", "wantat1", "marsan", "woosan", "comred1", "lesyel", "norgre1", "spored", "comgre"]},
+      {"name": "Arenaria", "zh": "翻石鹬属", "species": ["rudtur"]},
+      {"name": "Calidris", "zh": "滨鹬属", "species": ["grekno", "redkno", "ruff", "brbsan", "shtsan", "cursan", "temsti", "lotsti", "rensti", "spbsan1", "bubsan", "sander", "dunlin", "litsti", "whrsan", "pecsan"]}
+     ]
+    },
+    {
+     "name": "Turnicidae",
+     "english": "Buttonquail",
+     "zh": "三趾鹑科",
+     "genera": [
+      {"name": "Turnix", "zh": "三趾鹑属", "species": ["yelbut1", "rebbut2", "barbut1", "spobut2", "smabut2", "sumbut1"]}
+     ]
+    },
+    {
+     "name": "Dromadidae",
+     "english": "Crab-Plover",
+     "zh": "蟹鸻科",
+     "genera": [
+      {"name": "Dromas", "zh": "蟹鸻属", "species": ["craplo1"]}
+     ]
+    },
+    {
+     "name": "Glareolidae",
+     "english": "Pratincoles and Coursers",
+     "zh": "燕鸻科",
+     "genera": [
+      {"name": "Glareola", "zh": "燕鸻属", "species": ["auspra1", "smapra1", "colpra", "oripra"]}
+     ]
+    },
+    {
+     "name": "Stercorariidae",
+     "english": "Skuas and Jaegers",
+     "zh": "贼鸥科",
+     "genera": [
+      {"name": "Stercorarius", "zh": "贼鸥属", "species": ["lotjae", "parjae", "pomjae"]}
+     ]
+    },
+    {
+     "name": "Alcidae",
+     "english": "Auks, Murres, and Puffins",
+     "zh": "海雀科",
+     "genera": [
+      {"name": "Synthliboramphus", "zh": "扁嘴海雀属", "species": ["ancmur"]}
+     ]
+    },
+    {
+     "name": "Laridae",
+     "english": "Gulls, Terns, and Skimmers",
+     "zh": "鸥科",
+     "genera": [
+      {"name": "Hydrocoloeus", "zh": "小鸥属", "species": ["litgul"]},
+      {"name": "Rissa", "zh": "三趾鸥属", "species": ["bklkit"]},
+      {"name": "Xema", "zh": "叉尾鸥属", "species": ["sabgul"]},
+      {"name": "Saundersilarus", "zh": "黑嘴鸥属", "species": ["saugul2"]},
+      {"name": "Chroicocephalus", "species": ["slbgul1", "silgul2", "bkhgul", "bnhgul1"]},
+      {"name": "Leucophaeus", "zh": "豚鸥属", "species": ["laugul"]},
+      {"name": "Ichthyaetus", "zh": "渔鸥属", "species": ["gbhgul2"]},
+      {"name": "Larus", "zh": "鸥属", "species": ["bktgul", "mewgul", "casgul2", "veggul1", "casgul4", "lbbgul", "slbgul"]},
+      {"name": "Rynchops", "zh": "剪嘴鸥属", "species": ["indski1"]},
+      {"name": "Gygis", "species": ["whiter4"]},
+      {"name": "Anous", "zh": "玄燕鸥属", "species": ["brnnod", "blknod"]},
+      {"name": "Onychoprion", "zh": "棕背燕鸥属", "species": ["aleter1", "sooter1", "briter1"]},
+      {"name": "Sternula", "zh": "小燕鸥属", "species": ["litter1"]},
+      {"name": "Gelochelidon", "species": ["gubter2", "gubter3"]},
+      {"name": "Hydroprogne", "zh": "巨鸥属", "species": ["caster1"]},
+      {"name": "Chlidonias", "zh": "浮鸥属", "species": ["whiter2", "blkter", "whwter"]},
+      {"name": "Sterna", "zh": "燕鸥属", "species": ["rivter1", "arcter", "comter", "blnter1", "roster", "blbter1"]},
+      {"name": "Thalasseus", "zh": "凤头燕鸥属", "species": ["lecter2", "grcter1", "chcter2"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Phoenicopteriformes",
+   "zh": "红鹳目",
+   "families": [
+    {
+     "name": "Phoenicopteridae",
+     "english": "Flamingos",
+     "zh": "红鹳科",
+     "genera": [
+      {"name": "Phoenicopterus", "zh": "红鹳属", "species": ["grefla3"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Podicipediformes",
+   "zh": "䴙䴘目",
+   "families": [
+    {
+     "name": "Podicipedidae",
+     "english": "Grebes",
+     "zh": "䴙䴘科",
+     "genera": [
+      {"name": "Tachybaptus", "zh": "小䴙䴘属", "species": ["litgre1", "ausgre1"]},
+      {"name": "Podiceps", "zh": "䴙䴘属", "species": ["horgre", "rengre", "grcgre1", "eargre"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Phaethontiformes",
+   "zh": "鹲形目",
+   "families": [
+    {
+     "name": "Phaethontidae",
+     "english": "Tropicbirds",
+     "zh": "鹲科",
+     "genera": [
+      {"name": "Phaethon", "zh": "鹲属", "species": ["whttro", "rebtro", "rettro"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Gaviiformes",
+   "zh": "潜鸟目",
+   "families": [
+    {
+     "name": "Gaviidae",
+     "english": "Loons",
+     "zh": "潜鸟科",
+     "genera": [
+      {"name": "Gavia", "zh": "潜鸟属", "species": ["arcloo"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Procellariiformes",
+   "zh": "鹱形目",
+   "families": [
+    {
+     "name": "Oceanitidae",
+     "english": "Southern Storm-Petrels",
+     "zh": "洋海燕科",
+     "genera": [
+      {"name": "Oceanites", "zh": "南风暴海燕属", "species": ["wispet"]}
+     ]
+    },
+    {
+     "name": "Hydrobatidae",
+     "english": "Northern Storm-Petrels",
+     "zh": "海燕科",
+     "genera": [
+      {"name": "Hydrobates", "zh": "海燕属", "species": ["swspet", "maspet2"]}
+     ]
+    },
+    {
+     "name": "Procellariidae",
+     "english": "Shearwaters and Petrels",
+     "zh": "鹱科",
+     "genera": [
+      {"name": "Fulmarus", "species": ["norful"]},
+      {"name": "Pterodroma", "zh": "圆尾鹱属", "species": ["kerpet"]},
+      {"name": "Bulweria", "species": ["bulpet"]},
+      {"name": "Pseudobulweria", "zh": "拟燕鹱属", "species": ["tahpet1", "becpet1"]},
+      {"name": "Calonectris", "zh": "猛鹱属", "species": ["strshe"]},
+      {"name": "Ardenna", "species": ["wetshe", "shtshe"]},
+      {"name": "Puffinus", "zh": "剪水鹱属", "species": ["troshe5", "heishe1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Ciconiiformes",
+   "zh": "鹳形目",
+   "families": [
+    {
+     "name": "Ciconiidae",
+     "english": "Storks",
+     "zh": "鹳科",
+     "genera": [
+      {"name": "Anastomus", "zh": "钳嘴鹳属", "species": ["asiope1"]},
+      {"name": "Ciconia", "zh": "鹳属", "species": ["blasto1", "wonsto1", "stosto1"]},
+      {"name": "Ephippiorhynchus", "zh": "黑颈鹳属", "species": ["blnsto1"]},
+      {"name": "Leptoptilos", "zh": "秃鹳属", "species": ["lesadj1", "greadj1"]},
+      {"name": "Mycteria", "zh": "鹮鹳属", "species": ["milsto1", "paisto1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Suliformes",
+   "zh": "鲣鸟目",
+   "families": [
+    {
+     "name": "Fregatidae",
+     "english": "Frigatebirds",
+     "zh": "军舰鸟科",
+     "genera": [
+      {"name": "Fregata", "zh": "军舰鸟属", "species": ["lesfri", "grefri", "chifri1"]}
+     ]
+    },
+    {
+     "name": "Sulidae",
+     "english": "Boobies and Gannets",
+     "zh": "鲣鸟科",
+     "genera": [
+      {"name": "Papasula", "zh": "粉嘴鲣鸟属", "species": ["abbboo2"]},
+      {"name": "Sula", "zh": "鲣鸟属", "species": ["refboo", "brnboo", "masboo"]}
+     ]
+    },
+    {
+     "name": "Anhingidae",
+     "english": "Anhingas",
+     "zh": "蛇鹈科",
+     "genera": [
+      {"name": "Anhinga", "zh": "蛇鹈属", "species": ["darter2", "darter4"]}
+     ]
+    },
+    {
+     "name": "Phalacrocoracidae",
+     "english": "Cormorants and Shags",
+     "zh": "鸬鹚科",
+     "genera": [
+      {"name": "Microcarbo", "zh": "小鸬鹚属", "species": ["lipcor1", "litcor1"]},
+      {"name": "Phalacrocorax", "zh": "鸬鹚属", "species": ["grecor", "indcor1", "libcor1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Pelecaniformes",
+   "zh": "鹈形目",
+   "families": [
+    {
+     "name": "Threskiornithidae",
+     "english": "Ibises and Spoonbills",
+     "zh": "鹮科",
+     "genera": [
+      {"name": "Eudocimus", "zh": "美洲鹮属", "species": ["scaibi"]},
+      {"name": "Plegadis", "zh": "彩鹮属", "species": ["gloibi"]},
+      {"name": "Threskiornis", "zh": "鹮属", "species": ["sacibi2", "blhibi1", "ausibi1", "stnibi1"]},
+      {"name": "Pseudibis", "species": ["whsibi1", "giaibi1"]},
+      {"name": "Nipponia", "zh": "朱鹮属", "species": ["creibi1"]},
+      {"name": "Bostrychia", "zh": "白鹮属", "species": ["hadibi1"]},
+      {"name": "Platalea", "zh": "琵鹭属", "species": ["eurspo1", "royspo1", "blfspo1"]}
+     ]
+    },
+    {
+     "name": "Ardeidae",
+     "english": "Herons, Egrets, and Bitterns",
+     "zh": "鹭科",
+     "genera": [
+      {"name": "Botaurus", "zh": "麻鳽属", "species": ["grebit1", "blabit1", "cinbit1", "schbit1", "yelbit"]},
+      {"name": "Nycticorax", "zh": "夜鹭属", "species": ["bcnher", "runher1"]},
+      {"name": "Gorsachius", "zh": "夜鳽属", "species": ["manher1", "janher1"]},
+      {"name": "Egretta", "zh": "白鹭属", "species": ["pacreh1", "chiegr", "litegr", "pieher2", "whfher1"]},
+      {"name": "Oroanassa", "zh": "海南鳽属", "species": ["wenher1"]},
+      {"name": "Butorides", "zh": "绿鹭属", "species": ["strher1"]},
+      {"name": "Zonerodius", "zh": "林鳽属", "species": ["forbit1"]},
+      {"name": "Ardeola", "zh": "池鹭属", "species": ["inpher1", "chpher1", "japher1"]},
+      {"name": "Ardea", "zh": "鹭属", "species": ["categr2", "pacher1", "greegr", "integr1", "integr2", "graher1", "purher1", "whbher2", "grbher2"]}
+     ]
+    },
+    {
+     "name": "Pelecanidae",
+     "english": "Pelicans",
+     "zh": "鹈鹕科",
+     "genera": [
+      {"name": "Pelecanus", "zh": "鹈鹕属", "species": ["brnpel", "grwpel1", "auspel1", "pibpel1", "spbpel1", "dalpel1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Accipitriformes",
+   "zh": "鹰形目",
+   "families": [
+    {
+     "name": "Pandionidae",
+     "english": "Osprey",
+     "zh": "鹗科",
+     "genera": [
+      {"name": "Pandion", "zh": "鹗属", "species": ["osprey"]}
+     ]
+    },
+    {
+     "name": "Accipitridae",
+     "english": "Hawks, Eagles, and Kites",
+     "zh": "鹰科",
+     "genera": [
+      {"name": "Elanus", "zh": "黑翅鸢属", "species": ["bkskit1"]},
+      {"name": "Gypaetus", "zh": "胡兀鹫属", "species": ["lammer1"]},
+      {"name": "Aviceda", "zh": "鹃隼属", "species": ["jerbaz1", "pacbaz1", "blabaz1"]},
+      {"name": "Pernis", "zh": "蜂鹰属", "species": ["orihob2", "barhob1", "barhob2"]},
+      {"name": "Henicopernis", "species": ["lthbuz1"]},
+      {"name": "Sarcogyps", "zh": "黑兀鹫属", "species": ["rehvul1"]},
+      {"name": "Aegypius", "zh": "秃鹫属", "species": ["cinvul1"]},
+      {"name": "Gyps", "zh": "兀鹫属", "species": ["himgri1", "whrvul1", "slbvul1"]},
+      {"name": "Spilornis", "zh": "蛇雕属", "species": ["suseag1", "moseag1", "crseag1", "phseag1"]},
+      {"name": "Circaetus", "zh": "短趾雕属", "species": ["shteag1"]},
+      {"name": "Nisaetus", "zh": "亚洲鹰雕属", "species": ["walhae1", "mouhae1", "blyhae1", "javhae1", "sulhae1", "pinhae1", "phihae1", "y00839", "flohae1"]},
+      {"name": "Lophotriorchis", "zh": "棕腹隼雕属", "species": ["rubeag2"]},
+      {"name": "Ictinaetus", "zh": "林雕属", "species": ["blaeag1"]},
+      {"name": "Clanga", "species": ["inseag1", "grseag1"]},
+      {"name": "Hieraaetus", "zh": "隼雕属", "species": ["liteag3", "booeag1"]},
+      {"name": "Aquila", "zh": "雕属", "species": ["steeag1", "impeag1", "gureag1", "weteag1", "goleag", "boneag2"]},
+      {"name": "Harpyopsis", "zh": "新几内亚角雕属", "species": ["negeag1"]},
+      {"name": "Macheiramphus", "zh": "食蝠鸢属", "species": ["bathaw1"]},
+      {"name": "Lophospiza", "species": ["cregos1", "sulgos1"]},
+      {"name": "Tachyspiza", "species": ["besra1", "smaspa1", "runspa1", "colspa1", "vibspa1", "japspa1", "shikra1", "grfhaw1", "sptgos1", "gyhgos1", "vargos1", "blmgos1", "molgos1", "brogos1"]},
+      {"name": "Accipiter", "zh": "鹰属", "species": ["eurspa1"]},
+      {"name": "Astur", "species": ["norgos1", "meygos1"]},
+      {"name": "Megatriorchis", "zh": "多氏鹰属", "species": ["dorgos1"]},
+      {"name": "Circus", "zh": "鹞属", "species": ["wemhar1", "easmah1", "easmah2", "swahar1", "spohar1", "norhar1", "palhar1", "piehar1"]},
+      {"name": "Milvus", "zh": "鸢属", "species": ["blakit1"]},
+      {"name": "Haliastur", "zh": "栗鸢属", "species": ["brakit1", "whikit1"]},
+      {"name": "Haliaeetus", "zh": "海雕属", "species": ["whteag", "pafeag1"]},
+      {"name": "Icthyophaga", "zh": "渔雕属", "species": ["wbseag1", "lefeag1", "gyhfie1"]},
+      {"name": "Butastur", "zh": "鵟鹰属", "species": ["ruwbuz1", "whebuz1", "gyfbuz1"]},
+      {"name": "Parabuteo", "zh": "栗翅鹰属", "species": ["hrshaw"]},
+      {"name": "Buteo", "zh": "鵟属", "species": ["combuz1", "lolbuz1", "uplbuz1", "combuz9", "combuz6"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Strigiformes",
+   "zh": "鸮形目",
+   "families": [
+    {
+     "name": "Tytonidae",
+     "english": "Barn-Owls",
+     "zh": "草鸮科",
+     "genera": [
+      {"name": "Tyto", "zh": "草鸮属", "species": ["sooowl1", "ausmao7", "minowl1", "ausgro1", "eabowl1"]},
+      {"name": "Phodilus", "zh": "栗鸮属", "species": ["orbowl1"]}
+     ]
+    },
+    {
+     "name": "Strigidae",
+     "english": "Owls",
+     "zh": "鸱鸮科",
+     "genera": [
+      {"name": "Otus", "zh": "角鸮属", "species": ["wfsowl2", "resowl1", "mosowl2", "rasowl1", "mesowl1", "cosowl1", "mineao1", "susowl2", "jasowl1", "wasowl1", "pasowl2", "phsowl1", "evesco1", "negsco1", "misowl2", "mosowl1", "molsco2", "masowl2", "ryusco1", "susowl1", "sulsco5", "sansco1", "sulsco3", "biasco1", "sisowl1", "ensowl1", "misowl1", "lusowl1", "orsowl"]},
+      {"name": "Bubo", "zh": "雕鸮属", "species": ["eueowl1"]},
+      {"name": "Ketupa", "zh": "渔鸮属", "species": ["bufowl2", "brfowl1", "tafowl1", "dueowl1", "sbeowl1", "baeowl1"]},
+      {"name": "Glaucidium", "zh": "鸺鹠属", "species": ["asbowl1"]},
+      {"name": "Taenioptynx", "zh": "领鸺鹠属", "species": ["colowl1", "colowl3"]},
+      {"name": "Athene", "zh": "小鸮属", "species": ["spoowl1", "litowl1"]},
+      {"name": "Strix", "zh": "林鸮属", "species": ["spwowl1", "brwowl1", "himowl1"]},
+      {"name": "Asio", "zh": "耳鸮属", "species": ["loeowl", "sheowl"]},
+      {"name": "Ninox", "zh": "鹰鸮属", "species": ["rufowl2", "barowl1", "sumboo1", "souboo8", "souboo4", "souboo5", "souboo6", "lishao1", "brnhao1", "norboo1", "choboo1", "phihao1", "minboo1", "minboo2", "romboo1", "cebboo1", "camboo1", "sulboo1", "ocbhao1", "toghao1", "cinhao1", "molhao3", "molhao2", "hanboo2", "hanboo1", "junhao1", "spehao1"]},
+      {"name": "Uroglaux", "zh": "丛鹰鸮属", "species": ["paphao1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Trogoniformes",
+   "zh": "咬鹃目",
+   "families": [
+    {
+     "name": "Trogonidae",
+     "english": "Trogons",
+     "zh": "咬鹃科",
+     "genera": [
+      {"name": "Apalharpactes", "zh": "蓝尾咬鹃属", "species": ["javtro1", "sumtro1"]},
+      {"name": "Harpactes", "zh": "咬鹃属", "species": ["orbtro2", "rentro1", "diatro1", "phitro1", "whitro1", "cirtro1", "scrtro1", "rehtro1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bucerotiformes",
+   "zh": "犀鸟目",
+   "families": [
+    {
+     "name": "Upupidae",
+     "english": "Hoopoes",
+     "zh": "戴胜科",
+     "genera": [
+      {"name": "Upupa", "zh": "戴胜属", "species": ["hoopoe"]}
+     ]
+    },
+    {
+     "name": "Phoeniculidae",
+     "english": "Woodhoopoes and Scimitarbills",
+     "zh": "林戴胜科",
+     "genera": [
+      {"name": "Phoeniculus", "zh": "林戴胜属", "species": ["grewoo2"]}
+     ]
+    },
+    {
+     "name": "Bucerotidae",
+     "english": "Hornbills",
+     "zh": "犀鸟科",
+     "genera": [
+      {"name": "Bucorvus", "zh": "地犀鸟属", "species": ["soghor1"]},
+      {"name": "Tockus", "zh": "弯嘴犀鸟属", "species": ["rebhor1"]},
+      {"name": "Berenicornis", "zh": "白冠犀鸟属", "species": ["whchor2"]},
+      {"name": "Bycanistes", "zh": "噪犀鸟属", "species": ["truhor1"]},
+      {"name": "Buceros", "zh": "角犀鸟属", "species": ["rufhor1", "rhihor1", "grehor1"]},
+      {"name": "Anorrhinus", "zh": "凤头犀鸟属", "species": ["buchor1", "brnhor1", "ruchor1"]},
+      {"name": "Anthracoceros", "zh": "斑犀鸟属", "species": ["blahor1", "sulhor2", "orphor1", "palhor1"]},
+      {"name": "Aceros", "zh": "皱盔犀鸟属", "species": ["runhor1"]},
+      {"name": "Rhyticeros", "zh": "拟皱盔犀鸟属", "species": ["knohor1", "sumhor1", "wrehor1", "plphor1", "blyhor1"]},
+      {"name": "Rhabdotorrhinus", "zh": "斑盔犀鸟属", "species": ["sulhor1", "wrihor1", "wrihor2"]},
+      {"name": "Penelopides", "zh": "斑嘴犀鸟属", "species": ["tarhor1", "luzhor1", "minhor2", "samhor1", "minhor1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Coraciiformes",
+   "zh": "佛法僧目",
+   "families": [
+    {
+     "name": "Meropidae",
+     "english": "Bee-eaters",
+     "zh": "蜂虎科",
+     "genera": [
+      {"name": "Nyctyornis", "zh": "夜蜂虎属", "species": ["rbbeat1", "bbbeat1"]},
+      {"name": "Meropogon", "zh": "须蜂虎属", "species": ["pbbeat1"]},
+      {"name": "Merops", "zh": "蜂虎属", "species": ["grnbee3", "btbeat2", "rucbee1", "btbeat1", "rabeat1", "chbeat1"]}
+     ]
+    },
+    {
+     "name": "Alcedinidae",
+     "english": "Kingfishers",
+     "zh": "翠鸟科",
+     "genera": [
+      {"name": "Alcedo", "zh": "翠鸟属", "species": ["blykin1", "comkin1", "blekin1", "bubkin1", "bubkin2", "smbkin1"]},
+      {"name": "Ceyx", "zh": "三趾翠鸟属", "species": ["azukin1", "inbkin2", "norsik1", "silkin1", "litkin1", "bkbkin1", "rubkin1", "phikin1", "sulkin1", "vardwk1", "vardwk2", "varkin1", "vardwk5", "vardwk6"]},
+      {"name": "Lacedo", "zh": "横斑翠鸟属", "species": ["bankin1"]},
+      {"name": "Dacelo", "zh": "笑翠鸟属", "species": ["blwkoo1", "spakoo1", "rubkoo1", "shbkoo1"]},
+      {"name": "Cittura", "species": ["lickin1", "lickin2"]},
+      {"name": "Pelargopsis", "zh": "鹳嘴翡翠属", "species": ["bnwkin1", "stbkin1", "blbkin1"]},
+      {"name": "Halcyon", "zh": "翡翠属", "species": ["rudkin1", "whtkin2", "bnbkin1", "blckin1"]},
+      {"name": "Todiramphus", "zh": "领翡翠属", "species": ["blbkin3", "rulkin1", "bawkin1", "lazkin1", "forkin1", "colkin9", "sackin1", "colkin1", "beakin2", "somkin1", "talkin1", "cibkin1"]},
+      {"name": "Caridonax", "zh": "白腰翡翠属", "species": ["whrkin1"]},
+      {"name": "Melidora", "zh": "钩嘴翠鸟属", "species": ["hobkin1"]},
+      {"name": "Actenoides", "species": ["ruckin1", "spokin1", "blckin2", "grbkin1", "scakin1"]},
+      {"name": "Syma", "species": ["yebkin1", "moukin1"]},
+      {"name": "Tanysiptera", "species": ["lipkin1", "compak16", "kopkin1", "bipkin1", "nupkin1", "rbpkin1"]},
+      {"name": "Megaceryle", "zh": "大鱼狗属", "species": ["crekin1"]},
+      {"name": "Ceryle", "zh": "鱼狗属", "species": ["piekin1"]}
+     ]
+    },
+    {
+     "name": "Coraciidae",
+     "english": "Rollers",
+     "zh": "佛法僧科",
+     "genera": [
+      {"name": "Coracias", "zh": "佛法僧属", "species": ["indrol3", "puwrol1"]},
+      {"name": "Eurystomus", "zh": "三宝鸟属", "species": ["dollar1", "purrol1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Piciformes",
+   "zh": "啄木鸟目",
+   "families": [
+    {
+     "name": "Megalaimidae",
+     "english": "Asian Barbets",
+     "zh": "拟啄木鸟科",
+     "genera": [
+      {"name": "Caloramphus", "species": ["soobar2", "brnbar2"]},
+      {"name": "Psilopogon", "zh": "拟啄木鸟属", "species": ["copbar1", "buebar1", "buebar2", "litbar1", "borbar1", "fitbar1", "grebar1", "revbar1", "recbar1", "retbar1", "blbbar2", "gonbar1", "yecbar1", "flfbar1", "grebar3", "linbar1", "gotbar2", "gotbar3", "moubar1", "brtbar1", "gowbar2", "moubar2", "bltbar2", "indbar1", "blbbar5", "tutbar1"]}
+     ]
+    },
+    {
+     "name": "Indicatoridae",
+     "english": "Honeyguides",
+     "zh": "响蜜䴕科",
+     "genera": [
+      {"name": "Indicator", "species": ["malhon1"]}
+     ]
+    },
+    {
+     "name": "Picidae",
+     "english": "Woodpeckers",
+     "zh": "啄木鸟科",
+     "genera": [
+      {"name": "Jynx", "zh": "蚁䴕属", "species": ["eurwry"]},
+      {"name": "Picumnus", "zh": "姬啄木鸟属", "species": ["spepic1"]},
+      {"name": "Sasia", "zh": "棕啄木鸟属", "species": ["rufpic1", "whbpic3"]},
+      {"name": "Hemicircus", "zh": "黑冠啄木鸟属", "species": ["gabwoo3", "heswoo1"]},
+      {"name": "Picoides", "zh": "三趾啄木鸟属", "species": ["ettwoo1"]},
+      {"name": "Yungipicus", "zh": "姬啄木属", "species": ["sulwoo2", "phiwoo1", "phiwoo3", "bncwoo2", "gycwoo1"]},
+      {"name": "Leiopicus", "zh": "黄冠斑啄木鸟属", "species": ["yecwoo1"]},
+      {"name": "Dendrocopos", "zh": "啄木鸟属", "species": ["rubwoo1", "fubwoo2", "frbwoo1", "stbwoo4", "whbwoo1", "darwoo1", "grswoo"]},
+      {"name": "Dryobates", "zh": "林啄木鸟属", "species": ["crbwoo6", "crbwoo7"]},
+      {"name": "Blythipicus", "species": ["marwoo1", "baywoo1"]},
+      {"name": "Chrysocolaptes", "species": ["orbwoo1", "grefla1", "javfla1", "luzfla1", "yeffla1", "busfla1", "rehfla1"]},
+      {"name": "Micropternus", "zh": "栗啄木鸟属", "species": ["rufwoo2"]},
+      {"name": "Meiglyptes", "zh": "斑啄木鸟属", "species": ["bunwoo1", "burwoo1", "burwoo3", "babwoo3"]},
+      {"name": "Gecinulus", "zh": "竹啄木鸟属", "species": ["pahwoo1", "bamwoo1", "olbwoo2"]},
+      {"name": "Dinopium", "zh": "金背三趾啄木鸟属", "species": ["himfla1", "comfla1", "sptfla1"]},
+      {"name": "Picus", "zh": "绿啄木鸟属", "species": ["lesyel1", "crwwoo1", "sttwoo1", "recwoo2", "stbwoo3", "lacwoo1", "gyfwoo1", "blhwoo1"]},
+      {"name": "Chrysophlegma", "species": ["banwoo2", "greyel1", "chtwoo1"]},
+      {"name": "Mulleripicus", "species": ["ashwoo1", "soowoo1", "sousow1", "grswoo1"]},
+      {"name": "Dryocopus", "zh": "黑啄木鸟属", "species": ["whbwoo2", "blawoo1"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Falconiformes",
+   "zh": "隼形目",
+   "families": [
+    {
+     "name": "Falconidae",
+     "english": "Falcons and Caracaras",
+     "zh": "隼科",
+     "genera": [
+      {"name": "Microhierax", "zh": "小隼属", "species": ["phifal1", "piefal2", "colfal1", "bltfal1", "whffal1"]},
+      {"name": "Neohierax", "zh": "白腰侏隼属", "species": ["whrfal1"]},
+      {"name": "Falco", "zh": "隼属", "species": ["leskes1", "eurkes", "spokes1", "auskes1", "amufal1", "merlin", "eurhob", "orihob1", "aushob1", "brofal1", "lagfal1", "perfal"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Psittaciformes",
+   "zh": "鹦鹉目",
+   "families": [
+    {
+     "name": "Cacatuidae",
+     "english": "Cockatoos",
+     "zh": "凤头鹦鹉科",
+     "genera": [
+      {"name": "Nymphicus", "zh": "玄凤鹦鹉属", "species": ["cockat"]},
+      {"name": "Probosciger", "zh": "棕树凤头鹦鹉属", "species": ["palcoc1"]},
+      {"name": "Cacatua", "zh": "凤头鹦鹉属", "species": ["tancoc1", "litcor2", "whicoc1", "saccoc", "yeccoc1", "succoc"]}
+     ]
+    },
+    {
+     "name": "Psittaculidae",
+     "english": "Old World Parrots",
+     "zh": "长尾鹦鹉科",
+     "genera": [
+      {"name": "Micropsitta", "zh": "侏鹦鹉属", "species": ["ycppar1", "geppar1", "bfppar1", "rbppar1"]},
+      {"name": "Alisterus", "zh": "国王鹦鹉属", "species": ["pakpar1"]},
+      {"name": "Aprosmictus", "zh": "红翅鹦鹉属", "species": ["rewpar1"]},
+      {"name": "Prioniturus", "zh": "拍尾鹦鹉属", "species": ["mirtai1", "luzrat1", "bhrtai1", "minrat1", "bcrtai1"]},
+      {"name": "Eclectus", "zh": "折衷鹦鹉属", "species": ["eclpar1", "eclpar2", "eclpar3", "eclpar4"]},
+      {"name": "Geoffroyus", "zh": "红脸鹦鹉属", "species": ["recpar2", "blcpar3"]},
+      {"name": "Psittinus", "zh": "蓝腰鹦鹉属", "species": ["blrpar1", "burpar5"]},
+      {"name": "Psittacula", "zh": "鹦鹉属", "species": ["alepar2", "rorpar", "gyhpar2", "blhpar3", "rebpar4", "lotpar2"]},
+      {"name": "Psittacella", "zh": "虎斑鹦鹉属", "species": ["patpar1", "brtpar2", "motpar1", "matpar1"]},
+      {"name": "Tanygnathus", "zh": "巨喙鹦鹉属", "species": ["blnpar1"]},
+      {"name": "Nannopsittacus", "species": ["orbfip1", "orbfip2"]},
+      {"name": "Cyclopsitta", "species": ["defpar1", "lafpar1", "edfpar1", "safpar1"]},
+      {"name": "Bolbopsittacus", "zh": "菲律宾鹦鹉属", "species": ["guaiab1"]},
+      {"name": "Melopsittacus", "zh": "虎皮鹦鹉属", "species": ["budger"]},
+      {"name": "Oreopsittacus", "zh": "紫颊鹦鹉属", "species": ["plflor1"]},
+      {"name": "Charminetta", "zh": "威氏鹦鹉属", "species": ["pyglor1"]},
+      {"name": "Hypocharmosyna", "species": ["reflor2", "reflor1"]},
+      {"name": "Charmosynopsis", "species": ["failor1"]},
+      {"name": "Charmosyna", "species": ["joslor1", "paplor1", "paplor3"]},
+      {"name": "Neopsittacus", "species": ["yeblor2", "orblor1"]},
+      {"name": "Lorius", "species": ["blclor1"]},
+      {"name": "Chalcopsitta", "species": ["duslor1", "brolor1", "blalor1", "yeslor1"]},
+      {"name": "Glossoptilus", "zh": "戈氏鹦鹉属", "species": ["gollor1"]},
+      {"name": "Trichoglossus", "zh": "吸蜜鹦鹉属", "species": ["ornlor1", "yaglor2", "yaglor3", "blslor1", "redlor1", "blwlor1", "railor4", "olhlor1"]},
+      {"name": "Loriculus", "zh": "短尾鹦鹉属", "species": ["vehpar1", "phihap1", "phihap11", "bchpar1", "suhpar1", "sulhap1", "mohpar1", "sahpar2", "paphap1", "pyghap1"]},
+      {"name": "Agapornis", "zh": "牡丹鹦鹉属", "species": ["peflov", "fislov1", "yeclov", "lillov1"]}
+     ]
+    },
+    {
+     "name": "Psittacidae",
+     "english": "New World and African Parrots",
+     "zh": "鹦鹉科",
+     "genera": [
+      {"name": "Psittacus", "zh": "非洲灰鹦鹉属", "species": ["grepar"]},
+      {"name": "Myiopsitta", "zh": "和尚鹦鹉属", "species": ["monpar"]},
+      {"name": "Amazona", "species": ["ywcpar"]},
+      {"name": "Pyrrhura", "zh": "小锥尾鹦鹉属", "species": ["gncpar"]},
+      {"name": "Ara", "zh": "金刚鹦鹉属", "species": ["baymac", "chfmac1", "scamac1", "ragmac1"]},
+      {"name": "Diopsittaca", "zh": "红肩金刚鹦鹉属", "species": ["resmac2"]}
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Passeriformes",
+   "zh": "雀形目",
+   "families": [
+    {
+     "name": "Calyptomenidae",
+     "english": "African and Green Broadbills",
+     "zh": "绿阔嘴鸟科",
+     "genera": [
+      {"name": "Calyptomena", "zh": "绿阔嘴鸟属", "species": ["grebro1", "hosbro1", "whibro1"]}
+     ]
+    },
+    {
+     "name": "Eurylaimidae",
+     "english": "Asian and Grauer's Broadbills",
+     "zh": "阔嘴鸟科",
+     "genera": [
+      {"name": "Psarisomus", "zh": "长尾阔嘴鸟属", "species": ["lotbro1"]},
+      {"name": "Corydon", "zh": "暗色阔嘴鸟属", "species": ["dusbro1"]},
+      {"name": "Sarcophanops", "species": ["visbro1", "watbro1"]},
+      {"name": "Serilophus", "zh": "先丝冠鸟属", "species": ["sibbro3", "sibbro2"]},
+      {"name": "Cymbirhynchus", "zh": "黑红阔嘴鸟属", "species": ["barbro3"]},
+      {"name": "Eurylaimus", "zh": "阔嘴鸟属", "species": ["banbro1", "baybro1"]}
+     ]
+    },
+    {
+     "name": "Pittidae",
+     "english": "Pittas",
+     "zh": "八色鸫科",
+     "genera": [
+      {"name": "Erythropitta", "zh": "红胸八色鸫属", "species": ["whipit1", "rebpit1", "sulpit1", "sulpit4", "molpit1", "sompit1", "pappit1", "blcpit1", "bkhpit1", "blbpit1", "garpit1"]},
+      {"name": "Hydrornis", "zh": "蓝八色鸫属", "species": ["earpit1", "runpit1", "blnpit1", "blrpit1", "giapit1", "schpit1", "banpit3", "banpit4", "blhpit1", "blupit1", "babpit1"]},
+      {"name": "Pitta", "zh": "八色鸫属", "species": ["blwpit1", "faipit1", "wehpit1", "hoopit8", "eahpit1", "hoopit11", "azbpit1", "ivbpit1", "elepit2", "elepit7", "elepit6", "manpit1"]}
+     ]
+    },
+    {
+     "name": "Ptilonorhynchidae",
+     "english": "Bowerbirds",
+     "zh": "园丁鸟科",
+     "genera": [
+      {"name": "Ailuroedus", "zh": "猫鸟属", "species": ["whecat1", "taccat1", "bkecat4"]},
+      {"name": "Archboldia", "zh": "雪山园丁鸟属", "species": ["arcbow1"]},
+      {"name": "Amblyornis", "zh": "暗园丁鸟属", "species": ["vogbow2", "macbow2", "gofbow1"]},
+      {"name": "Sericulus", "zh": "辉亭鸟属", "species": ["flabow3", "flabow2"]},
+      {"name": "Chlamydera", "zh": "大亭鸟属", "species": ["fabbow1"]}
+     ]
+    },
+    {
+     "name": "Climacteridae",
+     "english": "Australasian Treecreepers",
+     "zh": "短嘴旋木雀科",
+     "genera": [
+      {"name": "Cormobates", "species": ["paptre1"]}
+     ]
+    },
+    {
+     "name": "Maluridae",
+     "english": "Fairywrens",
+     "zh": "细尾鹩莺科",
+     "genera": [
+      {"name": "Sipodotus", "zh": "华氏鹩莺属", "species": ["walfai1"]},
+      {"name": "Clytomyias", "zh": "棕鹩莺属", "species": ["orcfai1"]},
+      {"name": "Chenorhamphus", "species": ["brbfai1"]},
+      {"name": "Malurus", "zh": "细尾鹩莺属", "species": ["empfai1", "whsfai1"]}
+     ]
+    },
+    {
+     "name": "Meliphagidae",
+     "english": "Honeyeaters",
+     "zh": "吸蜜鸟科",
+     "genera": [
+      {"name": "Myza", "zh": "汲蜜鸟属", "species": ["daehon1", "grshon1"]},
+      {"name": "Pinarostola", "species": ["plahon1", "marhon1"]},
+      {"name": "Pycnopygius", "zh": "纹头吸蜜鸟属", "species": ["sthhon1"]},
+      {"name": "Meliphaga", "zh": "吸蜜鸟属", "species": ["pubhon1", "stbhon3", "orchon1", "forhon1", "yeghon1", "moumel1", "scrhon1", "mimhon1", "grahon2"]},
+      {"name": "Caligavis", "species": ["blthon1"]},
+      {"name": "Melionyx", "species": ["soomel1", "shbmel1"]},
+      {"name": "Melidectes", "zh": "寻蜜鸟属", "species": ["ornmel1", "cibmel1", "vogmel1", "belmel1"]},
+      {"name": "Gavicalis", "species": ["varhon1"]},
+      {"name": "Ramsayornis", "species": ["brbhon1"]},
+      {"name": "Conopophila", "species": ["rubhon2"]},
+      {"name": "Melipotes", "species": ["arfhon1", "smohon1"]},
+      {"name": "Macgregoria", "zh": "麦氏大吸蜜鸟属", "species": ["machon3"]},
+      {"name": "Melilestes", "zh": "巨嘴盗蜜鸟属", "species": ["lobhon2"]},
+      {"name": "Timeliopsis", "zh": "直嘴吸蜜鸟属", "species": ["olistr1", "tawstr1"]},
+      {"name": "Myzomela", "zh": "摄蜜鸟属", "species": ["sermyz1", "retmyz1", "dusmyz4", "dusmyz3", "dusmyz2", "dusmyz5", "redmyz2", "blamyz1", "alomyz1", "crhmyz1", "rehmyz1", "summyz1", "rotmyz2", "moumyz1", "sulmyz1", "sulmyz3", "talmyz1", "wakmyz1", "banmyz2", "bkbmyz1", "recmyz1"]},
+      {"name": "Glycichaera", "zh": "白眼吸蜜鸟属", "species": ["grbhon1"]},
+      {"name": "Ptiloprora", "species": ["olshon1", "rushon1", "mayhon1", "blbhon1"]},
+      {"name": "Lichmera", "zh": "岩吸蜜鸟属", "species": ["sunhon1", "olihon1", "brohon1", "whthon2", "burhon1", "serhon1", "yeehon1", "blchon1"]},
+      {"name": "Entomyzon", "zh": "蓝脸吸蜜鸟属", "species": ["blfhon1"]},
+      {"name": "Melithreptus", "zh": "抚蜜鸟属", "species": ["whthon1"]},
+      {"name": "Xanthotis", "species": ["tabhon1", "spohon3"]},
+      {"name": "Melitograis", "zh": "摩鹿加吮蜜鸟属", "species": ["whsfri1"]},
+      {"name": "Philemon", "species": ["litfri1", "meyfri1", "timfri1", "gryfri1", "dusfri1", "bkffri1", "bkffri2", "serfri1", "helfri1", "noifri1"]}
+     ]
+    },
+    {
+     "name": "Acanthizidae",
+     "english": "Thornbills and Allies",
+     "zh": "刺嘴莺科",
+     "genera": [
+      {"name": "Pachycare", "zh": "金脸啸鹟属", "species": ["dwawhi1"]},
+      {"name": "Origma", "species": ["momwar1", "rumwar1"]},
+      {"name": "Sericornis", "species": ["becscr1", "larscr1"]},
+      {"name": "Aethomyias", "species": ["pabscr1", "bimwar1", "vogscr1", "bufscr1", "gygscr1", "papscr1"]},
+      {"name": "Acanthiza", "zh": "刺嘴莺属", "species": ["mouger1", "paptho1"]},
+      {"name": "Gerygone", "zh": "噪刺莺属", "species": ["yebger1", "gnbger1", "faiger1", "labger1", "biager1", "plager1", "rusger1", "gobger1", "manger1", "brbger1"]}
+     ]
+    },
+    {
+     "name": "Pomatostomidae",
+     "english": "Australasian Babblers",
+     "zh": "弯嘴鹛科",
+     "genera": [
+      {"name": "Garritornis", "species": ["negbab1"]},
+      {"name": "Pomatostomus", "zh": "弯嘴鹛属", "species": ["gycbab1"]}
+     ]
+    },
+    {
+     "name": "Orthonychidae",
+     "english": "Logrunners and Chowchilla",
+     "zh": "刺尾鸫科",
+     "genera": [
+      {"name": "Orthonyx", "zh": "刺尾鸫属", "species": ["norlog1"]}
+     ]
+    },
+    {
+     "name": "Cinclosomatidae",
+     "english": "Quail-thrushes and Jewel-babblers",
+     "zh": "鹑鸫科",
+     "genera": [
+      {"name": "Cinclosoma", "species": ["paqthr1"]},
+      {"name": "Ptilorrhoa", "species": ["spjbab1", "blujeb1", "cbjbab1"]}
+     ]
+    },
+    {
+     "name": "Campephagidae",
+     "english": "Cuckooshrikes",
+     "zh": "山椒鸟科",
+     "genera": [
+      {"name": "Pericrocotus", "zh": "山椒鸟属", "species": ["whbmin2", "fiemin1", "smamin1", "gycmin1", "sunmin1", "shbmin2", "flomin1", "lotmin1", "scamin1", "ashmin1", "brrmin1", "rosmin1"]},
+      {"name": "Coracina", "zh": "鸦鹃鵙属", "species": ["stbcus1", "hoocus1", "piecus1", "cercus1", "yeecus1", "boycus1", "bkfcus1", "whbcus1", "molcus1", "larcuc11", "larcuc3", "babcus1", "babcuc19", "babcuc5", "mincuc1", "babcuc24", "suncus1", "walcus1", "halcus1", "burcus1", "whrcus1", "slacus1"]},
+      {"name": "Campochaera", "zh": "橙鹃鵙属", "species": ["golcus1"]},
+      {"name": "Malindangia", "zh": "尖尾鹃鵙属", "species": ["mcgcus1"]},
+      {"name": "Lalage", "zh": "鸣鹃鵙属", "species": ["whwtri2", "blbtri1", "bkbtri2", "whbtri1", "vartri1", "bawtri1", "whrtri1", "pietri1", "rubtri1", "bkwcus1", "lescus1", "indcus1"]},
+      {"name": "Celebesica", "zh": "姬鹃鵙属", "species": ["pygcus1"]},
+      {"name": "Edolisoma", "species": ["blacus1", "whwcus1", "bkbcus2", "sumcus1", "kaicus1", "timcic1", "pagcus1", "bkbcus1", "gyhcus1", "negcus1", "sancic1", "sulcus2", "comcic4", "comcic19", "comcic20", "sulcus1", "nomcic1", "papcus1", "comcic11", "cicada1"]}
+     ]
+    },
+    {
+     "name": "Neosittidae",
+     "english": "Sittellas",
+     "zh": "澳䴓科",
+     "genera": [
+      {"name": "Daphoenositta", "zh": "澳䴓属", "species": ["blksit1", "varsit1"]}
+     ]
+    },
+    {
+     "name": "Eulacestomatidae",
+     "english": "Ploughbill",
+     "zh": "犁嘴鸟科",
+     "genera": [
+      {"name": "Eulacestoma", "zh": "犁嘴鸟属", "species": ["watplo1"]}
+     ]
+    },
+    {
+     "name": "Oreoicidae",
+     "english": "Australo-Papuan Bellbirds",
+     "zh": "钟鹟科",
+     "genera": [
+      {"name": "Aleadryas", "zh": "棕颈钟鹟属", "species": ["runwhi1"]},
+      {"name": "Ornorectes", "zh": "冠林钟鹟属", "species": ["crepit1"]}
+     ]
+    },
+    {
+     "name": "Paramythiidae",
+     "english": "Tit Berrypecker and Crested Berrypecker",
+     "zh": "冠啄果鸟科",
+     "genera": [
+      {"name": "Oreocharis", "zh": "拟雀啄果鸟属", "species": ["titber1"]},
+      {"name": "Paramythia", "zh": "冠啄果鸟属", "species": ["creber3"]}
+     ]
+    },
+    {
+     "name": "Vireonidae",
+     "english": "Vireos, Shrike-Babblers, and Erpornis",
+     "zh": "莺雀科",
+     "genera": [
+      {"name": "Pteruthius", "zh": "鵙鹛属", "species": ["bhsbab1", "wbsbab2", "whbshb1", "grsbab1", "besbab1", "cfsbab1", "clishb1"]},
+      {"name": "Erpornis", "zh": "白腹凤鹛属", "species": ["whbyuh1"]}
+     ]
+    },
+    {
+     "name": "Pachycephalidae",
+     "english": "Whistlers and Allies",
+     "zh": "啸鹟科",
+     "genera": [
+      {"name": "Pseudorectes", "species": ["ruspit1"]},
+      {"name": "Colluricincla", "species": ["grysht1", "litshr31"]},
+      {"name": "Melanorectes", "zh": "黑林鵙鹟属", "species": ["blapit1"]},
+      {"name": "Coracornis", "species": ["sansht1", "mabwhi1"]},
+      {"name": "Pachycephala", "zh": "啸鹟属", "species": ["fabwhi1", "regwhi1", "vogwhi1", "sclwhi1", "rubwhi1", "rubwhi2", "yetwhi1", "yetwhi6", "bkcwhi1", "golwhi2", "bltwhi1", "lorwhi1", "yebwhi1", "borwhi1", "subwhi1", "manwhi1", "grbwhi1", "whvwhi1", "islwhi2", "biawhi1", "ruswhi1", "grywhi2", "walwhi1", "drawhi1", "blhwhi1"]}
+     ]
+    },
+    {
+     "name": "Oriolidae",
+     "english": "Old World Orioles",
+     "zh": "黄鹂科",
+     "genera": [
+      {"name": "Pitohui", "zh": "林鵙鹟属", "species": ["hoopit1"]},
+      {"name": "Oriolus", "zh": "黄鹂属", "species": ["timori1", "timori3", "burori2", "burori3", "serori1", "halori1", "broori1", "olbori1", "greori1", "datori1", "datori7", "whlori1", "phiori1", "ingori1", "blnori1", "slbori1", "blhori1", "blaori1", "bacori1", "marori2", "silori1"]},
+      {"name": "Sphecotheres", "zh": "裸眼鹂属", "species": ["wetfig1", "grnfig1", "ausfig1"]}
+     ]
+    },
+    {
+     "name": "Machaerirhynchidae",
+     "english": "Boatbills",
+     "zh": "船嘴鹟科",
+     "genera": [
+      {"name": "Machaerirhynchus", "zh": "船嘴鹟属", "species": ["blbboa1", "yebboa1"]}
+     ]
+    },
+    {
+     "name": "Artamidae",
+     "english": "Woodswallows, Bellmagpies, and Allies",
+     "zh": "燕鵙科",
+     "genera": [
+      {"name": "Artamus", "zh": "燕鵙属", "species": ["ashwoo2", "whbwoo8", "grewoo1", "whbwoo4", "blfwoo1"]},
+      {"name": "Peltops", "species": ["moupel1", "lowpel1"]},
+      {"name": "Cracticus", "zh": "钟鹊属", "species": ["blbbut1"]},
+      {"name": "Melloria", "zh": "黑钟鹊属", "species": ["blabut1"]},
+      {"name": "Gymnorhina", "zh": "澳洲钟鹊属", "species": ["ausmag2"]}
+     ]
+    },
+    {
+     "name": "Rhagologidae",
+     "english": "Mottled Berryhunter",
+     "zh": "斑啸鹟科",
+     "genera": [
+      {"name": "Rhagologus", "zh": "斑啸鹟属", "species": ["motwhi1"]}
+     ]
+    },
+    {
+     "name": "Vangidae",
+     "english": "Vangas, Helmetshrikes, and Allies",
+     "zh": "钩嘴鵙科",
+     "genera": [
+      {"name": "Tephrodornis", "zh": "林鵙属", "species": ["larwoo1", "comwoo1"]},
+      {"name": "Hemipus", "zh": "鹟鵙属", "species": ["bwfshr1", "bwfshr2"]},
+      {"name": "Philentoma", "species": ["ruwphi2", "mabphi2"]}
+     ]
+    },
+    {
+     "name": "Pityriasidae",
+     "english": "Bristlehead",
+     "zh": "棘头鵙科",
+     "genera": [
+      {"name": "Pityriasis", "zh": "棘头鵙属", "species": ["borbri1"]}
+     ]
+    },
+    {
+     "name": "Aegithinidae",
+     "english": "Ioras",
+     "zh": "雀鹎科",
+     "genera": [
+      {"name": "Aegithina", "zh": "雀鹎属", "species": ["comior1", "greior2", "greior1"]}
+     ]
+    },
+    {
+     "name": "Rhipiduridae",
+     "english": "Fantails",
+     "zh": "扇尾鹟科",
+     "genera": [
+      {"name": "Chaetorhynchus", "zh": "须嘴扇尾鹟属", "species": ["papdro1"]},
+      {"name": "Rhipidura", "zh": "扇尾鹟属", "species": ["blafan1", "bacfan1", "blufan1", "visblf1", "tabfan1", "visfan1", "blhfan1", "spofan1", "citfan1", "norfan1", "brcfan1", "sotfan1", "bltfan1", "wbtfan1", "wilwag1", "piefan1", "phipif1", "whtfan1", "rutfan1", "whbfan2", "rubfan1", "dimfan1", "rubfan2", "pelfan1", "rubfan3", "cibfan1", "stbfan1", "lotfan1", "arafan2", "ruffan3", "ruffan13", "frifan1", "chbfan1"]}
+     ]
+    },
+    {
+     "name": "Dicruridae",
+     "english": "Drongos",
+     "zh": "卷尾科",
+     "genera": [
+      {"name": "Dicrurus", "zh": "卷尾属", "species": ["bladro1", "ashdro1", "crbdro1", "brodro1", "lrtdro1", "hacdro1", "hacdro3", "paldro1", "balica1", "suldro1", "sumdro1", "waldro1", "spadro1", "tabdro1", "grtdro1"]}
+     ]
+    },
+    {
+     "name": "Paradisaeidae",
+     "english": "Birds-of-Paradise",
+     "zh": "极乐鸟科",
+     "genera": [
+      {"name": "Lycocorax", "zh": "褐翅风鸟属", "species": ["paradi2", "paradi3"]},
+      {"name": "Phonygammus", "zh": "号声极乐鸟属", "species": ["truman1"]},
+      {"name": "Manucodia", "zh": "辉风鸟属", "species": ["crcman2", "jobman1", "glmman2"]},
+      {"name": "Pteridophora", "zh": "萨克森极乐鸟属", "species": ["kospar1"]},
+      {"name": "Parotia", "zh": "六线风鸟属", "species": ["carpar3", "wespar1"]},
+      {"name": "Seleucidis", "zh": "十二线风鸟属", "species": ["twwbop1"]},
+      {"name": "Drepanornis", "species": ["blbsic1", "pabsic1"]},
+      {"name": "Semioptera", "zh": "幡羽极乐鸟属", "species": ["walsta2"]},
+      {"name": "Lophorina", "zh": "华美风鸟属", "species": ["vosbop1", "grsbop1"]},
+      {"name": "Ptiloris", "zh": "掩鼻风鸟属", "species": ["magrif3"]},
+      {"name": "Epimachus", "zh": "镰嘴极乐鸟属", "species": ["brosic1"]},
+      {"name": "Paradigalla", "zh": "肉垂风鸟属", "species": ["lotpar1", "shtpar1"]},
+      {"name": "Astrapia", "zh": "长尾风鸟属", "species": ["splast1", "arfast1"]},
+      {"name": "Cicinnurus", "zh": "丽色风鸟属", "species": ["kbopar1"]},
+      {"name": "Diphyllodes", "species": ["wbopar1", "mbopar2"]},
+      {"name": "Paradisaea", "zh": "极乐鸟属", "species": ["rbopar2", "lbopar1", "rbopar1", "gbopar2"]}
+     ]
+    },
+    {
+     "name": "Ifritidae",
+     "english": "Ifrit",
+     "zh": "鹛鸫科",
+     "genera": [
+      {"name": "Ifrita", "zh": "鹛鸫属", "species": ["bucifr1"]}
+     ]
+    },
+    {
+     "name": "Monarchidae",
+     "english": "Monarch Flycatchers",
+     "zh": "王鹟科",
+     "genera": [
+      {"name": "Hypothymis", "zh": "王鹟属", "species": ["shcmon1", "blnmon1", "pabmon1", "celmon1"]},
+      {"name": "Terpsiphone", "zh": "寿带属", "species": ["blpfly1", "rupfly1", "japfly1", "amupaf1", "blypaf1", "blypaf3", "aspfly1"]},
+      {"name": "Carterornis", "zh": "金王鹟属", "species": ["whnmon1", "loemon1", "golmon1"]},
+      {"name": "Monarcha", "species": ["islmon1", "blfmon1", "blwmon1"]},
+      {"name": "Symposiachrus", "species": ["blamon1", "flomon1", "blcmon1", "molmon1", "spemon1", "whtmon1", "whtmon2", "bltmon2", "blbmon1", "biamon1", "hoomon1", "blbmon2", "spwmon1"]},
+      {"name": "Arses", "species": ["frimon1", "rucmon1"]},
+      {"name": "Grallina", "species": ["maglar1", "torlar1"]},
+      {"name": "Myiagra", "zh": "阔嘴鹟属", "species": ["biafly1", "molfly1", "leafly2", "brbfly1", "satfly1", "papfly1", "shifly1"]}
+     ]
+    },
+    {
+     "name": "Melampittidae",
+     "english": "Melampittas",
+     "zh": "黑脚风鸟科",
+     "genera": [
+      {"name": "Melampitta", "zh": "黑脚风鸟属", "species": ["lesmel1"]},
+      {"name": "Megalampitta", "zh": "大黑脚风鸟属", "species": ["gremel1"]}
+     ]
+    },
+    {
+     "name": "Platylophidae",
+     "english": "Crested Jayshrike",
+     "zh": "冠鸦科",
+     "genera": [
+      {"name": "Platylophus", "zh": "冠鸦属", "species": ["crejay1"]}
+     ]
+    },
+    {
+     "name": "Laniidae",
+     "english": "Shrikes",
+     "zh": "伯劳科",
+     "genera": [
+      {"name": "Lanius", "zh": "伯劳属", "species": ["tigshr1", "buhshr1", "rebshr1", "brnshr", "burshr1", "babshr1", "lotshr1", "gybshr1", "gycshr1", "chgshr1", "chgshr3"]}
+     ]
+    },
+    {
+     "name": "Corvidae",
+     "english": "Crows, Jays, and Magpies",
+     "zh": "鸦科",
+     "genera": [
+      {"name": "Platysmurus", "species": ["blkmag1", "blkmag2"]},
+      {"name": "Perisoreus", "zh": "噪鸦属", "species": ["sicjay1"]},
+      {"name": "Garrulus", "zh": "松鸦属", "species": ["eurjay1"]},
+      {"name": "Cyanopica", "zh": "灰喜鹊属", "species": ["azwmag2"]},
+      {"name": "Urocissa", "zh": "蓝鹊属", "species": ["gobmag1", "rbbmag", "whwmag1"]},
+      {"name": "Cissa", "zh": "绿鹊属", "species": ["gremag1", "yebmag1"]},
+      {"name": "Dendrocitta", "zh": "树鹊属", "species": ["ruftre2", "grytre1", "bortre1", "coltre1"]},
+      {"name": "Crypsirina", "zh": "盘尾树鹊属", "species": ["rattre1", "hootre1"]},
+      {"name": "Temnurus", "zh": "塔尾树鹊属", "species": ["rattre2"]},
+      {"name": "Pica", "zh": "喜鹊属", "species": ["eurmag6", "orimag1", "eurmag1"]},
+      {"name": "Nucifraga", "zh": "星鸦属", "species": ["eurnut4"]},
+      {"name": "Pyrrhocorax", "zh": "山鸦属", "species": ["rebcho1", "yebcho1"]},
+      {"name": "Coloeus", "zh": "寒鸦属", "species": ["daujac1"]},
+      {"name": "Corvus", "zh": "鸦属", "species": ["houcro1", "bancro1", "slbcro2", "slbcro5", "slbcro6", "slbcro12", "slbcro7", "slbcro3", "pipcro1", "flocro1", "lobcro1", "brhcro1", "grycro1", "rook1", "carcro1", "labcro1", "labcro15", "torcro2", "colcro1", "piecro1", "comrav"]}
+     ]
+    },
+    {
+     "name": "Cnemophilidae",
+     "english": "Satinbirds",
+     "zh": "短嘴极乐鸟科",
+     "genera": [
+      {"name": "Cnemophilus", "zh": "短嘴极乐鸟属", "species": ["lorsat1", "cresat1"]}
+     ]
+    },
+    {
+     "name": "Melanocharitidae",
+     "english": "New Guinea Longbills and Berrypeckers",
+     "zh": "啄果鸟科",
+     "genera": [
+      {"name": "Melanocharis", "zh": "啄果鸟属", "species": ["obsber1", "blaber1", "lebber1", "fatber1", "satber1", "strber1", "spober1"]},
+      {"name": "Toxorhamphus", "zh": "弯嘴吸蜜鸟属", "species": ["yeblon1", "slclon1"]},
+      {"name": "Oedistoma", "zh": "小弯嘴吸蜜鸟属", "species": ["dwahon2", "pyghon1"]}
+     ]
+    },
+    {
+     "name": "Petroicidae",
+     "english": "Australasian Robins",
+     "zh": "鸲鹟科",
+     "genera": [
+      {"name": "Amalocichla", "species": ["grgrob1", "legrob1"]},
+      {"name": "Pachycephalopsis", "species": ["wherob1", "grbrob1"]},
+      {"name": "Eugerygone", "zh": "红背刺莺属", "species": ["garrob1"]},
+      {"name": "Petroica", "zh": "鸲鹟属", "species": ["alprob1", "snmrob1"]},
+      {"name": "Devioeca", "zh": "巴布亚小鹟属", "species": ["canfly2"]},
+      {"name": "Kempiella", "species": ["olifly3", "yelfly4"]},
+      {"name": "Monachella", "zh": "湍流鸲鹟属", "species": ["torfly1"]},
+      {"name": "Microeca", "zh": "小鹟属", "species": ["gobfly2", "lebfly3"]},
+      {"name": "Drymodes", "species": ["papscr2"]},
+      {"name": "Heteromyias", "zh": "异鸲鹟属", "species": ["ashrob2", "gyhrob1"]},
+      {"name": "Leucophantes", "zh": "白胸杂色鹟属", "species": ["blcrob1"]},
+      {"name": "Plesiodryas", "zh": "黑喉杂色鹟属", "species": ["bltrob1"]},
+      {"name": "Poecilodryas", "zh": "杂色鹟属", "species": ["blsrob2"]},
+      {"name": "Melanodryas", "species": ["whrrob2", "manrob1", "whwrob2", "bugrob1", "smorob2"]},
+      {"name": "Eopsaltria", "zh": "黄鸲鹟属", "species": ["olyrob1", "whfrob1"]}
+     ]
+    },
+    {
+     "name": "Eupetidae",
+     "english": "Rail-babbler",
+     "zh": "长颈鸫科",
+     "genera": [
+      {"name": "Eupetes", "zh": "长颈鸫属", "species": ["marbab1"]}
+     ]
+    },
+    {
+     "name": "Stenostiridae",
+     "english": "Fairy Flycatchers",
+     "zh": "玉鹟科",
+     "genera": [
+      {"name": "Chelidorhynx", "zh": "黄腹扇尾鹟属", "species": ["yebfan1"]},
+      {"name": "Culicicapa", "zh": "方尾鹟属", "species": ["gyhcaf1", "citcaf1"]}
+     ]
+    },
+    {
+     "name": "Paridae",
+     "english": "Tits, Chickadees, and Titmice",
+     "zh": "山雀科",
+     "genera": [
+      {"name": "Cephalopyrus", "zh": "火帽攀雀属", "species": ["fictit1"]},
+      {"name": "Sylviparus", "zh": "黄眉林雀属", "species": ["yebtit3"]},
+      {"name": "Melanochlora", "zh": "冕雀属", "species": ["sultit1"]},
+      {"name": "Periparus", "zh": "黑冠山雀属", "species": ["coatit2", "ruvtit2", "yebtit4", "eletit2", "paltit2"]},
+      {"name": "Lophophanes", "zh": "冠山雀属", "species": ["gyctit1"]},
+      {"name": "Sittiparus", "zh": "杂色山雀属", "species": ["whftit2"]},
+      {"name": "Poecile", "zh": "高山山雀属", "species": ["whbtit4", "pedtit1", "bkbtit1", "sictit1"]},
+      {"name": "Pseudopodoces", "zh": "地山雀属", "species": ["grotit1"]},
+      {"name": "Parus", "zh": "山雀属", "species": ["grbtit1", "cintit13"]},
+      {"name": "Machlolophus", "zh": "黄山雀属", "species": ["yectit1"]}
+     ]
+    },
+    {
+     "name": "Remizidae",
+     "english": "Penduline-Tits",
+     "zh": "攀雀科",
+     "genera": [
+      {"name": "Remiz", "zh": "攀雀属", "species": ["chptit1"]}
+     ]
+    },
+    {
+     "name": "Alaudidae",
+     "english": "Larks",
+     "zh": "百灵科",
+     "genera": [
+      {"name": "Plocealauda", "species": ["burbus1", "indbus3", "benbus1"]},
+      {"name": "Mirafra", "zh": "歌百灵属", "species": ["sinbus6"]},
+      {"name": "Alauda", "zh": "云雀属", "species": ["skylar", "orisky1"]},
+      {"name": "Galerida", "zh": "凤头百灵属", "species": ["crelar1"]},
+      {"name": "Eremophila", "zh": "角百灵属", "species": ["horlar"]},
+      {"name": "Calandrella", "zh": "短趾百灵属", "species": ["sstlar4"]},
+      {"name": "Melanocorypha", "zh": "百灵属", "species": ["tiblar1"]},
+      {"name": "Alaudala", "zh": "小短趾百灵属", "species": ["sanlar1"]}
+     ]
+    },
+    {
+     "name": "Cisticolidae",
+     "english": "Cisticolas and Allies",
+     "zh": "扇尾莺科",
+     "genera": [
+      {"name": "Micromacronus", "species": ["mitbab1", "minmib1"]},
+      {"name": "Orthotomus", "zh": "缝叶莺属", "species": ["comtai1", "ruftai1", "dantai1", "camtai1", "ashtai1", "olbtai1", "ruttai1", "phitai1", "gybtai1", "gnbtai1", "yebtai1", "whbtai1", "whetai1"]},
+      {"name": "Prinia", "zh": "鹪莺属", "species": ["strpri2", "strpri8", "brnpri2", "brnpri3", "bropri1", "bktpri2", "hilpri2", "rufpri1", "gybpri1", "bawpri1", "yebpri1", "plapri1"]},
+      {"name": "Cisticola", "zh": "扇尾莺属", "species": ["zitcis1", "gohcis1"]}
+     ]
+    },
+    {
+     "name": "Acrocephalidae",
+     "english": "Reed Warblers and Allies",
+     "zh": "苇莺科",
+     "genera": [
+      {"name": "Arundinax", "zh": "厚嘴苇莺属", "species": ["thbwar1"]},
+      {"name": "Iduna", "zh": "靴篱莺属", "species": ["boowar1"]},
+      {"name": "Acrocephalus", "zh": "苇莺属", "species": ["bbrwar1", "strwar1", "padwar1", "blwwar1", "manrew1", "blrwar1", "labrew1", "orrwar1", "clrwar1", "aurwar1"]}
+     ]
+    },
+    {
+     "name": "Locustellidae",
+     "english": "Grassbirds and Allies",
+     "zh": "蝗莺科",
+     "genera": [
+      {"name": "Robsonius", "species": ["luzwrb1", "simgrw1", "gybbab2"]},
+      {"name": "Helopsaltes", "zh": "小蝗莺属", "species": ["grgwar1", "pagwar1", "migwar", "plewar1"]},
+      {"name": "Locustella", "zh": "蝗莺属", "species": ["lanwar", "brbwar2", "chbwar1", "frbwar1", "ltbwar1", "cbbwar2", "cbbwar4", "talgrw1", "cbbwar3", "spobuw1", "spobuw3", "rubwar1", "dabwar1", "sicbuw1", "jabwar1", "benbuw1"]},
+      {"name": "Malia", "zh": "苏拉威西鹛莺属", "species": ["malia1"]},
+      {"name": "Cincloramphus", "zh": "鹨莺属", "species": ["bubbus1", "tawgra3", "tawgra2"]},
+      {"name": "Megalurus", "zh": "大尾莺属", "species": ["strgra1"]}
+     ]
+    },
+    {
+     "name": "Pnoepygidae",
+     "english": "Cupwings",
+     "zh": "鳞胸鹪鹛科",
+     "genera": [
+      {"name": "Pnoepyga", "zh": "鳞胸鹪鹛属", "species": ["scbcup3", "pywbab1"]}
+     ]
+    },
+    {
+     "name": "Hirundinidae",
+     "english": "Swallows",
+     "zh": "燕科",
+     "genera": [
+      {"name": "Riparia", "zh": "沙燕属", "species": ["gytmar1", "banswa", "pasmar1"]},
+      {"name": "Ptyonoprogne", "zh": "岩燕属", "species": ["eurcrm1", "duscrm1"]},
+      {"name": "Hirundo", "zh": "燕属", "species": ["pacswa1", "barswa", "witswa1"]},
+      {"name": "Delichon", "zh": "毛脚燕属", "species": ["comhom1", "comhom2", "ashmar1", "nephom1"]},
+      {"name": "Cecropis", "zh": "金腰燕属", "species": ["y00621", "rubswa1"]},
+      {"name": "Petrochelidon", "zh": "石燕属", "species": ["tremar2"]}
+     ]
+    },
+    {
+     "name": "Pycnonotidae",
+     "english": "Bulbuls",
+     "zh": "鹎科",
+     "genera": [
+      {"name": "Tricholestes", "zh": "丝背鹎属", "species": ["habbul1"]},
+      {"name": "Setornis", "zh": "钩嘴鹎属", "species": ["hobbul1"]},
+      {"name": "Alophoixus", "zh": "冠鹎属", "species": ["yebbul2", "gytbul1", "ochbul3", "whtbul1", "ochbul2", "putbul1"]},
+      {"name": "Alcurus", "zh": "纵纹绿鹎属", "species": ["strbul2"]},
+      {"name": "Iole", "species": ["finbul1", "subbul1", "olibul1", "buvbul1", "chabul1", "gyebul1"]},
+      {"name": "Hemixos", "zh": "灰短脚鹎属", "species": ["ashbul1", "cinbul1", "chebul1"]},
+      {"name": "Ixos", "species": ["crsbul1", "sunbul1", "sunbul3", "strbul1", "moubul2"]},
+      {"name": "Hypsipetes", "zh": "短脚鹎属", "species": ["phibul1", "minbul1", "stbbul1", "sergob1", "toggob1", "sulgob2", "sulgob3", "halgob1", "obigob1", "golbul4", "visbul1", "yelbul1", "yelbul4", "zambul1", "brebul1", "whhbul1", "blabul1"]},
+      {"name": "Microtarsus", "species": ["pubbul1", "bawbul2", "yewbul1", "blhbul1"]},
+      {"name": "Rubigula", "species": ["spebul1", "gybbul1", "scbbul1", "blcbul2", "bkcbul4"]},
+      {"name": "Nok", "zh": "光脸鹎属", "species": ["bafbul1"]},
+      {"name": "Spizixos", "zh": "雀嘴鹎属", "species": ["crefin1", "colfin1"]},
+      {"name": "Pycnonotus", "zh": "鹎属", "species": ["crvbul1", "olwbul9", "reebul1", "crebul1", "asfbul1", "ayebul1", "stebul2", "sttbul2", "sttbul3", "flabul1", "flabul3", "brbbul1", "livbul1", "rewbul", "yevbul1", "revbul", "sohbul1"]}
+     ]
+    },
+    {
+     "name": "Phylloscopidae",
+     "english": "Leaf Warblers",
+     "zh": "柳莺科",
+     "genera": [
+      {"name": "Phylloscopus", "zh": "柳莺属", "species": ["astwar2", "bubwar1", "yebwar3", "humwar1", "chilew1", "palwar5", "ganlew1", "parwar1", "siclew1", "radwar1", "yeswar1", "y00989", "duswar", "butwar1", "wlwwar", "comchi1", "letwar1", "phlwar1", "eacwar1", "ijlwar1", "whswar1", "gycwar2", "gycwar1", "whiwar2", "biawar1", "marwar4", "pltwar1", "grnwar1", "grewar3", "grewar2", "emlwar1", "lblwar1", "pllwar1", "salwar1", "arcwar3", "arcwar1", "arcwar2", "chcwar2", "yebwar2", "sunwar1", "limlew1", "yevwar1", "subwar3", "blylew1", "clalew1", "harlew1", "gyhwar2", "davlew1", "klolew1", "mouwar2", "mouwar4", "tilwar2", "rolwar1", "sulwar1", "sulwar3", "islwar1", "isllew9", "isllew10"]}
+     ]
+    },
+    {
+     "name": "Cettiidae",
+     "english": "Bush Warblers and Allies",
+     "zh": "树莺科",
+     "genera": [
+      {"name": "Hemitesia", "species": ["pfbwar1"]},
+      {"name": "Urosphena", "zh": "短尾莺属", "species": ["timstu1", "borstu1", "asistu1"]},
+      {"name": "Tesia", "zh": "地莺属", "species": ["gybtes1", "slbtes1", "javtes1", "ructes1"]},
+      {"name": "Cettia", "zh": "树莺属", "species": ["ccbwar1", "gysbuw1", "chhtes1"]},
+      {"name": "Abroscopus", "zh": "拟鹟莺属", "species": ["yebwar1", "rufwar1", "blfwar1"]},
+      {"name": "Phyllergates", "zh": "拟缝叶莺属", "species": ["moutai2", "ruhtai2"]},
+      {"name": "Tickellia", "zh": "宽嘴鹟莺属", "species": ["brbwar1"]},
+      {"name": "Horornis", "zh": "山树莺属", "species": ["phbwar1", "manbuw1", "tabwar1", "bfbwar1", "ybbwar1", "abbwar1"]}
+     ]
+    },
+    {
+     "name": "Aegithalidae",
+     "english": "Long-tailed Tits",
+     "zh": "长尾山雀科",
+     "genera": [
+      {"name": "Leptopoecile", "species": ["wbtwar1", "crtwar1"]},
+      {"name": "Aegithalos", "zh": "长尾山雀属", "species": ["lottit5", "pygtit1", "blttit2", "bkbtit3", "sootit1"]}
+     ]
+    },
+    {
+     "name": "Sylviidae",
+     "english": "Sylviid Warblers and Allies",
+     "zh": "林莺科",
+     "genera": [
+      {"name": "Curruca", "species": ["leswhi4"]}
+     ]
+    },
+    {
+     "name": "Paradoxornithidae",
+     "english": "Parrotbills",
+     "zh": "鸦雀科",
+     "genera": [
+      {"name": "Myzornis", "zh": "火尾绿鹛属", "species": ["fitmyz1"]},
+      {"name": "Moupinia", "zh": "宝兴鹛雀属", "species": ["rutbab1"]},
+      {"name": "Lioparus", "zh": "金胸雀鹛属", "species": ["gobful1"]},
+      {"name": "Chrysomma", "zh": "金眼鹛雀属", "species": ["yeebab1", "jerbab1"]},
+      {"name": "Fulvetta", "zh": "褐鹛属", "species": ["speful1", "indful1", "chiful1", "ludful1", "whbful1", "sttful2", "sttful1"]},
+      {"name": "Paradoxornis", "zh": "鸦雀属", "species": ["spbpar1", "grepar1", "bropar1", "thtpar1", "gyhpar3", "bkhpar1", "ruhpar2"]},
+      {"name": "Suthora", "zh": "金色鸦雀属", "species": ["shtpar3", "fulpar1", "bltpar1", "golpar2", "blbpar3", "spepar2", "gyhpar4", "bnwpar1", "vitpar1", "astpar1", "rutpar2"]}
+     ]
+    },
+    {
+     "name": "Zosteropidae",
+     "english": "White-eyes, Yuhinas, and Allies",
+     "zh": "绣眼鸟科",
+     "genera": [
+      {"name": "Parayuhina", "zh": "白领凤鹛属", "species": ["whcyuh1"]},
+      {"name": "Staphida", "zh": "栗凤鹛属", "species": ["chcyuh1", "stryuh1", "indyuh1"]},
+      {"name": "Yuhina", "zh": "凤鹛属", "species": ["blcyuh1", "whiyuh1", "buryuh1", "whnyuh1", "sttyuh1", "ruvyuh1"]},
+      {"name": "Dasycrotapha", "zh": "侏穗鹛属", "species": ["fltbab1", "vispyb1", "pygbab1"]},
+      {"name": "Sterrhoptilus", "zh": "冠穗鹛属", "species": ["rucbab3", "gocbab1", "bkcbab3", "bkcbab10"]},
+      {"name": "Zosterornis", "species": ["pasbab1", "lusbab1", "chfbab1", "pasbab2", "nesbab1"]},
+      {"name": "Heleia", "species": ["gyhwhe1", "pyweye1", "minwhe1", "sthwhe1", "whbwhe1", "dacwhe1", "timwhe1", "flowhe1", "ysweye1"]},
+      {"name": "Tephrozosterops", "zh": "双色绣眼鸟属", "species": ["rufwhe1"]},
+      {"name": "Zosterops", "zh": "绣眼鸟属", "species": ["yelwhe1", "bkcwhe1", "cfweye1", "swiwhe1", "mouble1", "warwhe1", "indwhe1", "loweye2", "yebwhe1", "merwhe1", "lebwhe2", "bcweye2", "togwhe1", "sulwhe1", "bkrwhe1", "bfweye1", "crtwhe2", "crtwhe1", "burwhe1", "serwhe1", "asbwhe1", "humwhe1", "evweye1", "capwhe3", "biweye1", "ngweye1", "ambwhe1", "grkwhe1", "likwhe1"]}
+     ]
+    },
+    {
+     "name": "Timaliidae",
+     "english": "Tree-Babblers, Scimitar-Babblers, and Allies",
+     "zh": "林鹛科",
+     "genera": [
+      {"name": "Timalia", "zh": "鹛属", "species": ["chcbab1"]},
+      {"name": "Mixornis", "zh": "纹胸鹛属", "species": ["gyftib1", "gyctib1", "gyctib3", "sttbab1", "bostib1"]},
+      {"name": "Macronus", "zh": "褐纹胸鹛属", "species": ["fbtbab1", "brtbab1"]},
+      {"name": "Cyanoderma", "zh": "伪穗鹛属", "species": ["golbab1", "chwbab1", "chwbab3", "crcbab1", "rufbab10", "rucbab1"]},
+      {"name": "Spelaeornis", "zh": "鹩鹛属", "species": ["bwwbab1", "patwrb1", "chhwrb1", "gybwrb1"]},
+      {"name": "Melanocichla", "species": ["blalau1", "bahlau1"]},
+      {"name": "Pomatorhinus", "zh": "钩嘴鹛属", "species": ["bncscb1", "rbsbab1", "sbsbab1", "sbsbab3", "wbsbab1", "chbscb2"]},
+      {"name": "Erythrogenys", "zh": "斑胸钩嘴鹛属", "species": ["lasbab1", "reescb1", "spbscb1", "bksscb1"]},
+      {"name": "Stachyris", "zh": "穗鹛属", "species": ["bltbab1", "whbbab2", "chrbab1", "gytbab1", "gyhbab1", "nonbab1", "soobab1", "chbbab1", "whnbab1", "sntbab1", "spnbab1"]}
+     ]
+    },
+    {
+     "name": "Pellorneidae",
+     "english": "Ground Babblers and Allies",
+     "zh": "幽鹛科",
+     "genera": [
+      {"name": "Graminicola", "zh": "大草莺属", "species": ["chigra1"]},
+      {"name": "Turdinus", "species": ["lawbab1", "mawbab1", "btwbab1"]},
+      {"name": "Malacopteron", "zh": "树鹛属", "species": ["socbab1", "gybbab1", "sccbab1", "rucbab2", "moubab1", "palbab1"]},
+      {"name": "Gampsorhynchus", "zh": "白头鵙鹛属", "species": ["whhbab2", "colbab1"]},
+      {"name": "Schoeniparus", "zh": "拟希鹛属", "species": ["yetful1", "ruwful1", "bkcful1", "gofful2", "rutful1", "rucful1", "dusful1"]},
+      {"name": "Pellorneum", "zh": "幽鹛属", "species": ["putbab1", "bkcbab1", "bbcbab1", "bkcbab2", "shtbab1", "ashbab1", "sptbab1", "bubbab1", "sumbab1", "tembab1", "whcbab1", "ferbab1", "sulbab1"]},
+      {"name": "Kenopia", "zh": "纹鹪鹛属", "species": ["stwbab3"]},
+      {"name": "Malacocincla", "zh": "雅鹛属", "species": ["abbbab1", "horbab2"]},
+      {"name": "Gypsophila", "species": ["mowbab1", "stwbab1", "limwrb4", "limwrb2", "limwrb3", "rbwbab1"]},
+      {"name": "Ptilocichla", "zh": "地鹛属", "species": ["stwbab2", "bowbab1", "fawbab1"]},
+      {"name": "Napothera", "zh": "鹪鹛属", "species": ["eywbab1", "lbwbab1", "sumwrb1", "whtwrb1", "stsbab1"]}
+     ]
+    },
+    {
+     "name": "Leiothrichidae",
+     "english": "Laughingthrushes and Allies",
+     "zh": "噪鹛科",
+     "genera": [
+      {"name": "Alcippe", "zh": "雀鹛属", "species": ["brcful1", "bkbful1", "broful1", "javful1", "nepful1", "gycful3", "gycful4", "mouful1"]},
+      {"name": "Grammatoptila", "zh": "条纹噪鹛属", "species": ["strlau2"]},
+      {"name": "Cutia", "zh": "姬鹛属", "species": ["cutia1", "viecut1"]},
+      {"name": "Trochalopteron", "zh": "圆翅噪鹛属", "species": ["scalau1", "brclau1", "blwlau1", "strlau3", "blflau1", "elllau1", "retlau1", "asslau1", "rewlau1", "sielau1", "mallau1"]},
+      {"name": "Heterophasia", "zh": "奇鹛属", "species": ["lotsib1", "beasib1", "grysib1", "blbsib1", "blhsib1"]},
+      {"name": "Actinodura", "zh": "斑翅鹛属", "species": ["sttbar1", "strbar1", "blwmin1", "chtmin1", "rufbar1", "spebar1", "bkcbar1"]},
+      {"name": "Leiothrix", "zh": "相思鸟属", "species": ["reblei", "siemes1"]},
+      {"name": "Minla", "zh": "希鹛属", "species": ["retmin1"]},
+      {"name": "Leioptila", "zh": "栗背奇鹛属", "species": ["rubsib1"]},
+      {"name": "Liocichla", "zh": "薮鹛属", "species": ["reflio2", "reflio3"]},
+      {"name": "Argya", "species": ["strbab1", "whtbab1"]},
+      {"name": "Garrulax", "zh": "噪鹛属", "species": ["spblau1", "melthr", "lenlau1", "whclau2", "blhlau1", "whnlau1", "camlau1", "grylau1", "ruclau3"]},
+      {"name": "Ianthocincla", "zh": "蓝噪鹛属", "species": ["suklau1", "ruclau1", "moulau1", "spolau1", "gialau1", "barlau1"]},
+      {"name": "Pterorhinus", "zh": "黑喉噪鹛属", "species": ["ruvlau1", "yetlau1", "chclau3", "chhlau1", "runlau1", "chblau1", "bltlau1", "whblau1", "maslau1", "gnlthr", "pedlau1", "chibub1", "chibab2", "whtlau1", "gyslau"]}
+     ]
+    },
+    {
+     "name": "Regulidae",
+     "english": "Kinglets",
+     "zh": "戴菊科",
+     "genera": [
+      {"name": "Regulus", "zh": "戴菊属", "species": ["goldcr1"]}
+     ]
+    },
+    {
+     "name": "Tichodromidae",
+     "english": "Wallcreeper",
+     "zh": "旋壁雀科",
+     "genera": [
+      {"name": "Tichodroma", "zh": "旋壁雀属", "species": ["wallcr1"]}
+     ]
+    },
+    {
+     "name": "Sittidae",
+     "english": "Nuthatches",
+     "zh": "䴓科",
+     "genera": [
+      {"name": "Sitta", "zh": "䴓属", "species": ["prznut1", "gianut1", "beanut1", "blunut1", "vefnut1", "yebnut1", "subnut1", "yunnut1", "snbnut1", "whbnut1", "whtnut1", "chbnut3", "chbnut4", "eurnut2", "chvnut1"]}
+     ]
+    },
+    {
+     "name": "Certhiidae",
+     "english": "Treecreepers",
+     "zh": "旋木雀科",
+     "genera": [
+      {"name": "Certhia", "zh": "旋木雀属", "species": ["eurtre3", "sictre1", "battre1", "ruftre4", "bnttre2"]}
+     ]
+    },
+    {
+     "name": "Troglodytidae",
+     "english": "Wrens",
+     "zh": "鹪鹩科",
+     "genera": [
+      {"name": "Nannus", "species": ["winwre4"]}
+     ]
+    },
+    {
+     "name": "Elachuridae",
+     "english": "Spotted Elachura",
+     "zh": "丽星鹩鹛科",
+     "genera": [
+      {"name": "Elachura", "zh": "丽星鹩鹛属", "species": ["spwbab1"]}
+     ]
+    },
+    {
+     "name": "Cinclidae",
+     "english": "Dippers",
+     "zh": "河乌科",
+     "genera": [
+      {"name": "Cinclus", "zh": "河乌属", "species": ["whtdip1", "brodip1"]}
+     ]
+    },
+    {
+     "name": "Sturnidae",
+     "english": "Starlings",
+     "zh": "椋鸟科",
+     "genera": [
+      {"name": "Rhabdornis", "species": ["stsrha2", "lobrha1", "stbrha1", "visrha1"]},
+      {"name": "Enodes", "zh": "火眉红椋鸟属", "species": ["fibmyn1"]},
+      {"name": "Aplonis", "zh": "辉椋鸟属", "species": ["metsta1", "yeesta1", "tansta1", "lotsta1", "sinsta1", "asgsta1", "molsta1", "shtsta1"]},
+      {"name": "Basilornis", "zh": "王椋鸟属", "species": ["sulmyn1", "helmyn1", "locmyn1"]},
+      {"name": "Goodfellowia", "zh": "阿波王椋鸟属", "species": ["apomyn2"]},
+      {"name": "Sarcops", "zh": "秃椋鸟属", "species": ["coleto1"]},
+      {"name": "Streptocitta", "species": ["whnmyn1", "baemyn1"]},
+      {"name": "Mino", "species": ["yefmyn1", "golmyn1"]},
+      {"name": "Ampeliceps", "zh": "金冠树八哥属", "species": ["gocmyn1"]},
+      {"name": "Gracula", "zh": "鹩哥属", "species": ["hilmyn"]},
+      {"name": "Sturnus", "zh": "椋鸟属", "species": ["eursta"]},
+      {"name": "Pastor", "zh": "粉红椋鸟属", "species": ["rossta2"]},
+      {"name": "Agropsar", "zh": "北椋鸟属", "species": ["dausta1", "chcsta1"]},
+      {"name": "Gracupica", "zh": "斑椋鸟属", "species": ["bkcsta1", "aspsta2", "aspsta7"]},
+      {"name": "Sturnia", "zh": "亚洲椋鸟属", "species": ["whssta2", "brasta1", "chtsta2"]},
+      {"name": "Spodiopsar", "zh": "丝光椋鸟属", "species": ["rebsta1", "whcsta1"]},
+      {"name": "Acridotheres", "zh": "八哥属", "species": ["commyn", "banmyn1", "vibsta1", "vibsta4", "junmyn1", "whvmyn", "colmyn1", "whvmyn1", "cremyn"]},
+      {"name": "Onychognathus", "species": ["rewsta1"]},
+      {"name": "Saroglossa", "zh": "斑翅椋鸟属", "species": ["spwsta1"]},
+      {"name": "Lamprotornis", "zh": "丽椋鸟属", "species": ["supsta1"]}
+     ]
+    },
+    {
+     "name": "Turdidae",
+     "english": "Thrushes and Allies",
+     "zh": "鸫科",
+     "genera": [
+      {"name": "Grandala", "zh": "蓝大翅鸲属", "species": ["granda1"]},
+      {"name": "Zoothera", "zh": "地鸫属", "species": ["lotthr1", "alpthr1", "himthr1", "sicthr1", "geomal1", "dasthr1", "evethr1", "sunthr1", "scathr2", "scathr8", "fabthr1"]},
+      {"name": "Chlamydochaera", "zh": "食果鸫属", "species": ["fruith1"]},
+      {"name": "Cochoa", "zh": "宽嘴鸫属", "species": ["purcoc1", "grecoc1"]},
+      {"name": "Geokichla", "zh": "少斑地鸫属", "species": ["sibthr1", "ashthr1", "orbthr1", "rabthr1", "orhthr1"]},
+      {"name": "Turdus", "zh": "鸫属", "species": ["chithr2", "sonthr1", "chibla1", "gywbla1", "blbthr2", "gybthr1", "japthr1", "islthr22", "islthr36", "minist1", "walist1", "sunist1", "molist1", "papist1", "whbthr2", "palthr1", "eyethr", "gysthr1", "brhthr1", "whcbla1", "chethr1", "datthr1", "retthr1", "dusthr2", "dusthr1", "sulthr1"]}
+     ]
+    },
+    {
+     "name": "Muscicapidae",
+     "english": "Old World Flycatchers",
+     "zh": "鹟科",
+     "genera": [
+      {"name": "Muscicapa", "zh": "鹟属", "species": ["gysfly1", "dasfly", "ferfly1", "asbfly", "asbfly1", "subfly2", "brbfly2", "subfly3", "bnsfly1", "spofly2"]},
+      {"name": "Copsychus", "zh": "鹊鸲属", "species": ["magrob", "rutsha2", "phimar1", "whrsha", "whbsha1", "vissha1", "whvsha1", "blasha1"]},
+      {"name": "Leucoptilon", "zh": "白尾蓝仙鹟属", "species": ["whtfly2"]},
+      {"name": "Niltava", "zh": "蓝仙鹟属", "species": ["larnil1", "smanil1", "fujnil1", "rubnil1", "ruvnil1", "vivnil2"]},
+      {"name": "Cyanoptila", "zh": "蓝鹟属", "species": ["bawfly2", "zapfly1"]},
+      {"name": "Eumyias", "zh": "铜蓝鹟属", "species": ["matfly2", "blffly1", "tibfly2", "flojuf2", "flojuf1", "indfly1", "verfly4", "burjuf1", "islfly1"]},
+      {"name": "Anthipes", "species": ["whgfly1", "rubfly3"]},
+      {"name": "Cyornis", "zh": "仙鹟属", "species": ["bubfly1", "bubfly2", "habfly1", "pacblf1", "pabfly2", "butfly1", "butfly2", "larblf1", "hibfly1", "hibfly4", "merjuf1", "lobblf1", "mabfly1", "pabfly1", "bobfly2", "tibfly4", "mabfly2", "subfly1", "subfly5", "bncjuf1", "gycjuf1", "fucjuf1", "chtjuf2", "chtjuf3", "chtjuf4", "banjuf1", "suljuf1"]},
+      {"name": "Leonardina", "zh": "菲律宾鹛鸫属", "species": ["bagbab2"]},
+      {"name": "Vauriella", "species": ["eyjfly1", "rufjuf1", "negjuf1", "minjuf1"]},
+      {"name": "Heinrichia", "zh": "大短翅鸫属", "species": ["gresho1"]},
+      {"name": "Brachypteryx", "zh": "短翅鸫属", "species": ["rubsho1", "lessho1", "whbsho4", "whbsho5", "whbsho7", "whbsho8", "whbsho9", "whbsho10", "whbsho11"]},
+      {"name": "Heteroxenicus", "zh": "栗背短翅鸫属", "species": ["gousho1"]},
+      {"name": "Larvivora", "species": ["rutrob1", "ruhrob1", "japrob2", "inbrob1", "sibrob"]},
+      {"name": "Luscinia", "zh": "歌鸲属", "species": ["comnig1", "whbred1", "blueth"]},
+      {"name": "Myophonus", "zh": "啸鸫属", "species": ["shwthr1", "chwwht1", "borwht1", "mawthr2", "bluwht1"]},
+      {"name": "Enicurus", "zh": "燕尾属", "species": ["litfor1", "whcfor5", "whcfor3", "spofor1", "chnfor1", "blbfor1", "slbfor1"]},
+      {"name": "Calliope", "zh": "野鸲属", "species": ["fireth1", "btbrob1", "sibrub", "chirub1"]},
+      {"name": "Myiomela", "zh": "蓝地鸲属", "species": ["whtrob2"]},
+      {"name": "Cinclidium", "zh": "蓝额长脚地鸲属", "species": ["blfrob1"]},
+      {"name": "Tarsiger", "zh": "鸲属", "species": ["refblu1", "himblu1", "rbbrob1", "wbbrob1", "gobrob1"]},
+      {"name": "Ficedula", "zh": "姬鹟属", "species": ["korfly1", "narfly1", "narfly2", "mugfly", "slbfly1", "slbfly2", "snbfly1", "pybfly1", "rugfly1", "sapfly1", "lipfly1", "ultfly1", "taifly1", "rebfly", "rucfly3", "rucfly1", "palfly1", "furfly1", "rutfly5", "damfly1", "cicfly1", "lomfly1", "sumfly1", "blbfly2", "lisfly1", "rutfly7", "bunfly1"]},
+      {"name": "Phoenicurus", "zh": "红尾鸲属", "species": ["blfred1", "plured1", "luzred1", "whcred1", "hodred1", "whtred1", "whwred2", "blared1", "daured1"]},
+      {"name": "Monticola", "zh": "矶鸫属", "species": ["cbrthr1", "wtrthr1", "burthr"]},
+      {"name": "Saxicola", "zh": "石䳭属", "species": ["sibsto1", "stonec7", "whtsto2", "piebus1", "jerbus1", "grybus1", "timbus1"]},
+      {"name": "Oenanthe", "zh": "䳭属", "species": ["norwhe", "isawhe1", "deswhe1"]}
+     ]
+    },
+    {
+     "name": "Bombycillidae",
+     "english": "Waxwings",
+     "zh": "太平鸟科",
+     "genera": [
+      {"name": "Bombycilla", "zh": "太平鸟属", "species": ["bohwax", "japwax1"]}
+     ]
+    },
+    {
+     "name": "Hylocitreidae",
+     "english": "Hylocitrea",
+     "zh": "林啸鹟科",
+     "genera": [
+      {"name": "Hylocitrea", "zh": "林啸鹟属", "species": ["olfwhi1"]}
+     ]
+    },
+    {
+     "name": "Dicaeidae",
+     "english": "Flowerpeckers",
+     "zh": "啄花鸟科",
+     "genera": [
+      {"name": "Prionochilus", "zh": "锯齿啄花鸟属", "species": ["yebflo2", "crbflo1", "palflo1", "yerflo1", "scbflo2"]},
+      {"name": "Pachyglossa", "species": ["olbflo1", "thbflo1", "brbflo1", "whiflo1", "yevflo1", "yebflo1"]},
+      {"name": "Dicaeum", "zh": "啄花鸟属", "species": ["speflo1", "gorflo1", "yesflo1", "olcflo1", "flcflo2", "flcflo3", "bicflo1", "cebflo1", "resflo1", "rekflo1", "sccflo1", "orbflo1", "whbflo1", "plaflo2", "pygflo1", "crcflo1", "flbflo3", "flbflo2", "ashflo1", "olcflo2", "recflo1", "blfflo1", "recflo2", "fibflo1", "fibflo3", "fibflo4", "fibflo5", "blsflo1", "gysflo1", "blbflo5", "blbflo6", "blbflo3", "blbflo4", "pibflo1", "scbflo1", "schflo1"]}
+     ]
+    },
+    {
+     "name": "Nectariniidae",
+     "english": "Sunbirds and Spiderhunters",
+     "zh": "花蜜鸟科",
+     "genera": [
+      {"name": "Chalcoparia", "zh": "紫颊直嘴太阳鸟属", "species": ["rucsun2"]},
+      {"name": "Anthreptes", "zh": "食蜜鸟属", "species": ["plasun1", "pltsun2", "pltsun3", "retsun3"]},
+      {"name": "Leptocoma", "species": ["vahsun1", "putsun3", "blksun1", "cotsun2"]},
+      {"name": "Cinnyris", "zh": "双领花蜜鸟属", "species": ["pursun4", "olbsun4", "olbsun23", "olbsun2", "olbsun31", "olbsun6", "olbsun1", "olbsun8", "apbsun2", "flbsun2"]},
+      {"name": "Aethopyga", "zh": "太阳鸟属", "species": ["elesun1", "fitsun1", "bltsun1", "gousun1", "grtsun1", "lovsun1", "temsun1", "scasun1", "eacsun1", "magsun1", "fotsun1", "hansun1", "flasun1", "mansun1", "mewsun3", "linsun1", "gyhsun2", "moasun1", "tbosun1"]},
+      {"name": "Kurochkinegramma", "zh": "蓝枕花蜜鸟属", "species": ["punsun1"]},
+      {"name": "Arachnothera", "zh": "捕蛛鸟属", "species": ["thbspi1", "lobspi1", "ortspi1", "palspi2", "litspi1", "whispi1", "nafspi1", "yeespi1", "spespi2", "strspi1", "stbspi2", "gybspi2", "borspi1"]}
+     ]
+    },
+    {
+     "name": "Irenidae",
+     "english": "Fairy-bluebirds",
+     "zh": "和平鸟科",
+     "genera": [
+      {"name": "Irena", "zh": "和平鸟属", "species": ["asfblu1", "asifab2", "phifab1"]}
+     ]
+    },
+    {
+     "name": "Chloropseidae",
+     "english": "Leafbirds",
+     "zh": "叶鹎科",
+     "genera": [
+      {"name": "Chloropsis", "zh": "叶鹎属", "species": ["philea1", "yetlea1", "leglea1", "blwlea1", "buwlea2", "borlea1", "goflea1", "orblea1"]}
+     ]
+    },
+    {
+     "name": "Ploceidae",
+     "english": "Weavers and Allies",
+     "zh": "织雀科",
+     "genera": [
+      {"name": "Ploceus", "zh": "织雀属", "species": ["vimwea1", "vilwea1", "blhwea1", "gobwea1", "strwea2", "baywea1", "asgwea2"]},
+      {"name": "Quelea", "zh": "奎利亚雀属", "species": ["rehque1"]},
+      {"name": "Euplectes", "species": ["orabis1", "redbis", "zanbis1", "blwbis1", "yecbis"]}
+     ]
+    },
+    {
+     "name": "Estrildidae",
+     "english": "Waxbills and Allies",
+     "zh": "梅花雀科",
+     "genera": [
+      {"name": "Oreostruthus", "zh": "红胁火尾雀属", "species": ["moufir1"]},
+      {"name": "Neochmia", "zh": "星雀属", "species": ["crifin1"]},
+      {"name": "Taeniopygia", "zh": "斑胸草雀属", "species": ["zebfin2"]},
+      {"name": "Spermestes", "species": ["broman1", "magman1", "bawman1"]},
+      {"name": "Euodice", "species": ["indsil"]},
+      {"name": "Padda", "zh": "禾雀属", "species": ["javspa"]},
+      {"name": "Mayrimunia", "species": ["sthmun2", "sthmun3"]},
+      {"name": "Lonchura", "zh": "文鸟属", "species": ["nutman", "blfmun1", "whrmun", "dusmun1", "whbmun1", "javmun1", "chemun", "whcmun1", "whhmun1", "pahmun1", "gramun1", "blbmun1", "snmmun1", "gybmun1", "gycmun1", "hoomun1", "ficmun1", "chbmun1", "blamun1"]},
+      {"name": "Erythrura", "zh": "鹦雀属", "species": ["pitpar1", "grfpar1", "tabpar1", "tripar1", "reepar2", "pappar1", "blfpar3"]},
+      {"name": "Estrilda", "zh": "梅花雀属", "species": ["orcwax", "comwax", "bkrwax", "crrwax1"]},
+      {"name": "Amadina", "zh": "环喉雀属", "species": ["cutthr1"]},
+      {"name": "Amandava", "zh": "红梅花雀属", "species": ["zebwax2", "redava"]},
+      {"name": "Uraeginthus", "zh": "蓝饰雀属", "species": ["reccor", "blccor1"]}
+     ]
+    },
+    {
+     "name": "Viduidae",
+     "english": "Whydahs and Indigobirds",
+     "zh": "维达雀科",
+     "genera": [
+      {"name": "Vidua", "zh": "维达雀属", "species": ["pitwhy"]}
+     ]
+    },
+    {
+     "name": "Prunellidae",
+     "english": "Accentors",
+     "zh": "岩鹨科",
+     "genera": [
+      {"name": "Prunella", "zh": "岩鹨属", "species": ["alpacc1", "robacc1", "rubacc1", "broacc1", "mabacc1"]}
+     ]
+    },
+    {
+     "name": "Urocynchramidae",
+     "english": "Przevalski's Pinktail",
+     "zh": "朱鹀科",
+     "genera": [
+      {"name": "Urocynchramus", "zh": "朱鹀属", "species": ["przros1"]}
+     ]
+    },
+    {
+     "name": "Passeridae",
+     "english": "Old World Sparrows",
+     "zh": "雀科",
+     "genera": [
+      {"name": "Hypocryptadius", "zh": "桂红绣眼雀属", "species": ["cinwhe1"]},
+      {"name": "Passer", "zh": "麻雀属", "species": ["houspa", "russpa2", "plbspa1", "eutspa"]},
+      {"name": "Petronia", "zh": "石雀属", "species": ["rocpet1"]},
+      {"name": "Montifringilla", "zh": "雪雀属", "species": ["tibsno2", "blwsno1"]},
+      {"name": "Onychostruthus", "zh": "白腰雪雀属", "species": ["whrsno1"]},
+      {"name": "Pyrgilauda", "zh": "黑喉雪雀属", "species": ["runsno1"]}
+     ]
+    },
+    {
+     "name": "Motacillidae",
+     "english": "Wagtails and Pipits",
+     "zh": "鹡鸰科",
+     "genera": [
+      {"name": "Dendronanthus", "zh": "山鹡鸰属", "species": ["forwag1"]},
+      {"name": "Motacilla", "zh": "鹡鸰属", "species": ["grywag", "eaywag", "citwag", "mekwag1", "afpwag1", "whiwag"]},
+      {"name": "Anthus", "zh": "鹨属", "species": ["ricpip1", "oripip1", "lobpip1", "blypip1", "uplpip1", "rtweye1", "alppip1", "meapip1", "rospip1", "trepip", "olbpip", "pecpip", "retpip", "watpip1", "sibpip1"]}
+     ]
+    },
+    {
+     "name": "Fringillidae",
+     "english": "Finches, Euphonias, and Allies",
+     "zh": "燕雀科",
+     "genera": [
+      {"name": "Fringilla", "zh": "燕雀属", "species": ["comcha", "brambl"]},
+      {"name": "Mycerobas", "zh": "拟蜡嘴雀属", "species": ["colgro1", "spwgro1", "whwgro1"]},
+      {"name": "Coccothraustes", "zh": "锡嘴雀属", "species": ["hawfin"]},
+      {"name": "Eophona", "zh": "蜡嘴雀属", "species": ["yebgro1", "japgro1"]},
+      {"name": "Carpodacus", "zh": "朱雀属", "species": ["comros", "scafin1", "bearos1", "pirros1", "darros1", "spwros3", "vinros2", "strros1", "lotros1", "refros1", "crbfin3", "thbros1", "cwbros1"]},
+      {"name": "Pyrrhula", "zh": "灰雀属", "species": ["brobul1", "whcbul1", "gyhbul2"]},
+      {"name": "Agraphospiza", "zh": "赤朱雀属", "species": ["blaros1"]},
+      {"name": "Pyrrhoplectes", "zh": "金枕黑雀属", "species": ["gonfin1"]},
+      {"name": "Procarduelis", "zh": "暗胸朱雀属", "species": ["dabros1"]},
+      {"name": "Leucosticte", "zh": "岭雀属", "species": ["plmfin1", "bhmfin1"]},
+      {"name": "Chloris", "zh": "绿金翅雀属", "species": ["origre", "yebgre4", "viegre2", "bkhgre1"]},
+      {"name": "Crithagra", "species": ["whrsee", "yefcan", "bltcan1"]},
+      {"name": "Linaria", "zh": "赤顶雀属", "species": ["twite1"]},
+      {"name": "Loxia", "zh": "交嘴雀属", "species": ["redcro"]},
+      {"name": "Chrysocorythus", "species": ["mouser2", "mouser3"]},
+      {"name": "Serinus", "zh": "丝雀属", "species": ["comcan"]},
+      {"name": "Spinus", "zh": "金雀属", "species": ["tibser1", "eursis"]}
+     ]
+    },
+    {
+     "name": "Calcariidae",
+     "english": "Longspurs and Snow Buntings",
+     "zh": "铁爪鹀科",
+     "genera": [
+      {"name": "Calcarius", "zh": "铁爪鹀属", "species": ["laplon"]}
+     ]
+    },
+    {
+     "name": "Emberizidae",
+     "english": "Old World Buntings",
+     "zh": "鹀科",
+     "genera": [
+      {"name": "Melophus", "zh": "凤头鹀属", "species": ["crebun1", "blhbun1", "rehbun1"]},
+      {"name": "Emberiza", "zh": "鹀属", "species": ["chebun2", "tibbun1", "godbun1", "meabun1", "pinbun", "gyhbun1"]},
+      {"name": "Schoeniclus", "species": ["palbun", "reebun", "yebbun", "litbun", "rusbun", "yelbun1", "bkfbun1", "chebun1", "yebbun1", "tribun1"]}
+     ]
+    }
+   ]
+  }
+ ]
+}

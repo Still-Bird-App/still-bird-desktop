@@ -1,0 +1,6 @@
+cache/
+samples/
+.build/
+__pycache__/
+# Reports embed the photos they cover.
+*.html
