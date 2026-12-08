@@ -51,9 +51,7 @@ jobs:
           if ($installer.VersionInfo.ProductName -cne 'Still Bird' -or $installer.VersionInfo.ProductVersion -cne $version) {
             throw "Unexpected installer ProductName or ProductVersion: $($installer.VersionInfo)"
           }
-          if ((Get-AuthenticodeSignature -LiteralPath $installer.FullName).Status -ne 'NotSigned') {
-            throw 'Expected an unsigned NSIS installer.'
-          }
+          ./scripts/Test-WindowsAuthenticode.ps1 -LiteralPath $installer.FullName -RequireUnsigned
 
           # Check the installed files and Rust executable before uploading the candidate.
           $installDir = Join-Path $env:RUNNER_TEMP 'still-bird-smoke'
