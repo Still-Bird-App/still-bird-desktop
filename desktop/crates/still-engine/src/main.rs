@@ -4,8 +4,10 @@
 //! line to stdin: `{"id":1,"cmd":"scan_folder","args":{"path":"…"}}`. Each
 //! request runs on its own thread and answers with one line on stdout:
 //! `{"id":1,"ok":…}` or `{"id":1,"error":"…"}`. A long request may first write
-//! progress lines, `{"id":1,"event":"scan_progress","data":…}`. The engine
-//! exits when stdin closes, so it never outlives the window that started it.
+//! event lines, `{"id":1,"event":"scan_progress","data":…}`: a scan reports how
+//! far it is, and with `scan_photos` hands over the photos it has finished with.
+//! The engine exits when stdin closes, so it never outlives the window that
+//! started it.
 
 use std::io::{self, BufRead, Write};
 use std::sync::{Arc, Mutex};

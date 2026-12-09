@@ -3,10 +3,10 @@ import { ENGINE_COMMANDS, isEngineCommand, mediaUrl } from "./ipc";
 
 describe("engine command allow-list", () => {
   it("forwards the photo commands the window uses", () => {
-    for (const command of ["inspect_folder", "scan_folder", "cancel_scan", "photo_thumbnail", "photo_region_preview", "save_review", "identify_photo", "commit_trash"]) {
+    for (const command of ["inspect_folder", "scan_folder", "cancel_scan", "stop_scan", "photo_thumbnail", "photo_region_preview", "save_review", "identify_photo", "commit_trash"]) {
       expect(isEngineCommand(command)).toBe(true);
     }
-    expect(ENGINE_COMMANDS).toHaveLength(24);
+    expect(ENGINE_COMMANDS).toHaveLength(25);
   });
 
   it("forwards species choice, date folders, edited copies, and frame measurements", () => {

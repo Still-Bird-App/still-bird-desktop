@@ -9,6 +9,10 @@ type ScanStatusProps = {
   /** Name of the folder being scanned. */
   folder: string;
   progress: ScanProgress | null;
+  /** The grid below already shows the photos the scan has finished with. */
+  showing?: boolean;
+  /** Stop was pressed, and the scan is ending with the photos it has. */
+  stopping?: boolean;
   /** Absent when the scan can't be stopped. */
   onCancel?: () => void;
 };
@@ -22,7 +26,7 @@ const EXPLAIN_AFTER_MS = 4000;
  * What a folder scan is doing: how many photos it has found, then how many it
  * has read. A network share can take minutes, and a silent wait looks stuck.
  */
-export function ScanStatus({ folder, progress, onCancel }: ScanStatusProps) {
+export function ScanStatus({ folder, progress, showing = false, stopping = false, onCancel }: ScanStatusProps) {
   const [shown, setShown] = useState(false);
   const [slow, setSlow] = useState(false);
   useEffect(() => {
@@ -52,8 +56,8 @@ export function ScanStatus({ folder, progress, onCancel }: ScanStatusProps) {
           <p className="truncate text-[12px] tabular-nums text-muted-foreground">{detail}</p>
         </div>
         {onCancel ? (
-          <Button type="button" variant="outline" size="sm" className="shrink-0 rounded-full" onClick={onCancel}>
-            {t("Stop scanning")}
+          <Button type="button" variant="outline" size="sm" className="shrink-0 rounded-full" disabled={stopping} onClick={onCancel}>
+            {stopping ? t("Stopping…") : t("Stop scanning")}
           </Button>
         ) : null}
       </div>
@@ -66,7 +70,9 @@ export function ScanStatus({ folder, progress, onCancel }: ScanStatusProps) {
       ) : null}
       {slow ? (
         <p className="mt-2 text-[12px] text-muted-foreground">
-          {t("Network folders can take longer. If you stop, completed photo details and analysis are saved for the next scan.")}
+          {showing
+            ? t("Photos appear below as they are scanned, and you can review them meanwhile. If you stop, the ones scanned so far stay open and the next scan picks up the rest.")
+            : t("Network folders can take longer. If you stop, completed photo details and analysis are saved for the next scan.")}
         </p>
       ) : null}
     </section>

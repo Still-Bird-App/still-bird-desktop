@@ -123,6 +123,7 @@ pub fn prepare_scan(session: &BrowseSession, cmd: &str) -> Option<u64> {
     match cmd {
         "scan_folder" | "scan_listed" => Some(still_session::begin_scan(session)),
         "cancel_scan" => { still_session::cancel_scan(session); None }
+        "stop_scan" => { still_session::stop_scan(session); None }
         _ => None,
     }
 }
@@ -164,6 +165,10 @@ pub fn run_prepared(
                 if let Ok(data) = serde_json::to_value(progress) {
                     emit("scan_progress", data);
                 }
+            }, &|photos| {
+                if let Ok(data) = serde_json::to_value(photos) {
+                    emit("scan_photos", data);
+                }
             })?)
         }
         "scan_listed" => {
@@ -174,7 +179,7 @@ pub fn run_prepared(
             let PathsArgs { paths } = parse(args)?;
             reply(still_session::clear_removed_marks(session, &paths)?)
         }
-        "cancel_scan" => reply(()),
+        "cancel_scan" | "stop_scan" => reply(()),
         "photo_thumbnail" => {
             let PathArgs { path } = parse(args)?;
             reply(still_session::photo_thumbnail(session, &path)?)
@@ -377,8 +382,8 @@ mod tests {
         let emit = |name: &str, data: Value| events.lock().unwrap().push((name.to_string(), data));
         let args = json!({ "path": folder.to_string_lossy() });
         let first = run_observed(&session, "scan_folder", args.clone(), &emit).unwrap();
-        let seen = std::mem::take(&mut *events.lock().unwrap());
-        assert!(seen.iter().all(|(name, _)| name == "scan_progress"));
+        let mut seen = std::mem::take(&mut *events.lock().unwrap());
+        seen.retain(|(name, _)| name == "scan_progress");
         assert_eq!(seen.first().unwrap().1, json!({ "phase": "listing", "done": 0, "total": 0 }));
         // Nothing was known yet, so reading starts from zero and ends on the full count.
         assert!(seen.iter().any(|(_, data)| *data == json!({ "phase": "reading", "done": 0, "total": 3 })));
@@ -405,6 +410,136 @@ mod tests {
         let changed = run_observed(&session, "scan_folder", args, &emit).unwrap();
         let photo = changed["photos"].as_array().unwrap().iter().find(|photo| photo["name"] == "a.png").unwrap();
         assert_eq!((photo["width"].as_u64(), photo["height"].as_u64()), (Some(9), Some(5)));
+    }
+
+    /// The paths in a list of photos, sorted.
+    fn paths_of(photos: &Value) -> Vec<String> {
+        let mut paths: Vec<_> = photos.as_array().unwrap().iter().map(|photo| photo["path"].as_str().unwrap().to_string()).collect();
+        paths.sort();
+        paths
+    }
+
+    #[test]
+    fn a_scan_shows_the_photos_it_has_finished_before_it_ends() {
+        let (session, root) = scratch_session("shown-early");
+        let (folder, other) = (root.join("photos"), root.join("other"));
+        for directory in [&folder, &other] {
+            std::fs::create_dir_all(directory).unwrap();
+        }
+        for name in ["a.png", "b.png"] {
+            std::fs::write(folder.join(name), tiny_png()).unwrap();
+        }
+        std::fs::write(other.join("z.png"), tiny_png()).unwrap();
+        let args = json!({ "path": folder.to_string_lossy() });
+        let first = run(&session, "scan_folder", args.clone()).unwrap();
+        let known = paths_of(&first["photos"]);
+        run(&session, "save_review", json!({ "path": known[0], "rating": 4, "mark": "keep" })).unwrap();
+        // Another folder is the open one when the first is scanned again with a new photo in it.
+        run(&session, "scan_folder", json!({ "path": other.to_string_lossy() })).unwrap();
+        assert!(run(&session, "photo_thumbnail", json!({ "path": known[0] })).is_err());
+        std::fs::write(folder.join("c.png"), tiny_png()).unwrap();
+
+        let shown = std::sync::Mutex::new(Vec::new());
+        let emit = |name: &str, data: Value| {
+            if name != "scan_photos" { return; }
+            // While the scan runs, the window can already draw and review what it was handed.
+            for photo in data["photos"].as_array().unwrap() {
+                let path = photo["path"].as_str().unwrap();
+                assert!(run(&session, "photo_thumbnail", json!({ "path": path })).is_ok(), "{path}");
+                assert!(run(&session, "photo_preview", json!({ "path": path })).is_ok(), "{path}");
+                assert!(run(&session, "photo_details", json!({ "path": path })).is_ok(), "{path}");
+                assert!(run(&session, "save_review", json!({ "path": path, "rating": photo["rating"], "mark": photo["mark"] })).is_ok());
+            }
+            shown.lock().unwrap().push(data);
+        };
+        let scan = run_observed(&session, "scan_folder", args.clone(), &emit).unwrap();
+        let shown = shown.into_inner().unwrap();
+        // The two photos read last time are shown at once, with their reviews. The new one
+        // is read within the same moment, so it arrives with the scan's answer.
+        assert_eq!(paths_of(&shown[0]["photos"]), known);
+        let reviewed = shown[0]["photos"].as_array().unwrap().iter().find(|photo| photo["path"] == known[0].as_str()).unwrap();
+        assert_eq!((reviewed["rating"].as_u64(), reviewed["mark"].as_str()), (Some(4), Some("keep")));
+        assert!(reviewed["width"].as_u64().unwrap() > 0);
+        let last = paths_of(&scan["photos"]);
+        assert_eq!(last.len(), 3);
+        assert!(shown.iter().all(|batch| paths_of(&batch["photos"]).iter().all(|path| last.contains(path))));
+        assert!(scan.get("unscanned").is_none());
+
+        // A scan with nothing left to read says it all in its answer.
+        let quiet = |name: &str, _: Value| assert_ne!(name, "scan_photos");
+        run_observed(&session, "scan_folder", args.clone(), &quiet).unwrap();
+
+        // A cancelled scan leaves the session on the open folder alone.
+        run(&session, "scan_folder", json!({ "path": other.to_string_lossy() })).unwrap();
+        std::fs::write(folder.join("d.png"), tiny_png()).unwrap();
+        let cancel = |name: &str, _: Value| {
+            if name == "scan_photos" { run(&session, "cancel_scan", Value::Null).unwrap(); }
+        };
+        let error = run_observed(&session, "scan_folder", args, &cancel).unwrap_err();
+        assert!(error.contains("cancelled"), "{error}");
+        assert!(run(&session, "photo_thumbnail", json!({ "path": known[0] })).is_err());
+        assert!(run(&session, "photo_thumbnail", json!({ "path": other.join("z.png").to_string_lossy() })).is_ok());
+    }
+
+    #[test]
+    fn a_stopped_scan_opens_the_folder_on_the_photos_it_finished() {
+        let (session, root) = scratch_session("stopped");
+        let (folder, other) = (root.join("photos"), root.join("other"));
+        for directory in [&folder, &other] {
+            std::fs::create_dir_all(directory).unwrap();
+        }
+        for name in ["a.png", "b.png"] {
+            std::fs::write(folder.join(name), tiny_png()).unwrap();
+        }
+        std::fs::write(other.join("z.png"), tiny_png()).unwrap();
+        let args = json!({ "path": folder.to_string_lossy() });
+        let known = paths_of(&run(&session, "scan_folder", args.clone()).unwrap()["photos"]);
+        run(&session, "scan_folder", json!({ "path": other.to_string_lossy() })).unwrap();
+        for name in ["c.png", "d.png", "e.png"] {
+            std::fs::write(folder.join(name), tiny_png()).unwrap();
+        }
+
+        // Stop as soon as the first photos are shown, before any new one is read.
+        let stop = |name: &str, _: Value| {
+            if name == "scan_photos" { run(&session, "stop_scan", Value::Null).unwrap(); }
+        };
+        let stopped = run_observed(&session, "scan_folder", args.clone(), &stop).unwrap();
+        assert_eq!(paths_of(&stopped["photos"]), known);
+        assert_eq!(stopped["unscanned"], 3);
+        // The folder is open on those photos: they can be drawn and reviewed, the rest cannot.
+        assert!(run(&session, "photo_thumbnail", json!({ "path": known[0] })).is_ok());
+        assert!(run(&session, "save_review", json!({ "path": known[1], "rating": 2, "mark": "none" })).is_ok());
+        let unread = folder.join("c.png");
+        assert!(run(&session, "save_review", json!({ "path": unread.to_string_lossy(), "rating": 1, "mark": "none" })).is_err());
+        assert_eq!(run(&session, "inspect_folder", json!({ "path": folder })).unwrap()["isFirstOpen"], false);
+
+        // The next scan reads the rest and keeps what was saved meanwhile.
+        let rest = run(&session, "scan_folder", args).unwrap();
+        assert_eq!(rest["photos"].as_array().unwrap().len(), 5);
+        assert!(rest.get("unscanned").is_none());
+        let rated = rest["photos"].as_array().unwrap().iter().find(|photo| photo["path"] == known[1].as_str()).unwrap();
+        assert_eq!(rated["rating"], 2);
+    }
+
+    #[test]
+    fn stopping_a_scan_that_has_finished_nothing_cancels_it() {
+        let (session, root) = scratch_session("stopped-early");
+        let (open, slow) = (root.join("open"), root.join("slow"));
+        for folder in [&open, &slow] {
+            std::fs::create_dir_all(folder).unwrap();
+            std::fs::write(folder.join("heron.png"), tiny_png()).unwrap();
+        }
+        let scan = run(&session, "scan_folder", json!({ "path": open.to_string_lossy() })).unwrap();
+        let path = scan["photos"][0]["path"].as_str().unwrap().to_string();
+        let stop = |_: &str, _: Value| {
+            run(&session, "stop_scan", Value::Null).unwrap();
+        };
+        let error = run_observed(&session, "scan_folder", json!({ "path": slow.to_string_lossy() }), &stop).unwrap_err();
+        assert!(error.contains("cancelled"), "{error}");
+        assert!(run(&session, "photo_thumbnail", json!({ "path": path })).is_ok());
+        // A stop meant for that scan does not end the next one.
+        let next = run(&session, "scan_folder", json!({ "path": slow.to_string_lossy() })).unwrap();
+        assert_eq!(next["photos"].as_array().unwrap().len(), 1);
     }
 
     #[test]

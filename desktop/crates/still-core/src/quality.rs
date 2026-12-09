@@ -205,19 +205,26 @@ pub fn insight_for_file(stored: &StoredBird, bytes: u64, modified_unix_ms: u64) 
 
 /// Fill scientific names from the regional species list. Unknown codes stay blank.
 pub fn annotate_insight(insight: &mut BirdInsight, species: &[crate::ranking::BirdSpecies]) {
+    annotate_insights(std::slice::from_mut(insight), species);
+}
+
+/// `annotate_insight` for many results, reading the species list once.
+pub fn annotate_insights(insights: &mut [BirdInsight], species: &[crate::ranking::BirdSpecies]) {
     let mut by_code = std::collections::HashMap::with_capacity(species.len());
     for bird in species {
         by_code.entry(bird.code.as_str()).or_insert(bird);
     }
-    if let Some(code) = insight.species_code.as_deref() {
-        if let Some(bird) = by_code.get(code) {
-            insight.scientific_name = Some(bird.scientific_name.clone());
+    for insight in insights {
+        if let Some(code) = insight.species_code.as_deref() {
+            if let Some(bird) = by_code.get(code) {
+                insight.scientific_name = Some(bird.scientific_name.clone());
+            }
         }
-    }
-    for candidate in &mut insight.candidates {
-        if let Some(bird) = by_code.get(candidate.code.as_str()) {
-            candidate.label = bird.common_name.clone();
-            candidate.scientific_name = bird.scientific_name.clone();
+        for candidate in &mut insight.candidates {
+            if let Some(bird) = by_code.get(candidate.code.as_str()) {
+                candidate.label = bird.common_name.clone();
+                candidate.scientific_name = bird.scientific_name.clone();
+            }
         }
     }
 }

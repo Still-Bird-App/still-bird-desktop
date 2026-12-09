@@ -1,7 +1,7 @@
 import { createGrid, COLUMN_COUNT, type GridState, type Mark } from "./shortcuts";
 import { localBirdName } from "./birdNames";
 import { plural, t } from "@/lib/i18n";
-import type { ImageExtension, ScanProgress, ScanTimeFilter } from "../../../shared/ipc";
+import type { ImageExtension, ScanPhotos, ScanProgress, ScanTimeFilter } from "../../../shared/ipc";
 import type { PhotosOrganizeRecord } from "../../../shared/photosLibrary";
 
 export type { ScanProgress };
@@ -216,7 +216,12 @@ export type FolderScan = {
   birds?: BirdInsight[];
   /** Set when the folder stands for an album of the Mac's Photos library. */
   library?: "photos";
+  /** Photos a stopped scan had not finished. They are left out of `photos`. */
+  unscanned?: number;
 };
+
+/** Photos a running scan has finished with, and their bird results. */
+export type ReadyPhotos = ScanPhotos<ScannedPhoto, BirdInsight>;
 
 export function birdStatusTitle(insight: BirdInsight): string {
   if (insight.speciesAnalyzed === false) return t("Not identified");
@@ -287,8 +292,19 @@ export type FolderBrowser = {
    * With `timeFilter` the scan answers with only the photos between its dates.
    */
   scanFolder(path: string, onProgress?: (progress: ScanProgress) => void, analysis?: ScanAnalysis, timeFilter?: ScanTimeFilter): Promise<FolderScan>;
+  /**
+   * Hear of the photos a running scan has finished with, while it reads the rest. Their
+   * thumbnails, previews, details, and reviews work from then on. Returns the function
+   * that stops listening.
+   */
+  onScanPhotos?(listener: (ready: ReadyPhotos) => void): () => void;
   /** Stop the scan in flight; its `scanFolder` promise then rejects. */
   cancelScan?(): Promise<void>;
+  /**
+   * End the scan in flight with the photos `onScanPhotos` has heard of: its `scanFolder`
+   * promise resolves with those, and `unscanned` counts the rest.
+   */
+  stopScan?(): Promise<void>;
   thumbnail(path: string): Promise<ThumbnailPayload>;
   preview?(path: string): Promise<ThumbnailPayload>;
   regionPreview?: RegionLoader;
@@ -332,6 +348,41 @@ export function gridFromPhotos(photos: ScannedPhoto[], columns = COLUMN_COUNT): 
     ratings: photos.map((photo) => reviewRating(photo.rating)),
     marks: photos.map((photo) => reviewMark(photo.mark)),
   };
+}
+
+/** Add the photos a running scan has just finished with. Focus, selection, and the preview stay where they are. */
+export function addScannedPhotos(grid: GridState, photos: ScannedPhoto[]): GridState {
+  const known = new Set(grid.paths ?? []);
+  const added = photos.filter((photo) => !known.has(photo.path));
+  if (added.length === 0) return grid;
+  return {
+    ...grid,
+    count: grid.count + added.length,
+    names: [...(grid.names ?? []), ...added.map((photo) => photo.relativePath)],
+    paths: [...(grid.paths ?? []), ...added.map((photo) => photo.path)],
+    ratings: [...grid.ratings, ...added.map((photo) => reviewRating(photo.rating))],
+    marks: [...grid.marks, ...added.map((photo) => reviewMark(photo.mark))],
+    selected: [...grid.selected, ...added.map(() => false)],
+  };
+}
+
+/**
+ * The finished scan's photos in the scan's order. The ones `showing` already held keep
+ * their reviews and selection, which may be newer than what the scan read, and the
+ * photo in focus stays in focus.
+ */
+export function settleScannedPhotos(showing: GridState, photos: ScannedPhoto[]): GridState {
+  const held = new Map((showing.paths ?? []).map((path, index) => [path, index]));
+  const grid = gridFromPhotos(photos, showing.columns);
+  photos.forEach((photo, index) => {
+    const before = held.get(photo.path);
+    if (before === undefined) return;
+    grid.ratings[index] = showing.ratings[before] ?? 0;
+    grid.marks[index] = showing.marks[before] ?? "none";
+    grid.selected[index] = showing.selected[before] ?? false;
+  });
+  const focus = grid.paths?.indexOf(showing.paths?.[showing.focus] ?? "") ?? -1;
+  return { ...grid, focus: Math.max(focus, 0), preview: showing.preview && focus >= 0 };
 }
 
 function reviewRating(rating: number | undefined): number {
@@ -412,8 +463,12 @@ export function electronBrowser(): FolderBrowser | null {
       const stop = onProgress ? still.onScanProgress?.(onProgress) : undefined;
       return still.invoke<FolderScan>("scan_folder", { path, ...analysis, ...(timeFilter ? { timeFilter } : {}) }).finally(() => stop?.());
     },
+    onScanPhotos: (listener) => still.onScanPhotos?.((ready) => listener(ready as ReadyPhotos)) ?? (() => {}),
     async cancelScan() {
       await still.invoke("cancel_scan");
+    },
+    async stopScan() {
+      await still.invoke("stop_scan");
     },
     thumbnail: (path) => still.invoke<ThumbnailPayload>("photo_thumbnail", { path }),
     preview: (path) => still.invoke<ThumbnailPayload>("photo_preview", { path }),

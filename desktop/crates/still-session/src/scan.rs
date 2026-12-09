@@ -48,6 +48,71 @@ pub struct ScanProgress {
     pub total: usize,
 }
 
+/// One photo a running scan has finished with.
+pub(crate) struct ReadyPhoto {
+    pub index: usize,
+    pub facts: Option<PhotoFacts>,
+    /// This scan analyzed it, so its bird result is newer than any loaded before the scan.
+    pub analyzed: bool,
+}
+
+struct ReadyState {
+    done: Vec<bool>,
+    waiting: Vec<ReadyPhoto>,
+    handed: usize,
+    last: Option<Instant>,
+}
+
+/// Collects the photos a running scan has finished with and hands them on in
+/// batches, so the window can show them while the rest are still being read.
+pub(crate) struct Ready<'a> {
+    state: Mutex<ReadyState>,
+    hand_over: &'a (dyn Fn(Vec<ReadyPhoto>) + Sync),
+}
+
+impl<'a> Ready<'a> {
+    pub(crate) fn new(count: usize, hand_over: &'a (dyn Fn(Vec<ReadyPhoto>) + Sync)) -> Self {
+        // The first photos read wait a moment for company: one photo alone is not worth showing.
+        let state = ReadyState { done: vec![false; count], waiting: Vec::new(), handed: 0, last: Some(Instant::now()) };
+        Self { state: Mutex::new(state), hand_over }
+    }
+
+    /// The photo at `index` needs nothing more from this scan.
+    pub(crate) fn photo(&self, index: usize, facts: Option<&PhotoFacts>, analyzed: bool) {
+        self.add(std::iter::once(ReadyPhoto { index, facts: facts.cloned(), analyzed }), false);
+    }
+
+    /// The photos that needed nothing from this scan to begin with, handed on at once.
+    pub(crate) fn known(&self, ready: impl Iterator<Item = ReadyPhoto>) {
+        self.add(ready, true);
+    }
+
+    fn add(&self, ready: impl Iterator<Item = ReadyPhoto>, at_once: bool) {
+        let batch = {
+            let mut state = self.state.lock().unwrap_or_else(|poisoned| poisoned.into_inner());
+            for photo in ready {
+                if !std::mem::replace(&mut state.done[photo.index], true) {
+                    state.waiting.push(photo);
+                }
+            }
+            // The more photos the window already shows, the less often its grid is rebuilt.
+            let pause = Duration::from_millis((250 + state.handed as u64 / 8).min(2000));
+            if state.waiting.is_empty() || (!at_once && state.last.is_some_and(|at| at.elapsed() < pause)) {
+                return;
+            }
+            state.last = Some(Instant::now());
+            state.handed += state.waiting.len();
+            std::mem::take(&mut state.waiting)
+        };
+        (self.hand_over)(batch);
+    }
+
+    /// Which photos were finished, by index.
+    pub(crate) fn into_done(self) -> Vec<bool> {
+        self.state.into_inner().unwrap_or_else(|poisoned| poisoned.into_inner()).done
+    }
+}
+
 /// Reports at most every `REPORT_EVERY`, from any thread.
 pub(crate) struct Throttle {
     last: Mutex<Option<Instant>>,
@@ -137,20 +202,28 @@ fn facts_from_info(info: still_image::CameraInfo) -> (Option<PhotoFacts>, bool) 
 }
 
 /// Header facts for every photo, in the order given. Videos and oversized
-/// originals have none. Returns `None` when `cancelled` turned true; whatever
+/// originals have none. Reading stops early once `halted` turns true; whatever
 /// was read by then is still kept, so a second attempt resumes. `narrowed` says
 /// the scan covers only some of the folder's photos, so the rest keep their facts.
+/// `ready` hears of each photo as soon as nothing more will be read for it.
 pub(crate) fn read_facts(
     photos: &[ScannedPhoto],
     cache_path: &Path,
     narrowed: bool,
-    cancelled: &(dyn Fn() -> bool + Sync),
+    halted: &(dyn Fn() -> bool + Sync),
     report: &(dyn Fn(ScanProgress) + Sync),
-) -> Option<Vec<Option<PhotoFacts>>> {
+    ready: &Ready,
+) -> Vec<Option<PhotoFacts>> {
     let mut cache = load_cache(cache_path);
     let mut facts = cached_facts(photos, &cache);
     let unread: Vec<_> = (0..photos.len()).filter(|&index| eligible(&photos[index]) && facts[index].is_none()).collect();
     let total = photos.len();
+    // With nothing left to read, the finished scan follows at once and says it all.
+    if !unread.is_empty() {
+        let mut waits = unread.iter().copied().peekable();
+        ready.known((0..total).filter(|index| waits.next_if_eq(index).is_none())
+            .map(|index| ReadyPhoto { index, facts: facts[index].clone(), analyzed: false }));
+    }
     let done = AtomicUsize::new(total - unread.len());
     report(ScanProgress { phase: ScanPhase::Reading, done: done.load(Ordering::Relaxed), total });
     let next = AtomicUsize::new(0);
@@ -164,9 +237,10 @@ pub(crate) fn read_facts(
             .map(|_| {
                 scope.spawn(|| {
                     let mut mine = Vec::new();
-                    while !cancelled() {
+                    while !halted() {
                         let Some(&index) = unread.get(next.fetch_add(1, Ordering::Relaxed)) else { break };
                         let (found, keep) = read_one(&photos[index]);
+                        ready.photo(index, found.as_ref(), false);
                         mine.push((index, found, keep));
                         let finished = done.fetch_add(1, Ordering::Relaxed) + 1;
                         if throttle.ready() {
@@ -185,13 +259,12 @@ pub(crate) fn read_facts(
         store_facts(&mut cache, &photos[index], &found, keep);
         facts[index] = found;
     }
-    let stopped = cancelled();
+    let stopped = halted();
     checkpoint(cache_path, cache, photos, changed, stopped || narrowed);
-    if stopped {
-        return None;
+    if !stopped {
+        report(ScanProgress { phase: ScanPhase::Reading, done: total, total });
     }
-    report(ScanProgress { phase: ScanPhase::Reading, done: total, total });
-    Some(facts)
+    facts
 }
 
 fn eligible(photo: &ScannedPhoto) -> bool {

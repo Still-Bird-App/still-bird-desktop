@@ -276,6 +276,14 @@ export const electronText: Record<string, string> = {
   "Finding photos… {count} found": "正在查找照片… 已找到 {count} 张",
   "Reading photo details… {done} of {total}": "正在读取照片信息… {done} / {total}",
   "Stop scanning": "停止扫描",
+  "Stopping…": "正在停止…",
+  "Photos appear below as they are scanned, and you can review them meanwhile. If you stop, the ones scanned so far stay open and the next scan picks up the rest.":
+    "已扫描完成的照片会先显示在下方，扫描期间即可查看和评分。停止后，已扫描的照片会保留在图库中，下次扫描会接着处理其余照片。",
+  "Scan stopped": "扫描已停止",
+  "Scanning was stopped.": "扫描已停止。",
+  "{count} photo in this folder has not been scanned yet.": "此文件夹中还有 {count} 张照片尚未扫描。",
+  "{count} photos in this folder have not been scanned yet.": "此文件夹中还有 {count} 张照片尚未扫描。",
+  "Scan the rest": "扫描其余照片",
   "Scan progress": "扫描进度",
   "Network folders take longest the first time. Still Bird remembers what it reads, so the next scan is much faster.":
     "网络文件夹首次扫描最慢。Still Bird 会记住已读取的信息，下次扫描会快很多。",

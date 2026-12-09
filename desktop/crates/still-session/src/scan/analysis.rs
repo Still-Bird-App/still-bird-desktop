@@ -1,6 +1,6 @@
 use super::{
     cached_facts, checkpoint, eligible, facts_from_info, load_cache, store_facts, PhotoFacts,
-    ScanPhase, ScanProgress, ScanTimeFilter, Throttle,
+    Ready, ReadyPhoto, ScanPhase, ScanProgress, ScanTimeFilter, Throttle,
 };
 use crate::{confirm_stamp, identify, library_for_birds, AnalysisMode, BrowseSession, FileStamp};
 use serde::Serialize;
@@ -47,7 +47,8 @@ fn photo_stamp(photo: &ScannedPhoto) -> FileStamp {
 /// Read each original once for its header facts and its analysis. `filter` is the
 /// scan's time filter. By file date, `photos` is already only the files inside it.
 /// By capture date, `photos` is the whole folder, and a photo is analyzed only once
-/// its header shows it was taken inside the dates.
+/// its header shows it was taken inside the dates. Work stops early once `halted`
+/// turns true, and `ready` hears of each photo as soon as it needs nothing more.
 #[allow(clippy::too_many_arguments)]
 pub(crate) fn read_and_analyze(
     session: &BrowseSession,
@@ -57,8 +58,9 @@ pub(crate) fn read_and_analyze(
     region: &str,
     filter: Option<&ScanTimeFilter>,
     read_original: &(dyn Fn(&Path) -> std::io::Result<Vec<u8>> + Sync),
-    cancelled: &(dyn Fn() -> bool + Sync),
+    halted: &(dyn Fn() -> bool + Sync),
     report: &(dyn Fn(ScanProgress) + Sync),
+    ready: &Ready,
 ) -> Result<(Vec<Option<PhotoFacts>>, AnalysisSummary), String> {
     let rows = {
         let reviews = session.reviews.lock().expect("browse session");
@@ -106,6 +108,12 @@ pub(crate) fn read_and_analyze(
     let total = photos.len();
     let mut done = total - jobs.len();
     report(ScanProgress { phase: ScanPhase::Analyzing, done, total });
+    // With no work left, the finished scan follows at once and says it all.
+    if !jobs.is_empty() {
+        let mut waits = jobs.iter().map(|job| job.index).peekable();
+        ready.known((0..total).filter(|index| waits.next_if_eq(index).is_none())
+            .map(|index| ReadyPhoto { index, facts: facts[index].clone(), analyzed: false }));
+    }
     let next = AtomicUsize::new(0);
     let throttle = Throttle::new();
     let mut changed = false;
@@ -117,7 +125,7 @@ pub(crate) fn read_and_analyze(
             let jobs = &jobs;
             let next = &next;
             scope.spawn(move || {
-                while !cancelled() {
+                while !halted() {
                     let Some(job) = jobs.get(next.fetch_add(1, Ordering::Relaxed)) else { break };
                     let photo = &photos[job.index];
                     let read = read_original(Path::new(&photo.path)).ok().filter(|bytes| {
@@ -140,16 +148,25 @@ pub(crate) fn read_and_analyze(
                 facts[job.index] = found;
                 changed = true;
             }
+            let mut analyzed = false;
+            let mut finished = true;
             if !inside {
                 // Taken outside the dates: its header is kept, and the models never see it.
             } else if !job.needs_analysis {
                 summary.skipped += 1;
-            } else if !cancelled() {
+            } else if !halted() {
                 if bytes.is_some_and(|bytes| job.analyze(session, photo, &bytes, mode, region).is_ok()) {
                     summary.analyzed += 1;
+                    analyzed = true;
                 } else {
                     summary.failed += 1;
                 }
+            } else {
+                // Stopped before its analysis: the next scan takes it up again.
+                finished = false;
+            }
+            if finished {
+                ready.photo(job.index, facts[job.index].as_ref(), analyzed);
             }
             done += 1;
             if throttle.ready() || done == total {
@@ -157,7 +174,7 @@ pub(crate) fn read_and_analyze(
             }
         }
     });
-    checkpoint(cache_path, cache, photos, changed, cancelled() || filter.is_some());
+    checkpoint(cache_path, cache, photos, changed, halted() || filter.is_some());
     Ok((facts, summary))
 }
 
@@ -199,7 +216,7 @@ mod tests {
             reads.lock().unwrap().push(path.file_name().unwrap().to_string_lossy().into_owned());
             fs::read(path)
         };
-        let scan = || read_and_analyze(&session, &photos, &cache, AnalysisMode::Best, "", None, &read, &|| false, &|_| {}).unwrap();
+        let scan = || read_and_analyze(&session, &photos, &cache, AnalysisMode::Best, "", None, &read, &|| false, &|_| {}, &Ready::new(photos.len(), &|_| {})).unwrap();
         let (facts, first) = scan();
         assert!(facts[0].as_ref().unwrap().width > 0);
         assert_eq!((first.analyzed, first.failed, first.skipped), (1, 1, 2));
@@ -285,7 +302,7 @@ mod tests {
         };
         let scan = |filter: Option<&ScanTimeFilter>| {
             reads.lock().unwrap().clear();
-            let result = read_and_analyze(&session, &photos, &cache, AnalysisMode::Best, "", filter, &read, &|| false, &|_| {}).unwrap();
+            let result = read_and_analyze(&session, &photos, &cache, AnalysisMode::Best, "", filter, &read, &|| false, &|_| {}, &Ready::new(photos.len(), &|_| {})).unwrap();
             let mut read = reads.lock().unwrap().clone();
             read.sort();
             (result.0, result.1, read)

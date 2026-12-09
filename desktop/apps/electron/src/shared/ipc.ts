@@ -10,6 +10,7 @@ export const ENGINE_COMMANDS = [
   "scan_folder",
   "inspect_folder",
   "cancel_scan",
+  "stop_scan",
   "photo_thumbnail",
   "photo_preview",
   "photo_region_preview",
@@ -52,6 +53,7 @@ export const Channel = {
   mobile: "still:mobile",
   reviewChanged: "still:review-changed",
   scanProgress: "still:scan-progress",
+  scanPhotos: "still:scan-photos",
   invoke: "still:engine-invoke",
   pickFolder: "still:pick-folder",
   importPhotos: "still:import-photos",
@@ -136,6 +138,13 @@ export type SaveDialogRequest = {
  * and `total` is 0; while `reading`, `done` of `total` photos have been read.
  */
 export type ScanProgress = { phase: "listing" | "reading" | "analyzing"; done: number; total: number };
+
+/**
+ * Photos a running scan has finished with, sent ahead of its answer so the window
+ * can show them while the rest are read. `photos` and `birds` are shaped like the
+ * scan's own. The engine serves their pictures and saves their reviews from then on.
+ */
+export type ScanPhotos<Photo = unknown, Bird = unknown> = { photos: Photo[]; birds: Bird[] };
 
 /**
  * Which of a photo's dates a scan is narrowed by: when the file was created on
@@ -240,6 +249,8 @@ export type StillBridge = {
   onReviewChanged?(listener: (review: { path: string; rating: number; mark: "none" | "keep" | "trash"; source?: "desktop" }) => void): () => void;
   /** Progress of the folder scan in flight. Returns the function that stops listening. */
   onScanProgress?(listener: (progress: ScanProgress) => void): () => void;
+  /** Photos the folder scan in flight has finished with. Returns the function that stops listening. */
+  onScanPhotos?(listener: (ready: ScanPhotos) => void): () => void;
   mobile(action: "status" | "start" | "stop" | "renew" | "disconnect" | "duration", options?: MobileStart): Promise<MobileState>;
   platform: Platform;
   chrome: Chrome;

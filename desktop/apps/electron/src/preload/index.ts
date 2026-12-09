@@ -13,6 +13,7 @@ import {
   type Language,
   type MapSnapshotRequest,
   type SaveDialogRequest,
+  type ScanPhotos,
   type ScanProgress,
   type UsageEvent,
   type MenuCommand,
@@ -56,6 +57,11 @@ const bridge: StillBridge = {
     const handler = (_event: Electron.IpcRendererEvent, progress: ScanProgress) => listener(progress);
     ipcRenderer.on(Channel.scanProgress, handler);
     return () => ipcRenderer.removeListener(Channel.scanProgress, handler);
+  },
+  onScanPhotos(listener) {
+    const handler = (_event: Electron.IpcRendererEvent, ready: ScanPhotos) => listener(ready);
+    ipcRenderer.on(Channel.scanPhotos, handler);
+    return () => ipcRenderer.removeListener(Channel.scanPhotos, handler);
   },
   mobile(action, options) {
     return unwrap(ipcRenderer.invoke(Channel.mobile, action, options));

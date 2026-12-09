@@ -7,7 +7,7 @@ import { SoftwareUpdate } from "@/components/SoftwareUpdate";
 import { MobileSharingDialog } from "@/components/MobileSharingDialog";
 import { editedCopyFilename, editedCopyPath, exportExtension, isInsideFolder, isSamePath } from "@/model/editedCopy";
 import { useCallback, useEffect, useMemo, useRef, useState, type DragEvent } from "react";
-import { ArrowDownWideNarrow, BookOpen, CalendarClock, CircleDot, Columns2, FilterX, Grid2x2, Grid3x3, Images, Keyboard, Layers, Search, Square, Trash2, Undo2, Wand2, X } from "lucide-react";
+import { ArrowDownWideNarrow, BookOpen, CalendarClock, CircleDot, CirclePause, Columns2, FilterX, Grid2x2, Grid3x3, Images, Keyboard, Layers, Search, Square, Trash2, Undo2, Wand2, X } from "lucide-react";
 import {
   canBulkMarkForTrash,
   forgetRemoved,
@@ -21,11 +21,15 @@ import {
   type PhotoStamp,
 } from "@/model/trash";
 import {
+  addScannedPhotos,
   createThumbnailLoader,
   electronBrowser,
   errorMessage,
   gridFromPhotos,
   photoCountLabel,
+  settleScannedPhotos,
+  type ReadyPhotos,
+  type ScannedPhoto,
   type BirdInsight,
   type AnalysisMode,
   needsAnalysis,
@@ -192,6 +196,9 @@ function folderOf(path: string): string {
 
 const seconds = (started: number) => (Date.now() - started) / 1000;
 
+/** A quick scan ends before any of its photos are shown, so the grid doesn't flash a few and then all. */
+const SHOW_SCAN_AFTER_MS = 300;
+
 export function App({ browser: browserProp }: AppProps) {
   useLanguage();
   const browser = useMemo(() => (browserProp === undefined ? electronBrowser() : browserProp), [browserProp]);
@@ -232,6 +239,13 @@ export function App({ browser: browserProp }: AppProps) {
   const [busy, setBusy] = useState(false);
   /** The folder being scanned and how far the scan is, for the status panel. */
   const [scanning, setScanning] = useState<{ path: string; progress: ScanProgress | null } | null>(null);
+  /** The grid already shows the photos the scan in flight has finished with. */
+  const [showingScan, setShowingScan] = useState(false);
+  const showingScanRef = useRef(false);
+  /** Stop was pressed, and the scan is ending with the photos it has. */
+  const [stoppingScan, setStoppingScan] = useState(false);
+  /** Set when the open folder's scan was stopped: the photos it left unread, and how it was analyzing. */
+  const [stoppedScan, setStoppedScan] = useState<{ unscanned: number; analysis?: ScanAnalysis } | null>(null);
   const [moving, setMoving] = useState(false);
   const [pendingTrash, setPendingTrash] = useState<PendingTrash | null>(null);
   const [pendingOrganize, setPendingOrganize] = useState<PendingOrganize | null>(null);
@@ -465,17 +479,14 @@ export function App({ browser: browserProp }: AppProps) {
     const started = Date.now();
     scanStarted.current = started;
     track({ name: "libraryStarted" });
+    // Whether the grid already holds this scan's photos, shown before the scan finished.
+    let shown = false;
     try {
       const onProgress = (progress: ScanProgress) => {
         if (ticket === generation.current) setScanning((now) => (now ? { ...now, progress } : now));
       };
-      const scan: FolderScan = filter
-        ? await current.scanFolder(path, onProgress, analysis, filter)
-        : analysis ? await current.scanFolder(path, onProgress, analysis) : await current.scanFolder(path, onProgress);
-      if (ticket !== generation.current) return;
-      setScanning(null);
-      const videos = new Set(scan.photos.filter((photo) => photo.media === "video").map((photo) => photo.path));
-      const fromPhotos = scan.library === "photos";
+      const videos = new Set<string>();
+      let fromPhotos = false;
       const fetchThumb = (photoPath: string): Promise<ThumbnailPayload> => {
         // Photos keeps a poster frame for each video, so the movie itself isn't fetched for the grid.
         if (!videos.has(photoPath) || fromPhotos) return current.thumbnail(photoPath);
@@ -491,41 +502,142 @@ export function App({ browser: browserProp }: AppProps) {
           return { jpegBase64: poster.url.slice(poster.url.indexOf(",") + 1), width: poster.width, height: poster.height };
         });
       };
-      const loader = createThumbnailLoader(fetchThumb);
-      loaderRef.current = loader;
-      previewLoaderRef.current = current.preview
-        ? createThumbnailLoader((photoPath) => (videos.has(photoPath) ? fetchThumb(photoPath) : current.preview!(photoPath)), 1)
-        : null;
-      setThumbnails({});
-      setThumbnailErrors({});
-      setPreviewImage(null);
-      setInspected(false);
-      setDetails(null);
-      setFrameRanks({});
-      setComparison(null);
-      setFiles(
-        Object.fromEntries(
-          scan.photos.map((photo) => [
-            photo.path,
-            { ...photo, media: photo.media ?? "photo" },
-          ]),
-        ),
-      );
-      birdsRef.current = Object.fromEntries((scan.birds ?? []).map((bird) => [bird.path, bird]));
-      setBirds(birdsRef.current);
-      stopIdentify.current = true;
-      stopPicking.current = true;
-      setIdentifying(false);
-      setIdentifyProgress(null);
-      setPicking(false);
-      setPickProgress(null);
-      if (folderRef.current !== path) {
-        setView({ kind: "all" });
-        setSearch("");
-        setDateRange(null);
+      const fileOf = (photo: ScannedPhoto): PhotoFileInfo => ({ ...photo, media: photo.media ?? "photo" });
+      const stampOf = (photo: ScannedPhoto): PhotoStamp => ({
+        bytes: photo.bytes,
+        modifiedUnixMs: photo.modifiedUnixMs,
+        relativePath: photo.relativePath,
+        extension: photo.extension,
+      });
+      const noteVideos = (photos: ScannedPhoto[]) => {
+        for (const photo of photos) if (photo.media === "video") videos.add(photo.path);
+      };
+      /** Put the folder in the window, in place of what it held: all of its photos, or the first ones the scan finished with. */
+      const show = (photos: ScannedPhoto[], found: BirdInsight[]) => {
+        noteVideos(photos);
+        loaderRef.current = createThumbnailLoader(fetchThumb);
+        previewLoaderRef.current = current.preview
+          ? createThumbnailLoader((photoPath) => (videos.has(photoPath) ? fetchThumb(photoPath) : current.preview!(photoPath)), 1)
+          : null;
+        setThumbnails({});
+        setThumbnailErrors({});
+        setPreviewImage(null);
+        setInspected(false);
+        setDetails(null);
+        setFrameRanks({});
+        setComparison(null);
+        setFiles(Object.fromEntries(photos.map((photo) => [photo.path, fileOf(photo)])));
+        birdsRef.current = Object.fromEntries(found.map((bird) => [bird.path, bird]));
+        setBirds(birdsRef.current);
+        stopIdentify.current = true;
+        stopPicking.current = true;
+        setIdentifying(false);
+        setIdentifyProgress(null);
+        setPicking(false);
+        setPickProgress(null);
+        if (folderRef.current !== path) {
+          setView({ kind: "all" });
+          setSearch("");
+          setDateRange(null);
+        }
+        setUndoStack(keep?.undo ?? []);
+        setPendingTrash(null);
+        stamps.current = new Map(photos.map((photo) => [photo.path, stampOf(photo)]));
+        const nextGrid = gridFromPhotos(photos, stateRef.current.columns);
+        const savedIndex = keep?.reveal ? nextGrid.paths?.indexOf(keep.reveal) ?? -1 : -1;
+        if (savedIndex >= 0) {
+          nextGrid.focus = savedIndex;
+          nextGrid.selected = nextGrid.selected.map((_, index) => index === savedIndex);
+          setView({ kind: "all" });
+          setSearch("");
+          setDateRange(null);
+        }
+        setState(nextGrid);
+        if (folderRef.current !== path) setPreviousPositions(undefined);
+        folderRef.current = path;
+        setFolderPath(path);
+        scanFilterRef.current = filter;
+        setScanFilter(filter);
+        setHomeOpen(false);
+        setFieldGuideOpen(false);
+        rememberFolder(path);
+      };
+      const addPhotos = (ready: ReadyPhotos) => {
+        if (!shown) {
+          shown = true;
+          show(ready.photos, ready.birds);
+          libraryRef.current = null;
+          setLibrary(null);
+          setMissingExtensions([]);
+          setStoppedScan(null);
+          setNotice(notice ?? null);
+          showingScanRef.current = true;
+          setShowingScan(true);
+          return;
+        }
+        noteVideos(ready.photos);
+        setFiles((existing) => ({ ...existing, ...Object.fromEntries(ready.photos.map((photo) => [photo.path, fileOf(photo)])) }));
+        birdsRef.current = { ...birdsRef.current, ...Object.fromEntries(ready.birds.map((bird) => [bird.path, bird])) };
+        setBirds(birdsRef.current);
+        for (const photo of ready.photos) stamps.current.set(photo.path, stampOf(photo));
+        setState((grid) => addScannedPhotos(grid, ready.photos));
+      };
+      // Photos that arrive before a quick scan would have ended wait here, and are dropped if it does end.
+      let held: ReadyPhotos | null = null;
+      let holding: number | undefined;
+      // A reload after files moved keeps the grid it has until the scan ends; opening a folder shows photos as they are ready.
+      const onPhotos = keep ? undefined : (ready: ReadyPhotos) => {
+        if (ticket !== generation.current || ready.photos.length === 0) return;
+        if (held) {
+          held = { photos: held.photos.concat(ready.photos), birds: held.birds.concat(ready.birds) };
+          return;
+        }
+        const wait = shown ? 0 : started + SHOW_SCAN_AFTER_MS - Date.now();
+        if (wait <= 0) {
+          addPhotos(ready);
+          return;
+        }
+        held = ready;
+        holding = window.setTimeout(() => {
+          const waited = held;
+          held = null;
+          if (waited && ticket === generation.current) addPhotos(waited);
+        }, wait);
+      };
+      const unwatch = onPhotos ? current.onScanPhotos?.(onPhotos) : undefined;
+      const scan: FolderScan = await (filter
+        ? current.scanFolder(path, onProgress, analysis, filter)
+        : analysis ? current.scanFolder(path, onProgress, analysis) : current.scanFolder(path, onProgress)
+      ).finally(() => {
+        unwatch?.();
+        held = null;
+        window.clearTimeout(holding);
+      });
+      if (ticket !== generation.current) return;
+      setScanning(null);
+      showingScanRef.current = false;
+      setShowingScan(false);
+      fromPhotos = scan.library === "photos";
+      if (shown) {
+        // The grid already holds most of these. What was done to them meanwhile stays.
+        noteVideos(scan.photos);
+        setFiles((existing) =>
+          Object.fromEntries(
+            scan.photos.map((photo) => {
+              const file = fileOf(photo);
+              const had = existing[photo.path];
+              // A video's size and length came from its poster frame, not from the scan.
+              return [photo.path, had && file.media === "video" ? { ...file, width: had.width, height: had.height, duration: had.duration } : file];
+            }),
+          ),
+        );
+        birdsRef.current = Object.fromEntries((scan.birds ?? []).map((bird) => [bird.path, bird]));
+        setBirds(birdsRef.current);
+        stamps.current = new Map(scan.photos.map((photo) => [photo.path, stampOf(photo)]));
+        setState((grid) => settleScannedPhotos(grid, scan.photos));
+      } else {
+        show(scan.photos, scan.birds ?? []);
       }
-      setUndoStack(keep?.undo ?? []);
-      setPendingTrash(null);
       if (!keep) {
         const messages = notice ? [notice] : [];
         if (scan.analysisSummary) {
@@ -542,42 +654,15 @@ export function App({ browser: browserProp }: AppProps) {
         setNotice(messages.join(" ") || null);
         if (scan.analysisSummary && scan.analysisSummary.mode !== "best") offerNewBirds(scan.photos.map((photo) => photo.path), birdsRef.current);
       }
-      stamps.current = new Map(
-        scan.photos.map((photo) => [
-          photo.path,
-          {
-            bytes: photo.bytes,
-            modifiedUnixMs: photo.modifiedUnixMs,
-            relativePath: photo.relativePath,
-            extension: photo.extension,
-          },
-        ]),
-      );
-      const nextGrid = gridFromPhotos(scan.photos, stateRef.current.columns);
-      const savedIndex = keep?.reveal ? nextGrid.paths?.indexOf(keep.reveal) ?? -1 : -1;
-      if (savedIndex >= 0) {
-        nextGrid.focus = savedIndex;
-        nextGrid.selected = nextGrid.selected.map((_, index) => index === savedIndex);
-        setView({ kind: "all" });
-        setSearch("");
-        setDateRange(null);
-      }
-      setState(nextGrid);
-      if (folderRef.current !== path) setPreviousPositions(undefined);
-      folderRef.current = path;
-      setFolderPath(path);
-      scanFilterRef.current = filter;
-      setScanFilter(filter);
       libraryRef.current = scan.library ?? null;
       setMissingExtensions(scan.missingImageExtensions ?? []);
       setLibrary(scan.library ?? null);
-      setHomeOpen(false);
-      setFieldGuideOpen(false);
-      rememberFolder(path);
+      setStoppedScan(scan.unscanned ? { unscanned: scan.unscanned, analysis } : null);
+      const loader = loaderRef.current!;
       await loadSpecies();
       if (ticket !== generation.current) return;
       if (scan.reviewWarning) setMessage(scan.reviewWarning);
-      track({ name: "libraryFinished", outcome: "completed", count: scan.photos.length, seconds: seconds(started) });
+      track({ name: "libraryFinished", outcome: scan.unscanned ? "cancelled" : "completed", count: scan.photos.length, seconds: seconds(started) });
       let thumbnailBytes = 0;
       // A video poster can take a while; the scan finishes on the first photo instead.
       const first = scan.photos.find((item) => !videos.has(item.path)) ?? scan.photos[0];
@@ -604,6 +689,8 @@ export function App({ browser: browserProp }: AppProps) {
     } catch (error) {
       if (ticket !== generation.current) return;
       const text = errorMessage(error);
+      // The engine has no folder open for the photos shown so far, so the window lets go of them.
+      if (shown) leaveFolder();
       setMessage(text);
       track({ name: "libraryFinished", outcome: "failed", count: 0, seconds: seconds(started) });
       await current.noteStatus?.({ count: 0, firstName: text, thumbnailBytes: 0 });
@@ -611,15 +698,58 @@ export function App({ browser: browserProp }: AppProps) {
       if (ticket === generation.current) {
         setBusy(false);
         setScanning(null);
+        showingScanRef.current = false;
+        setShowingScan(false);
+        setStoppingScan(false);
       }
     }
   }, []);
 
-  /** Give up on the scan in flight. The window stays on what it was showing. */
+  /** Back to the start page, holding no folder. */
+  function leaveFolder() {
+    loaderRef.current = null;
+    previewLoaderRef.current = null;
+    folderRef.current = null;
+    setFolderPath(null);
+    scanFilterRef.current = null;
+    setScanFilter(null);
+    setStoppedScan(null);
+    libraryRef.current = null;
+    setLibrary(null);
+    setMissingExtensions([]);
+    setState((grid) => createGrid(0, grid.columns));
+    setFiles({});
+    birdsRef.current = {};
+    setBirds({});
+    stamps.current = new Map();
+    setThumbnails({});
+    setThumbnailErrors({});
+    setPreviewImage(null);
+    setInspected(false);
+    setDetails(null);
+    setComparison(null);
+    setUndoStack([]);
+    setNotice(null);
+  }
+
+  /**
+   * Stop the scan in flight. Once the grid shows its photos, the scan ends with those and the
+   * folder stays open on them. Before that, the window stays on what it was showing.
+   */
   const cancelScan = useCallback(() => {
+    const stop = browserRef.current?.stopScan;
+    if (showingScanRef.current && stop) {
+      setStoppingScan(true);
+      // The pressed button is on its way out; the keyboard goes back to the photos.
+      document.querySelector<HTMLElement>('[role="grid"]')?.focus({ preventScroll: true });
+      void stop().catch(() => undefined);
+      return;
+    }
     generation.current += 1;
     setBusy(false);
     setScanning(null);
+    showingScanRef.current = false;
+    setShowingScan(false);
     track({ name: "libraryFinished", outcome: "cancelled", count: 0, seconds: seconds(scanStarted.current) });
     void browserRef.current?.cancelScan?.().catch(() => undefined);
   }, []);
@@ -1680,7 +1810,8 @@ export function App({ browser: browserProp }: AppProps) {
   }
 
   function openSpeciesPicker(path: string) {
-    if (files[path]?.media === "video") return;
+    // Saving a species waits for the folder to be open, which a scan holds until it ends.
+    if (scanning || files[path]?.media === "video") return;
     setPickerPath(path);
     if (!species && !speciesLoading) void loadSpecies();
   }
@@ -1750,7 +1881,8 @@ export function App({ browser: browserProp }: AppProps) {
   }
 
   function openEditor(path: string | undefined) {
-    if (!path || files[path]?.media === "video" || !browserRef.current?.exportEdit) return;
+    // An edited copy is saved into the open folder, which a scan holds until it ends.
+    if (scanning || !path || files[path]?.media === "video" || !browserRef.current?.exportEdit) return;
     setEditorPath(path);
     setEditorError(null);
     setEditorSrc(undefined);
@@ -2160,7 +2292,8 @@ export function App({ browser: browserProp }: AppProps) {
   canChooseRef.current = canChooseFolder;
   canReloadRef.current = canReload;
   const canFindBestShots = Boolean(browser) && !atHome && !busy && !moving && !picking && !regionBusy && pendingTrash === null;
-  const canReview = !atHome && !busy && !moving && pendingTrash === null;
+  // Photos a scan has already shown can be reviewed while it reads the rest.
+  const canReview = !atHome && (!busy || showingScan) && !moving && pendingTrash === null;
   const visibleIndex = focusPath ? (visible.paths?.indexOf(focusPath) ?? -1) : -1;
   const showInspector = !atHome && inspected && visibleIndex >= 0;
   const previewName = state.names?.[state.focus];
@@ -2311,7 +2444,7 @@ export function App({ browser: browserProp }: AppProps) {
     onNext: () => onReviewKey({ key: "ArrowRight", repeat: false, preventDefault() {} }),
   };
   const photoActions = {
-    onEdit: browser?.exportEdit && window.still ? () => openEditor(focusPath) : undefined,
+    onEdit: browser?.exportEdit && window.still && !scanning ? () => openEditor(focusPath) : undefined,
     // An item in the Photos library has no file of its own to open elsewhere or show in Finder.
     onExternalEditor: window.still && !inPhotos ? () => void openExternal(focusPath) : undefined,
     externalEditorName: preferences.externalEditor?.name ?? null,
@@ -2348,7 +2481,7 @@ export function App({ browser: browserProp }: AppProps) {
       address={addressKey ? addresses[addressKey] : undefined}
       onRetryAddress={() => setAddressRetry((count) => count + 1)}
       systemMap={systemMap}
-      onChooseSpecies={browser?.selectSpecies && focusPath ? () => openSpeciesPicker(focusPath) : undefined}
+      onChooseSpecies={browser?.selectSpecies && focusPath && !scanning ? () => openSpeciesPicker(focusPath) : undefined}
       guide={focusGuide ? {
         status: focusGuide,
         count: focusPath && birds[focusPath] ? guideIndex.species.get(insightKey(birds[focusPath]))?.photos.length ?? 0 : 0,
@@ -2747,6 +2880,30 @@ export function App({ browser: browserProp }: AppProps) {
               </Button>
             </div>
           ) : null}
+          {!atHome && stoppedScan && !scanning ? (
+            <div
+              role="group"
+              aria-label={t("Scan stopped")}
+              data-testid="scan-stopped-status"
+              className="mx-[22px] mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 rounded-lg border border-primary/25 bg-card px-3 py-2 text-[12.5px]"
+            >
+              <CirclePause className="size-4 shrink-0 text-primary" strokeWidth={1.8} aria-hidden="true" />
+              <p className="min-w-0 flex-1">
+                <span className="font-medium">{t("Scanning was stopped.")}</span>
+                <span className="text-muted-foreground"> · {plural(stoppedScan.unscanned, "{count} photo in this folder has not been scanned yet.", "{count} photos in this folder have not been scanned yet.")}</span>
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                size="xs"
+                className="rounded-full"
+                disabled={!canReload}
+                onClick={() => { if (folderPath) void loadFolder(folderPath, undefined, stoppedScan.analysis); }}
+              >
+                {t("Scan the rest")}
+              </Button>
+            </div>
+          ) : null}
           {!noticeInPreview && noticeBanner}
           {(revealAlert || message) ? (
             <p className="mx-[22px] mb-3 rounded-lg border border-destructive/30 bg-destructive/[0.07] px-3 py-2 text-[12.5px] whitespace-pre-wrap text-destructive" role="alert">
@@ -2758,6 +2915,8 @@ export function App({ browser: browserProp }: AppProps) {
               key={scanning.path}
               folder={folderTitle(scanning.path)}
               progress={scanning.progress}
+              showing={showingScan}
+              stopping={stoppingScan}
               onCancel={browser?.cancelScan ? cancelScan : undefined}
             />
           ) : null}
@@ -2815,8 +2974,8 @@ export function App({ browser: browserProp }: AppProps) {
                   onReveal={browser?.reveal && !inPhotos ? (path) => void revealPhoto(path) : undefined}
                   onCopyPath={browser?.copyText && !inPhotos ? (path) => void runBridge(() => browser.copyText!(path), t("Copied the file path.")) : undefined}
                   onOpenLink={browser?.openExternal ? (url) => void runBridge(() => browser.openExternal!(url)) : undefined}
-                  onChooseSpecies={browser?.selectSpecies ? openSpeciesPicker : undefined}
-                  onEdit={browser?.exportEdit && window.still ? openEditor : undefined}
+                  onChooseSpecies={browser?.selectSpecies && !scanning ? openSpeciesPicker : undefined}
+                  onEdit={browser?.exportEdit && window.still && !scanning ? openEditor : undefined}
                   onExternalEditor={window.still && !inPhotos ? (path) => void openExternal(path) : undefined}
                   onShare={window.still ? (path) => void openShare(path) : undefined}
                   onLivePhoto={window.still?.livePhotoDialog && browser?.preview ? (path) => void openShare(path, true) : undefined}

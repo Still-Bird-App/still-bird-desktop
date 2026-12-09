@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { applyShortcut, focusSummary } from "./shortcuts";
-import { createThumbnailLoader, errorMessage, folderTitle, gridFromPhotos, photoCountLabel, type ScannedPhoto } from "./browse";
+import { addScannedPhotos, createThumbnailLoader, errorMessage, folderTitle, gridFromPhotos, photoCountLabel, settleScannedPhotos, type ScannedPhoto } from "./browse";
 
 const photos: ScannedPhoto[] = [
   {
@@ -34,6 +34,33 @@ describe("scanned folder grid", () => {
     const kept = applyShortcut(next, { key: "k", repeat: false });
     expect(focusSummary(kept)).toContain("nested/b.png");
     expect(focusSummary(kept)).toContain("keep");
+  });
+
+  it("adds the photos a running scan finishes without moving focus, selection, or the preview", () => {
+    const later: ScannedPhoto = { ...photos[0], name: "c.jpg", relativePath: "c.jpg", path: "/pics/c.jpg", rating: 3, mark: "trash" };
+    const showing = { ...gridFromPhotos(photos), focus: 1, preview: true, selected: [false, true] };
+    const grown = addScannedPhotos(showing, [later, photos[0]]);
+    expect(grown.paths).toEqual(["/pics/a.jpg", "/pics/nested/b.png", "/pics/c.jpg"]);
+    expect([grown.count, grown.focus, grown.preview]).toEqual([3, 1, true]);
+    expect(grown.selected).toEqual([false, true, false]);
+    expect([grown.ratings[2], grown.marks[2]]).toEqual([3, "trash"]);
+    // Photos it already holds change nothing.
+    expect(addScannedPhotos(grown, photos)).toBe(grown);
+  });
+
+  it("settles on the finished scan's order, keeping what was done to the photos already shown", () => {
+    const later: ScannedPhoto = { ...photos[0], name: "0.jpg", relativePath: "0.jpg", path: "/pics/0.jpg", rating: 1 };
+    // Shown out of order while the scan ran, then rated and selected.
+    const showing = { ...gridFromPhotos([photos[1], photos[0]]), focus: 0, preview: true, ratings: [5, 0], selected: [true, false] };
+    const settled = settleScannedPhotos(showing, [later, { ...photos[0], rating: 2 }, { ...photos[1], rating: 0 }]);
+    expect(settled.paths).toEqual(["/pics/0.jpg", "/pics/a.jpg", "/pics/nested/b.png"]);
+    // The window's values win over the scan's for photos it held; a new photo takes the scan's.
+    expect(settled.ratings).toEqual([1, 0, 5]);
+    expect(settled.selected).toEqual([false, false, true]);
+    expect([settled.focus, settled.preview]).toEqual([2, true]);
+    // A focused photo that is gone closes the preview instead of showing another.
+    const gone = settleScannedPhotos(showing, [later]);
+    expect([gone.focus, gone.preview]).toEqual([0, false]);
   });
 
   it("labels a folder and a single photo", () => {

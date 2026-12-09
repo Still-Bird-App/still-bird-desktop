@@ -531,8 +531,14 @@ function registerIpc() {
       try {
         // A slow or network folder reports how far the scan is while the window waits.
         const progress = (data: unknown) => { if (generation === scanGeneration && !event.sender.isDestroyed()) event.sender.send(Channel.scanProgress, data); };
+        // The photos it has finished with are shown while it reads the rest, videos included.
+        const photos = (data: unknown) => {
+          if (generation !== scanGeneration || event.sender.isDestroyed()) return;
+          if (typeof payload.path === "string") allowMediaRoot(payload.path);
+          event.sender.send(Channel.scanPhotos, data);
+        };
         const onEvent: EngineEventListener | undefined = command === "scan_folder"
-          ? (name, data) => { if (name === "scan_progress") progress(data); }
+          ? (name, data) => { if (name === "scan_progress") progress(data); else if (name === "scan_photos") photos(data); }
           : undefined;
         // The Photos library answers for its own albums and items; everything else is the engine's.
         const routed = photosLibrary?.handle(command, payload, (name, input) => callEngine(name, input), progress);

@@ -49,6 +49,10 @@ pub struct BrowseSession {
     thumbnails: ThumbnailStore,
     /// The newest scan's number. A scan stops once it is no longer the newest.
     scan_ticket: AtomicU64,
+    /// The scan asked to finish with the photos it has, by its number.
+    stop_ticket: AtomicU64,
+    /// The folder of the scan in flight, once the window shows photos of it.
+    showing: Mutex<Option<OpenedFolder>>,
 }
 
 #[derive(Clone, Copy)]
@@ -87,6 +91,8 @@ impl BrowseSession {
             names: Mutex::new(None),
             thumbnails: ThumbnailStore::new(thumbnails),
             scan_ticket: AtomicU64::new(0),
+            stop_ticket: AtomicU64::new(0),
+            showing: Mutex::new(None),
         }
     }
 }
@@ -177,6 +183,22 @@ pub struct ScanResult {
     birds: Vec<still_core::BirdInsight>,
     #[serde(skip_serializing_if = "Option::is_none")]
     analysis_summary: Option<scan::AnalysisSummary>,
+    /// Photos a stopped scan had not finished. They are left out of `photos`.
+    #[serde(skip_serializing_if = "is_zero")]
+    unscanned: usize,
+}
+
+fn is_zero(count: &usize) -> bool {
+    *count == 0
+}
+
+/// Photos a running scan has finished with, sent ahead of its result so the
+/// window can show them while the rest are still being read.
+#[derive(serde::Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ScanPhotos {
+    photos: Vec<ReviewedPhoto>,
+    birds: Vec<still_core::BirdInsight>,
 }
 
 #[cfg(test)]
@@ -189,7 +211,9 @@ fn scan_serializes_only_missing_extensions_for_the_renderer() {
         analysis_summary: None,
         review_warning: None,
         missing_image_extensions: Vec::new(),
+        unscanned: 0,
     };
+    assert!(serde_json::to_value(&scan).unwrap().get("unscanned").is_none());
     let payload = serde_json::to_value(&scan).unwrap();
     assert!(payload.get("missingImageExtensions").is_none());
     scan.missing_image_extensions = vec![Heif, Raw];
@@ -235,6 +259,14 @@ pub fn cancel_scan(session: &BrowseSession) {
     begin_scan(session);
 }
 
+/// Finish the scan in flight with the photos it has finished so far; they become
+/// the open folder, and the next scan picks up the rest. A scan that has
+/// finished none is cancelled instead.
+pub fn stop_scan(session: &BrowseSession) {
+    let _folder = session.folder.lock().expect("browse session");
+    session.stop_ticket.store(session.scan_ticket.load(Ordering::SeqCst), Ordering::SeqCst);
+}
+
 /// Reserve the ticket before the worker queues for the open-folder operation.
 pub fn begin_scan(session: &BrowseSession) -> u64 {
     let _folder = session.folder.lock().expect("browse session");
@@ -250,13 +282,70 @@ pub fn scan_folder_observed(
     path: &str,
     report: &(dyn Fn(ScanProgress) + Sync),
 ) -> Result<ScanResult, String> {
-    scan_folder_with_ticket(session, begin_scan(session), path, None, None, None, report)
+    scan_folder_with_ticket(session, begin_scan(session), path, None, None, None, report, &|_| {})
+}
+
+/// What is saved about a folder's photos, for showing them before their scan ends.
+struct Known {
+    reviews: HashMap<String, PhotoReview>,
+    birds: HashMap<String, still_core::StoredBird>,
+    species: Option<Vec<BirdSpecies>>,
+    catalog: Option<String>,
+}
+
+impl Known {
+    fn load(session: &BrowseSession, canonical_path: &str, chosen_region: Option<&str>) -> Self {
+        let (reviews, birds, _) = load_saved(session);
+        let listing = folder_listing(session, canonical_path, chosen_region);
+        let catalog = listing.as_ref().map(|listing| still_core::result_id(&listing.id));
+        Self {
+            reviews: reviews.into_iter().map(|review| (review.path.clone(), review)).collect(),
+            birds: birds.into_iter()
+                .map(|row| (row.identification.path.clone(), identify::for_catalog(row, catalog.as_deref())))
+                .collect(),
+            species: listing.map(|listing| listing.species),
+            catalog,
+        }
+    }
+
+    /// `analyzed` says the running scan has just saved this photo's result.
+    fn insight(&self, session: &BrowseSession, photo: &ScannedPhoto, analyzed: bool) -> Option<still_core::BirdInsight> {
+        let key = scanned_review_path(&photo.path)?;
+        let fresh;
+        let stored = if analyzed {
+            let reviews = session.reviews.lock().expect("browse session");
+            let row = reviews.library.as_ref()?.bird_cache_for_path(&key).ok()??;
+            fresh = identify::for_catalog(row, self.catalog.as_deref());
+            &fresh
+        } else {
+            self.birds.get(&key)?
+        };
+        let mut insight = still_core::insight_for_file(stored, photo.bytes, photo.modified_unix_ms)?;
+        insight.path = photo.path.clone();
+        Some(insight)
+    }
+}
+
+/// Forgets the folder a scan was showing photos of when the scan ends. By then
+/// it is the open folder, or the scan failed and the window leaves it.
+struct ShowingUntilDone<'a>(&'a BrowseSession);
+
+impl Drop for ShowingUntilDone<'_> {
+    fn drop(&mut self) {
+        *self.0.showing.lock().unwrap_or_else(|poisoned| poisoned.into_inner()) = None;
+    }
 }
 
 /// `time_filter` narrows the scan to the photos created, modified, or taken
 /// between two days. The session then knows only those photos, as if the folder
 /// held no others. A file outside a file-date filter is never opened; by capture
 /// date each header is read (or recalled from the last scan) to decide.
+///
+/// `show` is handed the photos the scan has finished with while it reads the
+/// rest. From then on their thumbnails, previews, and details are served and
+/// their reviews can be saved, though the folder opens only when the scan ends.
+/// `stop_scan` ends it early, with those photos as the folder.
+#[allow(clippy::too_many_arguments)]
 pub fn scan_folder_with_ticket(
     session: &BrowseSession,
     ticket: u64,
@@ -265,12 +354,16 @@ pub fn scan_folder_with_ticket(
     region: Option<&str>,
     time_filter: Option<&ScanTimeFilter>,
     report: &(dyn Fn(ScanProgress) + Sync),
+    show: &(dyn Fn(ScanPhotos) + Sync),
 ) -> Result<ScanResult, String> {
     let _operation = session.folder_operation();
+    let _showing = ShowingUntilDone(session);
     let newest = &session.scan_ticket;
     let cancelled = move || newest.load(Ordering::SeqCst) != ticket;
+    let stopped = || session.stop_ticket.load(Ordering::SeqCst) == ticket;
+    let halted = || cancelled() || stopped();
     let cancelled_error = || still_core::BrowseError::Cancelled.to_string();
-    if cancelled() { return Err(cancelled_error()); }
+    if halted() { return Err(cancelled_error()); }
     let time_filter = ScanTimeFilter::checked(time_filter)?;
     let folder = OpenedFolder::open(Path::new(path)).map_err(|error| error.to_string())?;
     report(ScanProgress { phase: ScanPhase::Listing, done: 0, total: 0 });
@@ -280,7 +373,7 @@ pub fn scan_folder_with_ticket(
             if throttle.ready() {
                 report(ScanProgress { phase: ScanPhase::Listing, done: found, total: 0 });
             }
-            !cancelled()
+            !halted()
         })
         .map_err(|error| error.to_string())?;
     if let Some(filter) = time_filter {
@@ -290,29 +383,69 @@ pub fn scan_folder_with_ticket(
     let cache_path = session.thumbnails.scan_cache_path(folder.root());
     let canonical_path = folder.root().to_string_lossy().into_owned();
     let mut chosen_region = None;
-    let (facts, analysis_summary) = if let Some(mode) = analysis_mode {
-        if mode.species() {
-            let reviews = session.reviews.lock().expect("browse session");
-            chosen_region = match region {
-                Some(stem) => Some(stem.to_owned()),
-                None => library_for_birds(&reviews)?.folder_bird_region(&canonical_path).map_err(|error| error.to_string())?,
-            };
+    if analysis_mode.is_some_and(|mode| mode.species()) {
+        let reviews = session.reviews.lock().expect("browse session");
+        chosen_region = match region {
+            Some(stem) => Some(stem.to_owned()),
+            None => library_for_birds(&reviews)?.folder_bird_region(&canonical_path).map_err(|error| error.to_string())?,
+        };
+    }
+    let capture = time_filter.filter(|filter| filter.by_capture());
+    let known = std::sync::OnceLock::new();
+    let hand_over = |batch: Vec<scan::ReadyPhoto>| {
+        if cancelled() { return; }
+        let known = known.get_or_init(|| Known::load(session, &canonical_path, chosen_region.as_deref()));
+        let mut ready = ScanPhotos { photos: Vec::with_capacity(batch.len()), birds: Vec::new() };
+        for item in batch {
+            let taken = item.facts.as_ref().and_then(|facts| facts.captured_at.as_deref());
+            if capture.is_some_and(|filter| !filter.includes_capture(taken)) { continue; }
+            let photo = &photos[item.index];
+            ready.birds.extend(known.insight(session, photo, item.analyzed));
+            ready.photos.push(reviewed_photo(photo.clone(), item.facts, &known.reviews, None));
         }
+        if ready.photos.is_empty() { return; }
+        if let Some(species) = &known.species {
+            still_core::annotate_insights(&mut ready.birds, species);
+        }
+        {
+            let mut allowed = session.allowed.lock().expect("browse session");
+            for photo in &ready.photos {
+                if let Some(key) = scanned_review_path(&photo.path) {
+                    allowed.insert(key, photo.path.clone());
+                }
+            }
+        }
+        *session.showing.lock().expect("browse session") = Some(folder.clone());
+        show(ready);
+    };
+    let ready = scan::Ready::new(photos.len(), &hand_over);
+    let (facts, analysis_summary) = if let Some(mode) = analysis_mode {
         let stem = chosen_region.as_deref().unwrap_or("");
         let status = session.bird.lock().expect("browse session").status(mode, stem);
         if !status.ready { return Err(status.detail); }
-        let (facts, summary) = scan::read_and_analyze(session, &photos, &cache_path, mode, stem, time_filter, &|path| fs::read(path), &cancelled, report)?;
+        let (facts, summary) = scan::read_and_analyze(session, &photos, &cache_path, mode, stem, time_filter, &|path| fs::read(path), &halted, report, &ready)?;
         (facts, Some(summary))
     } else {
-        (scan::read_facts(&photos, &cache_path, time_filter.is_some(), &cancelled, report).ok_or_else(cancelled_error)?, None)
+        (scan::read_facts(&photos, &cache_path, time_filter.is_some(), &halted, report, &ready), None)
     };
-    let (photos, facts) = match time_filter.filter(|filter| filter.by_capture()) {
+    let finished = ready.into_done();
+    if cancelled() { return Err(cancelled_error()); }
+    let listed = photos.len();
+    let (photos, facts): (Vec<_>, Vec<_>) = if stopped() {
+        // Nothing finished means nothing to keep: the window stays where it was.
+        if !finished.contains(&true) { return Err(cancelled_error()); }
+        photos.into_iter().zip(facts).zip(finished).filter(|(_, finished)| *finished).map(|(photo, _)| photo).unzip()
+    } else {
+        (photos, facts)
+    };
+    let unscanned = listed - photos.len();
+    let (photos, facts) = match capture {
         Some(filter) => photos.into_iter().zip(facts)
             .filter(|(_, facts)| filter.includes_capture(facts.as_ref().and_then(|facts| facts.captured_at.as_deref())))
             .unzip(),
         None => (photos, facts),
     };
-    finish_scan(session, folder, photos, facts, None, chosen_region, analysis_summary, Some(&cache_path), &cancelled)
+    finish_scan(session, folder, photos, facts, None, chosen_region, analysis_summary, Some(&cache_path), unscanned, &cancelled)
 }
 
 /// One photo the owner of a listed library reports: an asset in the system photo library.
@@ -374,7 +507,40 @@ pub fn scan_listed_with_ticket(
             duration: item.duration,
         }));
     }
-    finish_scan(session, folder, photos, facts, Some(favorites), None, None, None, &cancelled)
+    finish_scan(session, folder, photos, facts, Some(favorites), None, None, None, 0, &cancelled)
+}
+
+/// Saved reviews and bird results, and why the reviews could not be read.
+fn load_saved(session: &BrowseSession) -> (Vec<PhotoReview>, Vec<still_core::StoredBird>, Option<String>) {
+    let reviews = session.reviews.lock().expect("browse session");
+    match reviews.library.as_ref() {
+        Some(library) => match library.load_reviews() {
+            Ok(rows) => (rows, library.load_bird_cache().unwrap_or_default(), None),
+            Err(error) => (Vec::new(), Vec::new(), Some(error.to_string())),
+        },
+        None => (
+            Vec::new(),
+            Vec::new(),
+            reviews
+                .open_error
+                .clone()
+                .or_else(|| Some("The review database is unavailable.".to_string())),
+        ),
+    }
+}
+
+/// The species list a folder's bird results are read against: the region the
+/// scan chose, else the folder's own, else the current one.
+fn folder_listing(session: &BrowseSession, canonical_path: &str, chosen_region: Option<&str>) -> Option<still_core::CatalogListing> {
+    // Species depends on the region; detector geometry and quality do not.
+    let target_region = chosen_region.map(str::to_owned).or_else(|| {
+        let reviews = session.reviews.lock().expect("browse session");
+        reviews.library.as_ref()?.folder_bird_region(canonical_path).ok().flatten()
+            .filter(|stem| !identify::removed_region(stem))
+    }).or_else(|| identify::current_region().ok());
+    // A pack downloaded since the last lookup changes what the same region loads.
+    *session.names.lock().expect("species names") = None;
+    target_region.and_then(|stem| listing_for_region(session, stem))
 }
 
 /// Join scanned photos with their saved reviews and bird results, then make
@@ -389,45 +555,20 @@ fn finish_scan(
     chosen_region: Option<String>,
     analysis_summary: Option<scan::AnalysisSummary>,
     cache_path: Option<&Path>,
+    unscanned: usize,
     cancelled: &dyn Fn() -> bool,
 ) -> Result<ScanResult, String> {
     let cancelled_error = || still_core::BrowseError::Cancelled.to_string();
     let canonical_path = folder.identity().to_string_lossy().into_owned();
     if cancelled() { return Err(cancelled_error()); }
-    let (saved, stored_birds, review_warning) = {
-        let reviews = session.reviews.lock().expect("browse session");
-        match reviews.library.as_ref() {
-            Some(library) => match library.load_reviews() {
-                Ok(rows) => (rows, library.load_bird_cache().unwrap_or_default(), None),
-                Err(error) => (Vec::new(), Vec::new(), Some(error.to_string())),
-            },
-            None => (
-                Vec::new(),
-                Vec::new(),
-                reviews
-                    .open_error
-                    .clone()
-                    .or_else(|| Some("The review database is unavailable.".to_string())),
-            ),
-        }
-    };
-    // Species depends on the region; detector geometry and quality do not.
-    let target_region = chosen_region.clone().or_else(|| {
-        let reviews = session.reviews.lock().expect("browse session");
-        reviews.library.as_ref()?.folder_bird_region(&canonical_path).ok().flatten()
-            .filter(|stem| !identify::removed_region(stem))
-    }).or_else(|| identify::current_region().ok());
-    // A pack downloaded since the last lookup changes what the same region loads.
-    *session.names.lock().expect("species names") = None;
-    let listing = target_region.and_then(|stem| listing_for_region(session, stem));
+    let (saved, stored_birds, review_warning) = load_saved(session);
+    let listing = folder_listing(session, &canonical_path, chosen_region.as_deref());
     let current = listing.as_ref().map(|listing| still_core::result_id(&listing.id));
     let stored_birds: Vec<_> = stored_birds.into_iter()
         .map(|row| identify::for_catalog(row, current.as_deref())).collect();
     let mut birds = insights_for_photos(&photos, &stored_birds);
     if let Some(listing) = listing {
-        for bird in &mut birds {
-            annotate_insight(bird, &listing.species);
-        }
+        still_core::annotate_insights(&mut birds, &listing.species);
     }
     let saved: std::collections::HashMap<String, PhotoReview> =
         saved.into_iter().map(|review| (review.path.clone(), review)).collect();
@@ -483,6 +624,7 @@ fn finish_scan(
         review_warning: review_warning.or(opened_warning),
         birds,
         analysis_summary,
+        unscanned,
     })
 }
 
@@ -695,6 +837,16 @@ fn opened_folder(session: &BrowseSession) -> Result<OpenedFolder, String> {
         .ok_or_else(|| "Open a folder first.".to_string())
 }
 
+/// The folder `path` is shown from: the one a running scan already shows
+/// photos of when the path is inside it, and the open folder otherwise.
+fn folder_showing(session: &BrowseSession, path: &str) -> Result<OpenedFolder, String> {
+    let showing = session.showing.lock().expect("browse session").clone();
+    match showing {
+        Some(folder) if Path::new(path).starts_with(folder.root()) => Ok(folder),
+        _ => opened_folder(session),
+    }
+}
+
 fn thumbnail_dto(thumb: GridThumbnail) -> ThumbnailDto {
     ThumbnailDto {
         jpeg_base64: base64::engine::general_purpose::STANDARD.encode(thumb.jpeg),
@@ -703,9 +855,10 @@ fn thumbnail_dto(thumb: GridThumbnail) -> ThumbnailDto {
     }
 }
 
-/// JPEG thumbnail for one photo in the folder most recently scanned.
+/// JPEG thumbnail for one photo in the folder most recently scanned, or in the
+/// one a running scan already shows.
 pub fn photo_thumbnail(session: &BrowseSession, path: &str) -> Result<ThumbnailDto, String> {
-    let folder = opened_folder(session)?;
+    let folder = folder_showing(session, path)?;
     let thumb = folder
         .thumbnail(&session.thumbnails, Path::new(path))
         .map_err(|error| error.to_string())?;
@@ -714,7 +867,7 @@ pub fn photo_thumbnail(session: &BrowseSession, path: &str) -> Result<ThumbnailD
 
 /// Larger JPEG for the review preview of one photo in the open folder.
 pub fn photo_preview(session: &BrowseSession, path: &str) -> Result<ThumbnailDto, String> {
-    let folder = opened_folder(session)?;
+    let folder = folder_showing(session, path)?;
     let thumb = folder
         .preview(&session.thumbnails, Path::new(path))
         .map_err(|error| error.to_string())?;
@@ -734,7 +887,7 @@ pub struct RegionPreviewDto {
 }
 
 pub fn photo_region_preview(session: &BrowseSession, path: &str, region: [f64; 4], viewport: Option<[u32; 2]>) -> Result<RegionPreviewDto, String> {
-    let detail = opened_folder(session)?.region_preview(Path::new(path), region, viewport)
+    let detail = folder_showing(session, path)?.region_preview(Path::new(path), region, viewport)
         .map_err(|error| error.to_string())?;
     Ok(RegionPreviewDto {
         jpeg_base64: base64::engine::general_purpose::STANDARD.encode(detail.jpeg),

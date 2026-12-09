@@ -27,7 +27,7 @@ pub use pixels::{
     DETECTION_MINIMUM, IDENTIFY_LONG_EDGE, QUALITY_LONG_EDGE,
 };
 pub use quality::{
-    annotate_insight, exposure_score, focus_score, insight_for_file, insights_for_photos, quality_from_metrics,
+    annotate_insight, annotate_insights, exposure_score, focus_score, insight_for_file, insights_for_photos, quality_from_metrics,
     subject_size_score, BirdInsight, InsightCandidate, PhotoQuality, QualityRecord, StoredBird,
     MINIMUM_RECOMMENDATION_EXPOSURE, MINIMUM_RECOMMENDATION_FOCUS,
     MINIMUM_RECOMMENDATION_SCORE, MINIMUM_RECOMMENDATION_SUBJECT_SIZE, QUALITY_VERSION, DETECTION_RESULT_ID,
