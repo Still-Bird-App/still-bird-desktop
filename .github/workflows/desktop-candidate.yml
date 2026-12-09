@@ -115,7 +115,7 @@ jobs:
     permissions:
       contents: write
     # Holds the signing and notarization secrets and the usage statistics app ID.
-    environment: desktop-signing
+    environment: mac-desktop-signing
     env:
       TAG: ${{ needs.prepare.outputs.tag }}
       VERSION: ${{ needs.prepare.outputs.version }}
@@ -157,7 +157,7 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          : "${TELEMETRYDECK_APP_ID:?Add TELEMETRYDECK_APP_ID to the desktop-signing environment}"
+          : "${TELEMETRYDECK_APP_ID:?Add TELEMETRYDECK_APP_ID to the mac-desktop-signing environment}"
           : "${CSC_LINK:?}" "${APPLE_ID:?}" "${APPLE_APP_SPECIFIC_PASSWORD:?}" "${APPLE_TEAM_ID:?}"
           npm run dist:mac -- --arm64 --publish never $FEED_OPTIONS -c.forceCodeSigning=true -c.mac.notarize=true -c.dmg.sign=true -c.dmg.writeUpdateInfo=false
           stem="dist/Still-Bird-$VERSION-mac-arm64"
@@ -179,7 +179,7 @@ jobs:
         env:
           TELEMETRYDECK_APP_ID: ${{ secrets.TELEMETRYDECK_APP_ID }}
         run: |
-          : "${TELEMETRYDECK_APP_ID:?Add TELEMETRYDECK_APP_ID to the desktop-signing environment}"
+          : "${TELEMETRYDECK_APP_ID:?Add TELEMETRYDECK_APP_ID to the mac-desktop-signing environment}"
           npm run dist:win -- --x64 --publish never $FEED_OPTIONS -c.win.signExecutable=false
       - name: Verify and install unsigned Windows candidate
         if: runner.os == 'Windows'
