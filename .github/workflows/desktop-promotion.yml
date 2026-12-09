@@ -1,0 +1,30 @@
+name: Request desktop promotion
+
+# Publishing a desktop release asks the distribution repository to verify its files and
+# serve them from stillbird.app. That repository keeps the website and its storage
+# credentials; this one only holds a token that may start that single workflow.
+# Without the two secrets the job says what to run by hand and succeeds.
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  request:
+    if: startsWith(github.event.release.tag_name, 'desktop-v') && !github.event.release.prerelease
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: desktop-promotion
+    steps:
+      - name: Start the promotion workflow
+        env:
+          GH_TOKEN: ${{ secrets.PROMOTION_TOKEN }}
+          PROMOTION_REPOSITORY: ${{ secrets.PROMOTION_REPOSITORY }}
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [[ -z "$GH_TOKEN" || -z "$PROMOTION_REPOSITORY" ]]; then
+            echo "::notice::Promotion is not connected. Run 'Promote desktop release' for $TAG in the distribution repository."
+            exit 0
+          fi
+          gh workflow run desktop-promote.yml --repo "$PROMOTION_REPOSITORY" --ref main -f tag="$TAG"

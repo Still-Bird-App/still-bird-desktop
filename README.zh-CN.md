@@ -28,6 +28,8 @@ npm test
 npm run build
 ~~~
 
+官方安装包由 `main` 上的 [Desktop release candidate](.github/workflows/desktop-candidate.yml) 工作流构建。它为 `desktop/apps/electron/package.json` 中的版本生成 GitHub Release 草稿，由维护者检查后发布。
+
 自编译版本默认关闭使用统计。地区名录的来源、生成方法和校验方式见[地区包工具说明](desktop/tools/bird-id/README.md)。
 
 项目原创代码采用 GPL-3.0-only。Still Bird 名称和品牌图形保留权利。第三方代码、模型和数据各自沿用原许可。[许可证](LICENSE) · [品牌说明](TRADEMARKS.md) · [第三方声明](THIRD_PARTY_NOTICES.md)

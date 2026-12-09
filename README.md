@@ -34,4 +34,6 @@ The Python ranking check needs Python 3.10 or newer. See the region tools for ho
 
 Self-built copies start with usage statistics off. A distributor can set `TELEMETRYDECK_APP_ID` at build time for its own opt-in statistics. Setting `STILL_UPDATE_FEED` at build time selects a distributor's generic update feed. Both settings default to empty.
 
+Official installers are built from `main` by the [Desktop release candidate](.github/workflows/desktop-candidate.yml) workflow. It drafts a GitHub release for the version in `desktop/apps/electron/package.json`, and a maintainer reviews and publishes the draft.
+
 Original application code uses GPL-3.0-only. Still Bird's name and identity artwork are reserved. Data and third-party components carry their own terms. [License](LICENSE) · [Brand](TRADEMARKS.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)

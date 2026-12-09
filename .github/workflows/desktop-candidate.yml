@@ -1,0 +1,264 @@
+name: Desktop release candidate
+
+# Builds the official macOS and Windows installers from main and collects them in a draft
+# GitHub release for the version in desktop/apps/electron/package.json. A person reviews the
+# draft and publishes it; the tag is created at that moment, on the commit that was built.
+# A version that is already published, or that the update feed already serves, is skipped,
+# so merging into main only drafts a release after the version has been raised.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'desktop/**'
+      - '.github/workflows/desktop-candidate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-candidate
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  GH_REPO: ${{ github.repository }}
+  # Installed copies look for updates here. Self-built copies have no update feed.
+  STILL_UPDATE_FEED: https://stillbird.app/updates/electron/
+  # The same feed for electron-builder, which then writes the update manifests and app-update.yml.
+  FEED_OPTIONS: >-
+    -c.publish.provider=generic
+    -c.publish.url=https://stillbird.app/updates/electron/
+    -c.publish.channel=latest
+    -c.publish.useMultipleRangeRequest=false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      build: ${{ steps.draft.outputs.build }}
+      version: ${{ steps.draft.outputs.version }}
+      tag: ${{ steps.draft.outputs.tag }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Prepare or reuse the release draft
+        id: draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          stable='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
+          version="$(jq -r .version desktop/apps/electron/package.json)"
+          [[ "$version" =~ $stable ]] || { echo "::error::Expected a three-part release version, found $version."; exit 1; }
+          tag="desktop-v$version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          skip() {
+            echo "::notice::$1"
+            echo "$1" >> "$GITHUB_STEP_SUMMARY"
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
+          served="$(curl -fsS --retry 3 -A 'StillBirdReleaseCandidate/1.0' "${STILL_UPDATE_FEED}latest-mac.yml" | sed -n 's/^version: //p')"
+          [[ "$served" =~ $stable ]] || { echo "::error::Could not read the version the update feed serves."; exit 1; }
+          if [[ "$(printf '%s\n' "$version" "$served" | sort -V | tail -n 1)" == "$served" ]]; then
+            skip "No draft: version $version is not newer than $served, which the update feed serves. Raise the version in desktop/apps/electron/package.json and package-lock.json to draft the next release."
+          fi
+
+          # Only "not found" means there is no release yet; any other failure must not lead to a second draft.
+          if ! release="$(gh release view "$tag" --json isDraft,assets 2> "$RUNNER_TEMP/release-error")"; then
+            grep -q 'release not found' "$RUNNER_TEMP/release-error" || { cat "$RUNNER_TEMP/release-error" >&2; exit 1; }
+            release=''
+          fi
+          if [[ -n "$release" && "$(jq -r .isDraft <<< "$release")" != true ]]; then
+            skip "No draft: $tag is already published. Raise the version to draft the next release."
+          fi
+          # Publishing the draft creates the tag on the commit built here, so the tag cannot exist yet.
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" > /dev/null; then
+            echo "::error::Tag $tag exists without a published release. Delete the tag or raise the version."
+            exit 1
+          fi
+
+          if [[ -n "$release" ]]; then
+            gh release edit "$tag" --draft --target "$GITHUB_SHA"
+            # Leave the draft visibly incomplete while its platform files are replaced.
+            if jq -e 'any(.assets[]; .name == "release-files.json")' <<< "$release" > /dev/null; then
+              gh release delete-asset "$tag" release-files.json --yes
+            fi
+          else
+            gh release create "$tag" --draft --target "$GITHUB_SHA" --generate-notes
+          fi
+          echo "build=true" >> "$GITHUB_OUTPUT"
+
+  candidate:
+    needs: prepare
+    if: needs.prepare.outputs.build == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            platform: mac-arm64
+          - runner: windows-2022
+            platform: win-x64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    permissions:
+      contents: write
+    # Holds the signing and notarization secrets and the usage statistics app ID.
+    environment: desktop-signing
+    env:
+      TAG: ${{ needs.prepare.outputs.tag }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - name: Select the Rust toolchain
+        run: |
+          rustup toolchain install 1.99.1 --profile minimal
+          echo 'RUSTUP_TOOLCHAIN=1.99.1' >> "$GITHUB_ENV"
+      - name: Check build architecture
+        env:
+          PLATFORM: ${{ matrix.platform }}
+        run: test "$(node -p 'process.arch')" = "${PLATFORM##*-}"
+      - name: Install and check Electron
+        working-directory: desktop/apps/electron
+        run: |
+          npm ci
+          npm run typecheck
+      - name: Run shared tests
+        if: runner.os == 'macOS'
+        working-directory: desktop/apps/electron
+        run: |
+          npm test
+          node --test scripts/*.test.mjs
+      - name: Build, sign, notarize and verify
+        if: runner.os == 'macOS'
+        working-directory: desktop/apps/electron
+        env:
+          TELEMETRYDECK_APP_ID: ${{ secrets.TELEMETRYDECK_APP_ID }}
+          CSC_LINK: ${{ secrets.CSC_LINK }}
+          CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          : "${TELEMETRYDECK_APP_ID:?Add TELEMETRYDECK_APP_ID to the desktop-signing environment}"
+          : "${CSC_LINK:?}" "${APPLE_ID:?}" "${APPLE_APP_SPECIFIC_PASSWORD:?}" "${APPLE_TEAM_ID:?}"
+          npm run dist:mac -- --arm64 --publish never $FEED_OPTIONS -c.forceCodeSigning=true -c.mac.notarize=true -c.dmg.sign=true -c.dmg.writeUpdateInfo=false
+          stem="dist/Still-Bird-$VERSION-mac-arm64"
+          xcrun notarytool submit "$stem.dmg" --apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD" --wait
+          xcrun stapler staple "$stem.dmg"
+          xcrun stapler validate "$stem.dmg"
+          spctl -a -t open --context context:primary-signature "$stem.dmg"
+          ditto -x -k "$stem.zip" "$RUNNER_TEMP/verify-app"
+          app="$RUNNER_TEMP/verify-app/Still Bird.app"
+          codesign --verify --deep --strict "$app"
+          spctl -a -t exec "$app"
+          xcrun stapler validate "$app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' "$app/Contents/Info.plist")" = '13.0'
+          mkdir -p "$GITHUB_WORKSPACE/candidate"
+          cp "$stem".{dmg,zip,zip.blockmap} dist/latest-mac.yml "$GITHUB_WORKSPACE/candidate/"
+      - name: Build unsigned Windows installer
+        if: runner.os == 'Windows'
+        working-directory: desktop/apps/electron
+        env:
+          TELEMETRYDECK_APP_ID: ${{ secrets.TELEMETRYDECK_APP_ID }}
+        run: |
+          : "${TELEMETRYDECK_APP_ID:?Add TELEMETRYDECK_APP_ID to the desktop-signing environment}"
+          npm run dist:win -- --x64 --publish never $FEED_OPTIONS -c.win.signExecutable=false
+      - name: Verify and install unsigned Windows candidate
+        if: runner.os == 'Windows'
+        working-directory: desktop/apps/electron
+        shell: pwsh
+        run: |
+          $exe = Get-Item -LiteralPath "dist/Still-Bird-$env:VERSION-win-x64.exe" -ErrorAction Stop
+          if ($exe.VersionInfo.ProductName -cne 'Still Bird' -or $exe.VersionInfo.ProductVersion -cne $env:VERSION) {
+            throw "Unexpected installer ProductName or ProductVersion: $($exe.VersionInfo)"
+          }
+          ./scripts/Test-WindowsAuthenticode.ps1 -LiteralPath $exe.FullName -RequireUnsigned
+          $install = Join-Path $env:RUNNER_TEMP 'verify-app'
+          $setup = Start-Process $exe.FullName -ArgumentList "/S /D=$install" -Wait -PassThru
+          if ($setup.ExitCode -ne 0) { throw "Installer exited with $($setup.ExitCode)" }
+          foreach ($file in 'Still Bird.exe', 'resources/engine/still-engine.exe', 'resources/LICENSE', 'resources/THIRD_PARTY_NOTICES.md') {
+            if (!(Test-Path -LiteralPath (Join-Path $install $file) -PathType Leaf)) { throw "Installed file is missing: $file" }
+          }
+          '' | & "$install/resources/engine/still-engine.exe" | Out-Null
+          if ($LASTEXITCODE -ne 0) { throw 'Installed engine failed to start' }
+          $dest = New-Item -Type Directory -Force "$env:GITHUB_WORKSPACE/candidate"
+          Copy-Item $exe.FullName,"$($exe.FullName).blockmap",'dist/latest.yml' -Destination $dest
+      - name: Verify the app carries the release settings and no bird models
+        working-directory: desktop/apps/electron
+        env:
+          TELEMETRYDECK_APP_ID: ${{ secrets.TELEMETRYDECK_APP_ID }}
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            resources="$(cygpath -m "$RUNNER_TEMP")/verify-app/resources"
+          else
+            resources="$RUNNER_TEMP/verify-app/Still Bird.app/Contents/Resources"
+          fi
+          node scripts/check-release-app.mjs "$resources"
+      - name: Upload verified platform files to the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            update_manifest=latest.yml
+          else
+            update_manifest=latest-mac.yml
+          fi
+          node desktop/apps/electron/scripts/release-files.mjs candidate "$update_manifest"
+          # A rerun of an older run must not put its files into a draft that has moved on.
+          test "$(gh release view "$TAG" --json isDraft,targetCommitish --jq '"\(.isDraft) \(.targetCommitish)"')" = "true $GITHUB_SHA"
+          gh release upload "$TAG" --clobber candidate/*
+
+  finalize:
+    needs: [prepare, candidate]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ needs.prepare.outputs.tag }}
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      # The inventory script only needs its YAML reader, not the Electron download.
+      - run: npm ci --ignore-scripts
+        working-directory: desktop/apps/electron
+      - name: Verify both builds in the draft and upload the complete inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mac="Still-Bird-$VERSION-mac-arm64"
+          win="Still-Bird-$VERSION-win-x64"
+          gh release download "$TAG" --dir candidate \
+            --pattern "$mac.dmg" --pattern "$mac.zip" --pattern "$mac.zip.blockmap" \
+            --pattern "$win.exe" --pattern "$win.exe.blockmap" \
+            --pattern latest-mac.yml --pattern latest.yml
+          node desktop/apps/electron/scripts/release-files.mjs candidate inventory "$VERSION" "$GITHUB_SHA"
+          node desktop/apps/electron/scripts/release-files.mjs candidate verify "$VERSION" "$GITHUB_SHA"
+          release="$(gh release view "$TAG" --json isDraft,targetCommitish,url)"
+          jq -e --arg commit "$GITHUB_SHA" '.isDraft and .targetCommitish == $commit' <<< "$release"
+          gh release upload "$TAG" --clobber candidate/release-files.json
+          echo "Draft $TAG is complete: $(jq -r .url <<< "$release")" >> "$GITHUB_STEP_SUMMARY"

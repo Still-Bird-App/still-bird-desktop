@@ -867,7 +867,8 @@ if (!app.requestSingleInstanceLock()) {
     handleMediaRequests(photosLibrary ? (path) => photosLibrary.prepare(path) : undefined);
     analytics = createAnalytics();
     analytics.start();
-    if (process.env.STILL_UPDATE_FEED) autoUpdater.setFeedURL({ provider: "generic", url: process.env.STILL_UPDATE_FEED });
+    // One range per request: static hosts and CDNs often refuse multipart ranges, which would turn every update into a full download.
+    if (process.env.STILL_UPDATE_FEED) autoUpdater.setFeedURL({ provider: "generic", url: process.env.STILL_UPDATE_FEED, useMultipleRangeRequest: false });
     updates = new Updates(autoUpdater, app.getVersion(), app.isPackaged && Boolean(process.env.STILL_UPDATE_FEED) && ["darwin", "win32"].includes(process.platform),
       join(app.getPath("userData"), "automatic-updates-disabled"),
       (state) => { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(Channel.updateChanged, state); },
