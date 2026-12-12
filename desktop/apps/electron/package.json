@@ -2,7 +2,7 @@
   "name": "still-bird-electron",
   "productName": "Still Bird",
   "private": true,
-  "version": "0.1.6",
+  "version": "0.1.8",
   "description": "Still Bird for macOS and Windows, built on Electron.",
   "author": "Still Bird",
   "main": "out/main/index.js",
