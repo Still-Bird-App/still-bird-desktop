@@ -1,30 +1,101 @@
-name: Request desktop promotion
+name: Promote desktop release
 
-# Publishing a desktop release asks the distribution repository to verify its files and
-# serve them from stillbird.app. That repository keeps the website and its storage
-# credentials; this one only holds a token that may start that single workflow.
-# Without the two secrets the job says what to run by hand and succeeds.
 on:
   release:
     types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published desktop-vX.Y.Z tag to serve from stillbird.app
+        required: true
+        type: string
+      rollback_from:
+        description: For rollback only, current active version (X.Y.Z)
+        required: false
+        type: string
 
 permissions: {}
 
 jobs:
-  request:
-    if: startsWith(github.event.release.tag_name, 'desktop-v') && !github.event.release.prerelease
+  # A release runs on a tag. Dispatch on main so only main can use the R2 environment.
+  publish:
+    if: github.event_name == 'release' && startsWith(github.event.release.tag_name, 'desktop-v') && !github.event.release.prerelease
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    environment: desktop-promotion
+    permissions:
+      actions: write
     steps:
-      - name: Start the promotion workflow
+      - name: Start promotion on main
         env:
-          GH_TOKEN: ${{ secrets.PROMOTION_TOKEN }}
-          PROMOTION_REPOSITORY: ${{ secrets.PROMOTION_REPOSITORY }}
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
+        run: gh workflow run desktop-promotion.yml --repo "$GITHUB_REPOSITORY" --ref main -f tag="$TAG"
+
+  promote:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    concurrency:
+      group: desktop-production-pointer
+      cancel-in-progress: false
+    environment: desktop-production
+    env:
+      TAG: ${{ inputs.tag }}
+      ROLLBACK_FROM: ${{ inputs.rollback_from }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.18.0'
+          package-manager-cache: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check release tag and source
+        id: source
         run: |
-          if [[ -z "$GH_TOKEN" || -z "$PROMOTION_REPOSITORY" ]]; then
-            echo "::notice::Promotion is not connected. Run 'Promote desktop release' for $TAG in the distribution repository."
-            exit 0
-          fi
-          gh workflow run desktop-promote.yml --repo "$PROMOTION_REPOSITORY" --ref main -f tag="$TAG"
+          [[ "$TAG" =~ ^desktop-v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          commit="$(git rev-parse --verify "refs/tags/$TAG^{commit}")"
+          git merge-base --is-ancestor "$commit" HEAD
+          echo "commit=$commit" >> "$GITHUB_OUTPUT"
+      - name: Install verification tools
+        run: |
+          python -m pip install boto3==1.40.76
+          npm ci --ignore-scripts --prefix desktop/apps/electron
+          python -m unittest discover -s desktop/tools/release
+      - name: Verify the published assets against the tag and builder manifests
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ steps.source.outputs.commit }}
+        run: |
+          gh release view "$TAG" --json tagName,isDraft,isPrerelease,body > "$RUNNER_TEMP/release.json"
+          jq -er --arg tag "$TAG" 'select(.tagName == $tag and .isDraft == false and .isPrerelease == false)
+            | .body | select(type == "string" and test("\\S"))' "$RUNNER_TEMP/release.json" > "$RUNNER_TEMP/notes.txt"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/assets" \
+            --pattern "Still-Bird-${TAG#desktop-v}-*" --pattern latest-mac.yml --pattern latest.yml --pattern release-files.json
+          node desktop/apps/electron/scripts/release-files.mjs "$RUNNER_TEMP/assets" verify "${TAG#desktop-v}" "$COMMIT"
+          # Read data from the tag, but run only the scripts and dependencies checked out from main.
+          for name in region-packs bird-models; do
+            git show "$COMMIT:desktop/apps/electron/src/shared/$name.json" > "$RUNNER_TEMP/$name.json"
+          done
+      - name: Check the website's region packs and unpacked bird models
+        run: python desktop/tools/release/verify_downloads.py "$RUNNER_TEMP"
+      - name: Verify R2 and public downloads before switching the update feed
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: |
+          : "${R2_ACCOUNT_ID:?}" "${R2_BUCKET:?}" "${AWS_ACCESS_KEY_ID:?}" "${AWS_SECRET_ACCESS_KEY:?}"
+          args=()
+          if [[ -n "$ROLLBACK_FROM" ]]; then args+=(--rollback-from "$ROLLBACK_FROM"); fi
+          python desktop/tools/release/sync_desktop.py "$RUNNER_TEMP/assets" "$RUNNER_TEMP/notes.txt" "${args[@]}"

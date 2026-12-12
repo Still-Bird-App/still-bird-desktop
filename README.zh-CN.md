@@ -29,6 +29,7 @@ npm run build
 ~~~
 
 官方安装包由 `main` 上的 [Desktop release candidate](.github/workflows/desktop-candidate.yml) 工作流构建。它为 `desktop/apps/electron/package.json` 中的版本生成 GitHub Release 草稿，由维护者检查后发布。
+[Promote desktop release](.github/workflows/desktop-promotion.yml) 校验已发布的安装包和更新文件，再通过 R2 同步到 stillbird.app。[配置、重试与回退](desktop/tools/release/README.md)
 
 自编译版本默认关闭使用统计。地区名录的来源、生成方法和校验方式见[地区包工具说明](desktop/tools/bird-id/README.md)。
 
